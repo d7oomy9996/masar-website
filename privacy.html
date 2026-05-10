@@ -3,44 +3,69 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>سياسة الخصوصية - إضافة مسار</title>
+    <title>سياسة الخصوصية | مسار</title>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; margin: 0; padding: 20px; background-color: #f4f4f9; color: #333; }
-        .container { max-width: 800px; margin: auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
-        h1 { color: #4CAF50; border-bottom: 2px solid #eee; padding-bottom: 10px; }
-        a { color: #2196F3; text-decoration: none; }
-        a:hover { text-decoration: underline; }
-        .back-link { display: inline-block; margin-bottom: 20px; }
+        :root { --primary: #4f46e5; --secondary: #0f172a; --bg-light: #f8fafc; --text-main: #1e293b; --text-sec: #64748b; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'IBM Plex Sans Arabic', sans-serif; }
+        body { background-color: var(--bg-light); color: var(--text-main); line-height: 1.8; }
+        
+        .navbar { display: flex; justify-content: space-between; align-items: center; padding: 20px 5%; background: white; border-bottom: 1px solid #e2e8f0; }
+        .logo { font-size: 1.5rem; font-weight: 800; color: var(--primary); text-decoration: none; }
+        
+        .container { max-width: 800px; margin: 50px auto; background: white; padding: 50px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .page-title { text-align: center; color: var(--secondary); font-size: 2rem; font-weight: 800; margin-bottom: 10px; }
+        .update-date { text-align: center; color: var(--text-sec); font-size: 0.9rem; margin-bottom: 40px; }
+        
+        h3 { color: var(--primary); font-size: 1.3rem; margin-top: 35px; margin-bottom: 15px; border-bottom: 2px solid #eef2ff; padding-bottom: 10px; }
+        p, li { color: var(--text-sec); font-size: 1.05rem; margin-bottom: 10px; }
+        ul { padding-right: 20px; }
+        
+        .footer { background: var(--secondary); color: white; padding: 30px 5%; text-align: center; margin-top: 50px;}
+        .footer a { color: #cbd5e1; text-decoration: none; font-weight: 500; margin: 0 15px; }
     </style>
 </head>
 <body>
+
+    <header class="navbar">
+        <a href="index.html" class="logo">🎓 مسار</a>
+        <a href="index.html" style="text-decoration:none; color:var(--text-main); font-weight:600;">العودة للرئيسية &larr;</a>
+    </header>
+
     <div class="container">
-        <a href="index.html" class="back-link">← العودة للصفحة الرئيسية</a>
-        <h1>سياسة الخصوصية لإضافة "مسار"</h1>
-        <p><strong>تاريخ آخر تحديث:</strong> أبريل 2026</p>
-        <p>نحن في إضافة <strong>"مسار"</strong> نلتزم التزاماً كاملاً بحماية خصوصيتك وأمان بياناتك. توضح سياسة الخصوصية هذه كيفية تعاملنا مع المعلومات عند استخدامك للإضافة المخصصة لطلاب جامعة القصيم.</p>
+        <h1 class="page-title">سياسة الخصوصية</h1>
+        <p class="update-date">تاريخ آخر تحديث: أبريل 2024</p>
+        
+        <p>نحن في إضافة <strong>"مسار"</strong> نلتزم التزاماً كاملاً بحماية خصوصيتك وأمان بياناتك. توضح سياسة الخصوصية هذه كيفية تعاملنا مع المعلومات عند استخدامك للإضافة.</p>
         
         <h3>1. المعلومات التي نجمعها وكيفية استخدامها</h3>
         <ul>
-            <li><strong>الوصول إلى تقويم جوجل (Google Calendar API):</strong> عند طلب المزامنة، تطلب الإضافة صلاحية إضافة أحداث إلى تقويمك (.../auth/calendar.events). يُستخدم هذا الوصول حصرياً لإنشاء مواعيد المحاضرات الخاصة بك في التقويم. نحن لا نقرأ، ولا نعدل، ولا نحذف أي مواعيد سابقة موجودة في تقويمك.</li>
-            <li><strong>بيانات الجدول الجامعي:</strong> تتم معالجتها محلياً داخل المتصفح ولا تُرسل لأي خوادم خارجية.</li>
+            <li><strong>الوصول إلى تقويم جوجل (Google Calendar API):</strong> عند طلب المزامنة، تطلب الإضافة صلاحية إضافة أحداث إلى تقويمك (.../auth/calendar.events). يُستخدم هذا الوصول حصرياً لإنشاء مواعيد المحاضرات الخاصة بك. نحن لا نقرأ، ولا نعدل، ولا نحذف أي مواعيد سابقة موجودة في تقويمك.</li>
+            <li><strong>بيانات الجدول الجامعي:</strong> تتم معالجتها محلياً داخل المتصفح ولا تُرسل لأي خوادم خارجية غير مصرحة.</li>
         </ul>
 
-        <h3>2. آليات حماية البيانات (Data Protection Mechanisms)</h3>
-        <p>نحن نستخدم بروتوكولات الأمان القياسية (HTTPS) لضمان تشفير جميع الاتصالات بين المتصفح الخاص بك وخوادم جوجل (Google APIs). لا يتم إرسال أي من بياناتك الحساسة أو بيانات التقويم إلى أي خوادم خارجية تابعة لنا، حيث تتم المعالجة بالكامل محلياً وبشكل آمن على جهازك.</p>
+        <h3>2. آليات حماية البيانات (Data Protection)</h3>
+        <p>نحن نستخدم بروتوكولات الأمان القياسية (HTTPS) لضمان تشفير جميع الاتصالات بين المتصفح الخاص بك وخوادم جوجل. لا يتم إرسال أي من بياناتك الحساسة أو بيانات التقويم إلى خوادمنا، حيث تتم المعالجة بالكامل وبشكل آمن على جهازك.</p>
 
-        <h3>3. الاحتفاظ بالبيانات وحذفها (Data Retention and Deletion)</h3>
-        <p><strong>الاحتفاظ بالبيانات:</strong> إضافة "مسار" لا تقوم بتخزين بيانات حسابك أو بيانات التقويم على أي قواعد بيانات خارجية أو خوادم سحابية. يتم حفظ التفضيلات والبيانات مؤقتاً وبشكل محلي في متصفحك فقط لتشغيل الإضافة.</p>
-        <p><strong>حذف البيانات:</strong> يمكنك في أي وقت حذف بياناتك تماماً عن طريق إزالة تثبيت الإضافة من المتصفح، أو مسح بيانات التصفح (Cache). كما يمكنك إلغاء وصول الإضافة إلى تقويم جوجل من خلال إعدادات الأمان في حسابك بجوجل (إزالة الوصول).</p>
+        <h3>3. الاحتفاظ بالبيانات وحذفها</h3>
+        <p><strong>الاحتفاظ بالبيانات:</strong> إضافة "مسار" لا تقوم بتخزين بيانات حسابك أو بيانات التقويم على أي قواعد بيانات خارجية أو خوادم سحابية.</p>
+        <p><strong>حذف البيانات:</strong> يمكنك في أي وقت مسح بياناتك تماماً عن طريق إزالة تثبيت الإضافة من المتصفح، أو إلغاء وصول الإضافة إلى تقويم جوجل من خلال إعدادات الأمان في حسابك بجوجل.</p>
 
         <h3>4. تخزين البيانات ومشاركتها</h3>
-        <p>لا نقوم ببيع، أو تأجير، أو مشاركة بياناتك، أو معلومات حسابك في جوجل مع أي جهات خارجية.</p>
+        <p>لا نقوم ببيع، أو تأجير، أو مشاركة بياناتك، أو معلومات حسابك مع أي جهات خارجية إطلاقاً.</p>
 
         <h3>5. التوافق مع سياسات جوجل</h3>
         <p>يتوافق استخدام إضافة "مسار" للمعلومات الواردة من واجهات برمجة تطبيقات جوجل مع سياسة بيانات مستخدمي خدمات Google API، بما في ذلك متطلبات الاستخدام المحدود.</p>
 
         <h3>6. التواصل معنا</h3>
-        <p>إذا كانت لديك أي أسئلة، يرجى التواصل معنا عبر: d7oomy999678@gmail.com</p>
+        <p>إذا كانت لديك أي أسئلة أو ملاحظات تتعلق بالخصوصية، يرجى التواصل معنا عبر: <br><strong>support@masar-extension.online</strong></p>
     </div>
+
+    <footer class="footer">
+        <a href="index.html">الرئيسية</a>
+        <a href="terms-of-use.html">الشروط والأحكام</a>
+        <p style="margin-top:20px; color:#64748b; font-size:0.9rem;">&copy; 2024 مسار. جميع الحقوق محفوظة.</p>
+    </footer>
+
 </body>
 </html>
