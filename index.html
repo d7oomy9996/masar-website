@@ -21,8 +21,13 @@
         body { background-color: var(--bg-light); color: var(--text-main); line-height: 1.7; overflow-x: hidden; }
         
         /* Navbar */
-        .navbar { display: flex; justify-content: space-between; align-items: center; padding: 20px 5%; background: rgba(255,255,255,0.9); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 1000; border-bottom: 1px solid #e2e8f0; }
-        .logo { font-size: 1.8rem; font-weight: 800; color: var(--primary); text-decoration: none; display: flex; align-items: center; gap: 8px;}
+        .navbar { display: flex; justify-content: space-between; align-items: center; padding: 15px 5%; background: rgba(255,255,255,0.9); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 1000; border-bottom: 1px solid #e2e8f0; }
+        
+        /* إعدادات الشعار الجديد */
+        .logo { display: flex; align-items: center; text-decoration: none; }
+        .logo img { height: 45px; width: auto; object-fit: contain; transition: transform 0.3s; }
+        .logo img:hover { transform: scale(1.05); }
+
         .nav-links { display: flex; gap: 20px; }
         .nav-links a { text-decoration: none; color: var(--text-main); font-weight: 600; transition: 0.2s; }
         .nav-links a:hover { color: var(--primary); }
@@ -38,7 +43,7 @@
         
         /* Hero Image/Mockup */
         .hero-image { flex: 1; display: flex; justify-content: center; position: relative; animation: float 6s ease-in-out infinite; }
-        .hero-image img { max-width: 100%; width: 450px; border-radius: 20px; box-shadow: 0 25px 50px rgba(0,0,0,0.15); border: 4px solid white; }
+        .hero-image img { max-width: 100%; width: 450px; border-radius: 20px; box-shadow: 0 25px 50px rgba(0,0,0,0.15); border: 4px solid white; object-fit: cover;}
         @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
 
         /* Features Section */
@@ -64,7 +69,7 @@
             .hero-text h1 { font-size: 2.5rem; }
             .hero-image { margin-top: 40px; }
             .hero-image img { width: 100%; max-width: 350px; }
-            .nav-links { display: none; } /* يفضل عمل قائمة جانبية للموبايل لاحقاً */
+            .nav-links { display: none; }
         }
     </style>
 </head>
@@ -72,7 +77,11 @@
 
     <!-- Header -->
     <header class="navbar">
-        <a href="index.html" class="logo">🎓 مسار</a>
+        <!-- 🎯 تم إضافة الشعار هنا (تأكد من أن اسم الصورة logo.png وموجودة في نفس المجلد) -->
+        <a href="index.html" class="logo">
+            <img src="logo.png" alt="شعار إضافة مسار">
+        </a>
+        
         <nav class="nav-links">
             <a href="#features">المميزات</a>
             <a href="privacy.html">سياسة الخصوصية</a>
@@ -85,14 +94,14 @@
         <div class="hero-text">
             <h1>رتب جدولك الجامعي بذكاء مع <span>مسار</span></h1>
             <p>رفيقك الذكي لإدارة مسيرتك الأكاديمية في جامعة القصيم. نسّق جدولك، اكتشف تقييمات الدكاترة، وقم بمزامنة مواعيدك مع تقويم جوجل بضغطة زر واحدة.</p>
-            <a href="#" class="cta-btn">
+            <a href="https://chromewebstore.google.com/" target="_blank" class="cta-btn">
                 أضف الإضافة لمتصفحك - مجاناً
             </a>
             <p style="font-size: 0.85rem; color: var(--text-sec); margin-top: 15px;">متوفرة حصرياً على متجر Google Chrome</p>
         </div>
         <div class="hero-image">
-            <!-- يمكنك لاحقاً استبدال هذا الرابط بصورة لشاشة الإضافة الخاصة بك -->
-            <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="واجهة إضافة مسار">
+            <!-- 🎯 تم استبدال صورة نتفليكس بصورة احترافية للدراسة والتخطيط الجامعي -->
+            <img src="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?q=80&w=800&auto=format&fit=crop" alt="تخطيط الجدول الجامعي">
         </div>
     </section>
 
