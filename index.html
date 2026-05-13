@@ -93,94 +93,80 @@
         .availability { margin-top: 20px; font-size: 0.95rem; color: var(--text-sec); font-weight: 600; display: flex; align-items: center; gap: 8px; }
 
         /* =========================================
-           المحاكي التفاعلي الخرافي (Mini Scheduler)
+           المحاكي التفاعلي متعدد النوافذ (App Mockup)
            ========================================= */
         .hero-interactive {
-            flex: 1;
-            display: flex; justify-content: center;
-            perspective: 1000px;
-            animation: fadeInUp 1.2s forwards cubic-bezier(0.16, 1, 0.3, 1);
-            animation-delay: 0.2s;
-            opacity: 0; /* يبدأ مخفي ويظهره الأنيميشن */
-            z-index: 10;
+            flex: 1; display: flex; justify-content: center; perspective: 1000px;
+            animation: fadeInUp 1.2s forwards cubic-bezier(0.16, 1, 0.3, 1); animation-delay: 0.2s; opacity: 0; z-index: 10;
         }
 
         .mockup-window {
-            background: rgba(255, 255, 255, 0.6);
-            border: 1px solid rgba(255, 255, 255, 0.9);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-radius: 20px;
-            width: 100%;
-            max-width: 420px;
-            box-shadow: 0 30px 60px rgba(15, 23, 42, 0.1);
-            transform: rotateY(-10deg) rotateX(5deg);
-            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            background: rgba(255, 255, 255, 0.6); border: 1px solid rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-radius: 20px;
+            width: 100%; max-width: 420px; box-shadow: 0 30px 60px rgba(15, 23, 42, 0.1);
+            transform: rotateY(-10deg) rotateX(5deg); transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            overflow: hidden;
         }
 
-        .mockup-window:hover {
-            transform: rotateY(0) rotateX(0) translateY(-10px);
-            box-shadow: 0 40px 80px rgba(79, 70, 229, 0.2);
-        }
+        .mockup-window:hover { transform: rotateY(0) rotateX(0) translateY(-10px); box-shadow: 0 40px 80px rgba(79, 70, 229, 0.2); }
 
         .mockup-header {
-            display: flex; justify-content: space-between; align-items: center;
-            padding: 15px; border-bottom: 1px solid rgba(255,255,255,0.5);
-            background: rgba(255,255,255,0.3); border-radius: 20px 20px 0 0;
+            display: flex; justify-content: space-between; align-items: center; padding: 15px;
+            background: rgba(255,255,255,0.5); border-bottom: 1px solid rgba(255,255,255,0.4);
         }
         .mockup-dots { display: flex; gap: 8px; }
         .mockup-dot { width: 12px; height: 12px; border-radius: 50%; }
-        .mockup-title { font-family: monospace; font-size: 0.8rem; color: var(--text-sec); font-weight: bold; direction: ltr;}
-
-        .mockup-body { padding: 20px; }
-
-        .mini-schedule {
-            display: flex; flex-direction: column; gap: 12px; margin-bottom: 25px;
-            min-height: 250px;
+        
+        /* أزرار التبويبات (Tabs) */
+        .mockup-tabs { display: flex; gap: 5px; background: rgba(0,0,0,0.05); padding: 4px; border-radius: 12px; }
+        .tab-btn {
+            background: transparent; border: none; padding: 6px 12px; border-radius: 8px;
+            font-family: inherit; font-size: 0.8rem; font-weight: 700; color: var(--text-sec);
+            cursor: pointer; transition: 0.3s;
         }
+        .tab-btn.active { background: white; color: var(--primary); box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
 
-        .mini-card {
-            padding: 15px 20px; border-radius: 12px; color: white; cursor: pointer;
-            position: relative; transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1); display: flex; flex-direction: column;
-        }
+        .mockup-body { padding: 20px; min-height: 280px; position: relative; }
+        
+        .mockup-content { display: none; animation: fadeIn 0.4s ease forwards; height: 100%; flex-direction: column; justify-content: space-between; }
+        .mockup-content.active { display: flex; }
 
-        .mini-card b { font-size: 1.1rem; margin-bottom: 5px; font-weight: 800;}
-        .mini-card span { font-size: 0.85rem; opacity: 0.9; font-weight: 600;}
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-        /* ألوان الكروت التفاعلية */
+        /* محتوى التبويب 1: المنسق */
+        .mini-schedule { display: flex; flex-direction: column; gap: 10px; margin-bottom: 15px; }
+        .mini-card { padding: 15px 20px; border-radius: 12px; color: white; display: flex; flex-direction: column; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .mini-card b { font-size: 1rem; margin-bottom: 5px; font-weight: 800;}
+        .mini-card span { font-size: 0.8rem; opacity: 0.9; font-weight: 600;}
         .card-blue { background: linear-gradient(135deg, #0ea5e9, #2563eb); }
         .card-purple { background: linear-gradient(135deg, #8b5cf6, #d946ef); }
         .card-green { background: linear-gradient(135deg, #10b981, #059669); }
-        .card-orange { background: linear-gradient(135deg, #f59e0b, #ea580c); }
-        .card-red { background: linear-gradient(135deg, #ef4444, #b91c1c); }
 
-        /* تلميح التقييم (Tooltip) */
-        .mini-card::before {
-            content: attr(data-tooltip); position: absolute; top: -35px; left: 50%; transform: translateX(-50%) translateY(10px);
-            background: var(--secondary); color: white; padding: 6px 12px; border-radius: 8px;
-            font-size: 0.8rem; font-weight: bold; white-space: nowrap; opacity: 0;
-            transition: 0.3s; pointer-events: none; box-shadow: 0 4px 10px rgba(0,0,0,0.2); z-index: 20;
-        }
-        /* المثلث الصغير تحت التلميح */
-        .mini-card::after {
-            content: ''; position: absolute; top: -7px; left: 50%; transform: translateX(-50%) translateY(10px);
-            border-width: 5px; border-style: solid; border-color: var(--secondary) transparent transparent transparent;
-            opacity: 0; transition: 0.3s; pointer-events: none;
-        }
+        /* محتوى التبويب 2: التقييم */
+        .rating-card { background: white; border-radius: 16px; padding: 20px; text-align: center; border: 1px solid #e2e8f0; }
+        .avatar { font-size: 3rem; margin-bottom: 10px; }
+        .prof-name { font-size: 1.2rem; font-weight: 800; color: var(--text-main); margin-bottom: 5px; }
+        .stars { font-size: 1.5rem; color: #f59e0b; margin-bottom: 15px; }
+        .badges-container { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 15px;}
+        .prof-badge { background: #dcfce7; color: #166534; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: bold; border: 1px solid #86efac; }
+        .prof-badge.blue { background: #dbeafe; color: #1e40af; border-color: #93c5fd; }
 
-        .mini-card:hover { transform: scale(1.05); z-index: 10; box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
-        .mini-card:hover::before, .mini-card:hover::after { opacity: 1; transform: translateX(-50%) translateY(0); }
+        /* محتوى التبويب 3: المزامنة */
+        .sync-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-bottom: 20px; background: white; padding: 10px; border-radius: 12px; border: 1px solid #e2e8f0; }
+        .cal-box { aspect-ratio: 1; background: var(--bg-light); border-radius: 6px; border: 1px dashed #cbd5e1; transition: 0.4s; }
+        .cal-box.filled { background: var(--primary); border: none; box-shadow: 0 2px 5px rgba(79,70,229,0.3); animation: popIn 0.3s forwards; }
 
-        /* زر المحاكاة */
-        .simulate-btn {
-            width: 100%; padding: 15px; border: none; border-radius: 12px;
-            background: rgba(79, 70, 229, 0.1); color: var(--primary); font-family: inherit;
-            font-weight: 800; font-size: 1.1rem; cursor: pointer; transition: 0.3s;
-            border: 2px dashed var(--primary);
+        @keyframes popIn { 0% { transform: scale(0.5); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+
+        /* أزرار الإجراء داخل المحاكي */
+        .action-btn {
+            width: 100%; padding: 12px; border: none; border-radius: 12px;
+            font-family: inherit; font-weight: 800; font-size: 1rem; cursor: pointer; transition: 0.3s;
         }
-        .simulate-btn:hover { background: var(--primary); color: white; transform: translateY(-2px); box-shadow: 0 10px 20px rgba(79, 70, 229, 0.2);}
-        .simulate-btn:active { transform: scale(0.95); }
+        .btn-outline { background: rgba(79, 70, 229, 0.1); color: var(--primary); border: 1px dashed var(--primary); }
+        .btn-outline:hover { background: var(--primary); color: white; transform: translateY(-2px); }
+        .btn-solid { background: var(--primary); color: white; box-shadow: 0 4px 10px rgba(79, 70, 229, 0.3); }
+        .btn-solid:hover { background: var(--primary-dark); transform: translateY(-2px); }
 
         /* =========================================
            شبكة المميزات (Bento Grid)
@@ -195,16 +181,14 @@
         .bento-card {
             background: var(--bg-light); border-radius: 30px; padding: 40px; border: 1px solid #e2e8f0;
             position: relative; overflow: hidden; z-index: 1; transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-            opacity: 0; transform: translateY(40px); /* للأنيميشن عند السكرول */
+            opacity: 0; transform: translateY(40px);
         }
         
-        /* 🔮 تأثير تتبع الماوس المضيء (Mouse Tracking Glow) */
         .bento-card::before {
             content: ''; position: absolute; left: 0; top: 0; width: 100%; height: 100%;
             background: radial-gradient(800px circle at var(--mouse-x, 0) var(--mouse-y, 0), rgba(79, 70, 229, 0.08), transparent 40%);
             z-index: -1; opacity: 0; transition: opacity 0.3s; pointer-events: none;
         }
-
         .bento-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.06); border-color: #cbd5e1; }
         .bento-card:hover::before { opacity: 1; }
 
@@ -231,17 +215,16 @@
         .footer-links a { color: var(--text-sec); text-decoration: none; font-weight: 700; font-size: 1.1rem; transition: 0.2s; }
         .footer-links a:hover { color: var(--primary); }
 
-        /* --- الأنيميشنات الأساسية --- */
+        /* --- الأنيميشنات والتجاوب --- */
         @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
         .reveal.active { animation: fadeInUp 0.8s forwards cubic-bezier(0.16, 1, 0.3, 1); }
 
-        /* --- التجاوب مع الشاشات --- */
         @media (max-width: 1024px) {
             .hero { flex-direction: column; text-align: center; padding-top: 150px; }
             .hero-text { flex: none; width: 100%; align-items: center; display: flex; flex-direction: column; }
             .hero-text h1 { font-size: 3.5rem; }
             .hero-interactive { width: 100%; margin-top: 40px;}
-            .mockup-window { transform: scale(1); animation: none; }
+            .mockup-window { transform: scale(1); }
             .mockup-window:hover { transform: scale(1.02); }
             .bento-large { grid-column: span 1; }
         }
@@ -268,8 +251,7 @@
     <!-- النافبار -->
     <header class="navbar" id="navbar">
         <a href="index.html" class="logo">
-            <!-- 🎯 الشعار المطلوب -->
-            <img src="logo.png" alt="شعار مسار">
+            <img src="logo.png" alt="شعار مسار" onerror="this.src='https://via.placeholder.com/100x40?text=Masar'">
         </a>
         <nav class="nav-links">
             <a href="#features">القدرات</a>
@@ -302,7 +284,7 @@
             </div>
         </div>
         
-        <!-- المحاكي التفاعلي الخرافي -->
+        <!-- المحاكي التفاعلي متعدد النوافذ -->
         <div class="hero-interactive">
             <div class="mockup-window">
                 <div class="mockup-header">
@@ -311,30 +293,57 @@
                         <div class="mockup-dot" style="background:#ffbd2e"></div>
                         <div class="mockup-dot" style="background:#27c93f"></div>
                     </div>
-                    <div class="mockup-title">Masar_Scheduler</div>
+                    <!-- أزرار التبويبات -->
+                    <div class="mockup-tabs">
+                        <button class="tab-btn active" onclick="switchTab('tab-schedule', this)">🪄 المنسق</button>
+                        <button class="tab-btn" onclick="switchTab('tab-rating', this)">⭐ التقييم</button>
+                        <button class="tab-btn" onclick="switchTab('tab-sync', this)">📅 جوجل</button>
+                    </div>
                 </div>
                 
                 <div class="mockup-body">
-                    <!-- شبكة الجدول المصغرة -->
-                    <div class="mini-schedule" id="mini-schedule">
-                        <div class="mini-card card-blue" data-tooltip="👨‍🏫 د. أحمد | ⭐ 4.9">
-                            <b>برمجة ويب</b>
-                            <span>10:00 ص - قاعة 102</span>
-                        </div>
-                        <div class="mini-card card-purple" data-tooltip="👨‍🏫 د. خالد | ⭐ 4.5">
-                            <b>تفاضل وتكامل</b>
-                            <span>08:00 ص - قاعة 305</span>
-                        </div>
-                        <div class="mini-card card-green" data-tooltip="👨‍🏫 د. فهد | ⭐ 4.8">
-                            <b>ثقافة إسلامية</b>
-                            <span>01:00 م - عن بعد</span>
-                        </div>
-                    </div>
                     
-                    <!-- زر التفاعل -->
-                    <button class="simulate-btn" id="simulate-btn" onclick="shuffleSchedule()">
-                        🪄 جرب التنسيق الذكي
-                    </button>
+                    <!-- التبويب 1: المنسق -->
+                    <div id="tab-schedule" class="mockup-content active">
+                        <div class="mini-schedule" id="mini-schedule">
+                            <div class="mini-card card-blue"><b>برمجة ويب</b><span>10:00 ص - قاعة 102</span></div>
+                            <div class="mini-card card-purple"><b>تفاضل وتكامل</b><span>08:00 ص - قاعة 305</span></div>
+                            <div class="mini-card card-green"><b>ثقافة إسلامية</b><span>01:00 م - عن بعد</span></div>
+                        </div>
+                        <button class="action-btn btn-outline" id="simulate-btn" onclick="shuffleSchedule()">
+                            🪄 جرب التنسيق الذكي
+                        </button>
+                    </div>
+
+                    <!-- التبويب 2: التقييم -->
+                    <div id="tab-rating" class="mockup-content">
+                        <div class="rating-card">
+                            <div class="avatar">👨‍🏫</div>
+                            <div class="prof-name">د. أحمد عبدالله</div>
+                            <div class="stars">⭐⭐⭐⭐⭐</div>
+                            <div class="badges-container">
+                                <span class="prof-badge">شرح أسطوري</span>
+                                <span class="prof-badge blue">متعاون ومتفهم</span>
+                                <span class="prof-badge blue">مريح بالتعامل</span>
+                            </div>
+                            <p style="font-size:0.85rem; color:var(--text-sec); margin-top:10px; font-weight:600;">"من أفضل الدكاترة اللي مروا علي، المادة معه مضمونة إذا شديت حيلك."</p>
+                        </div>
+                        <button class="action-btn btn-solid" style="margin-top:auto;">
+                            📝 قراءة التقييمات
+                        </button>
+                    </div>
+
+                    <!-- التبويب 3: المزامنة -->
+                    <div id="tab-sync" class="mockup-content">
+                        <div style="text-align:center; margin-bottom:15px; font-weight:700;">تقويم الأسبوع</div>
+                        <div class="sync-grid" id="sync-grid">
+                            <!-- المربعات الفارغة للتقويم يتم تعبئتها بالجافاسكريبت -->
+                        </div>
+                        <button class="action-btn btn-solid" id="sync-btn" onclick="simulateSync()">
+                            📅 مزامنة مع تقويم جوجل
+                        </button>
+                    </div>
+
                 </div>
             </div>
         </div>
@@ -343,7 +352,7 @@
     <!-- قسم المميزات -->
     <section id="features" class="features">
         <div class="section-header reveal">
-            <h2>كل ما تحتاجه في مكان واحد</h2>
+            <h2>منظومة متكاملة لجامعتك</h2>
             <p>أدوات بُنيت خصيصاً لطلاب جامعة القصيم لحل أزمات التسجيل</p>
         </div>
         
@@ -392,24 +401,21 @@
 
     <!-- سكربتات التفاعلية -->
     <script>
-        // 1. تصغير النافبار عند النزول للأسفل
+        // 1. تصغير النافبار عند النزول
         window.addEventListener('scroll', () => {
             document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
         });
 
-        // 2. تأثير تتبع الماوس المضيء للكروت (Glow Effect)
+        // 2. تأثير الماوس للكروت
         document.querySelectorAll('.bento-card').forEach(card => {
             card.addEventListener('mousemove', e => {
                 const rect = card.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
-                card.style.setProperty('--mouse-x', `${x}px`);
-                card.style.setProperty('--mouse-y', `${y}px`);
+                card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+                card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
             });
         });
 
-        // 3. كشف العناصر عند التمرير (Scroll Reveal)
-        const revealElements = document.querySelectorAll('.reveal');
+        // 3. Scroll Reveal
         const revealObserver = new IntersectionObserver((entries, observer) => {
             entries.forEach(entry => {
                 if(entry.isIntersecting) {
@@ -417,76 +423,105 @@
                     observer.unobserve(entry.target);
                 }
             });
-        }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
-        revealElements.forEach(el => revealObserver.observe(el));
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
-        // 4. محرك التنسيق الذكي التفاعلي (السحر هنا ✨)
+        // 4. المحاكي: تغيير التبويبات
+        function switchTab(tabId, btnElement) {
+            // إزالة التفعيل من جميع الأزرار والتبويبات
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.mockup-content').forEach(content => content.classList.remove('active'));
+            
+            // تفعيل الزر والتبويب المختار
+            btnElement.classList.add('active');
+            document.getElementById(tabId).classList.add('active');
+        }
+
+        // 5. المحاكي: خلط الجدول (المنسق)
         function shuffleSchedule() {
-            const scheduleContainer = document.getElementById('mini-schedule');
+            const container = document.getElementById('mini-schedule');
             const btn = document.getElementById('simulate-btn');
             
-            // تغيير شكل الزر لإعطاء إيحاء بالمعالجة
-            btn.innerHTML = "⏳ جاري تجربة الاحتمالات...";
-            btn.style.opacity = "0.7";
-            btn.style.cursor = "not-allowed";
-            btn.disabled = true;
+            btn.innerHTML = "⏳ جاري التنسيق...";
+            btn.style.pointerEvents = "none";
 
-            const times = ["08:00 ص", "10:00 ص", "11:00 ص", "01:00 م", "03:00 م"];
-            const classes = ["card-blue", "card-purple", "card-green", "card-orange", "card-red"];
-            const ratings = ["⭐ 4.9", "⭐ 4.8", "⭐ 4.5", "⭐ 5.0", "⭐ 4.7"];
-
-            const cards = Array.from(scheduleContainer.children);
+            const times = ["08:00 ص", "10:00 ص", "11:00 ص", "01:00 م"];
+            const classes = ["card-blue", "card-purple", "card-green", "card-orange"];
+            const cards = Array.from(container.children);
             
-            // تحريك الكروت القديمة للخارج بانسيابية
-            cards.forEach((card, index) => {
-                setTimeout(() => {
-                    card.style.transform = "scale(0.8) translateY(20px)";
-                    card.style.opacity = "0";
-                }, index * 100);
+            cards.forEach((card, i) => {
+                setTimeout(() => { card.style.opacity = "0"; card.style.transform = "scale(0.9)"; }, i * 100);
             });
 
-            // بعد الاختفاء، نعيد ترتيبها بألوان وأوقات جديدة
             setTimeout(() => {
-                scheduleContainer.innerHTML = ""; 
-                
-                // خلط المصفوفة (Shuffle)
+                container.innerHTML = ""; 
                 cards.sort(() => Math.random() - 0.5);
 
-                cards.forEach((card, index) => {
+                cards.forEach((card) => {
                     const randomClass = classes[Math.floor(Math.random() * classes.length)];
                     const randomTime = times[Math.floor(Math.random() * times.length)];
-                    const randomRating = ratings[Math.floor(Math.random() * ratings.length)];
-                    
                     card.className = `mini-card ${randomClass}`;
                     card.querySelector('span').innerText = `${randomTime} - قاعة ${Math.floor(Math.random() * 100) + 100}`;
-                    
-                    let oldTooltip = card.getAttribute('data-tooltip');
-                    let docName = oldTooltip.split('|')[0];
-                    card.setAttribute('data-tooltip', `${docName}| ${randomRating}`);
-                    
-                    card.style.transform = "";
-                    card.style.opacity = "";
-                    
-                    scheduleContainer.appendChild(card);
+                    card.style.opacity = ""; card.style.transform = "";
+                    container.appendChild(card);
                 });
 
-                // إرجاع الزر لحالته الطبيعية
-                btn.innerHTML = "✅ تم العثور على جدول مثالي!";
-                btn.style.background = "#10b981";
-                btn.style.color = "white";
-                btn.style.borderColor = "#10b981";
+                btn.innerHTML = "✅ تم العثور على جدول!";
+                btn.classList.add('btn-solid');
+                btn.classList.remove('btn-outline');
                 
                 setTimeout(() => {
-                    btn.innerHTML = "🪄 جرب التنسيق مرة أخرى";
-                    btn.style.background = "";
-                    btn.style.color = "";
-                    btn.style.borderColor = "";
-                    btn.disabled = false;
-                    btn.style.opacity = "1";
-                    btn.style.cursor = "pointer";
-                }, 2500);
+                    btn.innerHTML = "🪄 جرب التنسيق الذكي";
+                    btn.classList.remove('btn-solid');
+                    btn.classList.add('btn-outline');
+                    btn.style.pointerEvents = "auto";
+                }, 2000);
 
-            }, 600);
+            }, 500);
+        }
+
+        // 6. المحاكي: محاكاة المزامنة
+        // بناء شبكة التقويم فارغة عند البداية
+        const syncGrid = document.getElementById('sync-grid');
+        for(let i=0; i<15; i++) {
+            let box = document.createElement('div');
+            box.className = 'cal-box';
+            syncGrid.appendChild(box);
+        }
+
+        function simulateSync() {
+            const btn = document.getElementById('sync-btn');
+            const boxes = Array.from(syncGrid.children);
+            
+            btn.innerHTML = "⏳ جاري الإرسال לגوجل...";
+            btn.style.pointerEvents = "none";
+
+            // تصفير المربعات
+            boxes.forEach(box => box.className = 'cal-box');
+
+            // اختيار مربعات عشوائية لتلوينها
+            let targets = [];
+            while(targets.length < 5) {
+                let r = Math.floor(Math.random() * 15);
+                if(targets.indexOf(r) === -1) targets.push(r);
+            }
+
+            targets.forEach((targetIndex, i) => {
+                setTimeout(() => {
+                    boxes[targetIndex].classList.add('filled');
+                }, i * 300);
+            });
+
+            setTimeout(() => {
+                btn.innerHTML = "✅ تمت المزامنة بنجاح!";
+                btn.style.background = "#10b981";
+                
+                setTimeout(() => {
+                    btn.innerHTML = "📅 مزامنة مع تقويم جوجل";
+                    btn.style.background = "";
+                    btn.style.pointerEvents = "auto";
+                }, 2500);
+            }, targets.length * 300 + 500);
         }
     </script>
 </body>
