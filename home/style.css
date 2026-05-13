@@ -184,7 +184,7 @@ h1, h2, h3 { font-family: 'Cairo', sans-serif; }
     border: none; 
 }
 
-/* 🎯 إصلاح لون الكرت الداكن بشكل جذري */
+/* 🎯 إصلاح لون الكرت الداكن */
 .bento-card.bento-large h3 { color: #ffffff !important; transform: translateZ(30px); }
 .bento-card.bento-large p { color: #cbd5e1 !important; transform: translateZ(20px); }
 

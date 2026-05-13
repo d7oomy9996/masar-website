@@ -18,36 +18,32 @@ document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 document.querySelectorAll('.bento-card').forEach(card => {
     card.addEventListener('mousemove', e => {
         const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left; // موقع الماوس داخل الكرت (X)
-        const y = e.clientY - rect.top;  // موقع الماوس داخل الكرت (Y)
+        const x = e.clientX - rect.left; 
+        const y = e.clientY - rect.top;  
         
-        // أ. تحديث تأثير الإضاءة (Glow)
+        // تحديث تأثير الإضاءة
         card.style.setProperty('--mouse-x', `${x}px`);
         card.style.setProperty('--mouse-y', `${y}px`);
 
-        // ب. حساب الميلان للـ 3D (Tilt)
-        // إذا كانت الشاشة صغيرة (جوال) نوقف التأثير لعدم وجود ماوس
+        // حساب الميلان (فقط للكمبيوتر)
         if(window.innerWidth > 768) {
             const centerX = rect.width / 2;
             const centerY = rect.height / 2;
-            
-            // حساب الزاوية (نقسم على 20 لتقليل حدة الميلان)
-            const rotateX = ((y - centerY) / centerY) * -8; // أقصى ميلان عمودي 8 درجات
-            const rotateY = ((x - centerX) / centerX) * 8;  // أقصى ميلان أفقي 8 درجات
+            const rotateX = ((y - centerY) / centerY) * -8;
+            const rotateY = ((x - centerX) / centerX) * 8;  
 
             card.style.setProperty('--rotateX', `${rotateX}deg`);
             card.style.setProperty('--rotateY', `${rotateY}deg`);
         }
     });
 
-    // عند خروج الماوس من الكرت، يرجع لشكله الطبيعي
     card.addEventListener('mouseleave', () => {
         card.style.setProperty('--rotateX', `0deg`);
         card.style.setProperty('--rotateY', `0deg`);
     });
 });
 
-// 4. التبويبات في المحاكي (Tabs)
+// 4. التبويبات في المحاكي
 function switchTab(tabId, btn) {
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
     document.querySelectorAll('.mockup-content').forEach(c => c.classList.remove('active'));
@@ -56,7 +52,6 @@ function switchTab(tabId, btn) {
 }
 
 // 5. محرك التنسيق (الجدول والمقترحات)
-// بيانات وهمية للمقترحات
 const mockProposals = {
     1: [ { day: 1, top: '10%', h: '30%', name: 'برمجة ويب', c: 'c-blue' }, { day: 3, top: '10%', h: '30%', name: 'برمجة ويب', c: 'c-blue' }, { day: 2, top: '40%', h: '25%', name: 'تفاضل', c: 'c-purple' }, { day: 4, top: '40%', h: '25%', name: 'تفاضل', c: 'c-purple' }, { day: 5, top: '10%', h: '20%', name: 'ثقافة إسلامية', c: 'c-green' } ],
     2: [ { day: 1, top: '50%', h: '25%', name: 'فيزياء', c: 'c-orange' }, { day: 3, top: '50%', h: '25%', name: 'فيزياء', c: 'c-orange' }, { day: 5, top: '50%', h: '25%', name: 'فيزياء', c: 'c-orange' }, { day: 2, top: '10%', h: '30%', name: 'لغة عربية', c: 'c-red' } ],
@@ -67,7 +62,6 @@ function generateProposals() {
     const btn = document.getElementById('simulate-schedule-btn');
     const propsArea = document.getElementById('proposals-area');
     
-    // مسح الجدول الحالي
     for(let i=1; i<=5; i++) document.getElementById('col-'+i).innerHTML = '';
     
     btn.innerHTML = "⏳ جاري تجربة آلاف الاحتمالات...";
@@ -77,20 +71,16 @@ function generateProposals() {
     setTimeout(() => {
         btn.style.display = "none";
         propsArea.style.display = "flex";
-        // نختار المقترح الأول افتراضياً
         fillSchedule(1, propsArea.children[0]);
     }, 1000);
 }
 
 function fillSchedule(propId, btn) {
-    // تغيير لون الزر النشط
     document.querySelectorAll('.prop-btn').forEach(b => b.classList.remove('selected'));
     btn.classList.add('selected');
 
-    // تفريغ الأعمدة
     for(let i=1; i<=5; i++) document.getElementById('col-'+i).innerHTML = '';
 
-    // وضع الكروت في الأعمدة
     const data = mockProposals[propId];
     data.forEach((course, idx) => {
         const col = document.getElementById('col-' + course.day);
@@ -102,7 +92,6 @@ function fillSchedule(propId, btn) {
         
         col.appendChild(block);
 
-        // إظهار بانيميشن متسلسل
         setTimeout(() => {
             block.classList.add('show');
         }, idx * 100);
@@ -121,7 +110,6 @@ function toggleComments(show) {
 
 // 7. محاكاة المزامنة
 const syncGrid = document.getElementById('sync-grid');
-// بناء شبكة التقويم فارغة عند البداية
 for(let i=0; i<15; i++) {
     let box = document.createElement('div'); box.className = 'cal-box'; syncGrid.appendChild(box);
 }
@@ -132,7 +120,7 @@ function simulateSync() {
     
     btn.innerHTML = "⏳ جاري الإرسال لجوجل...";
     btn.style.pointerEvents = "none";
-    boxes.forEach(box => box.className = 'cal-box'); // تصفير
+    boxes.forEach(box => box.className = 'cal-box');
 
     let targets = [];
     while(targets.length < 6) {
