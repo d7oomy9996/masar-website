@@ -231,3 +231,95 @@ h1, h2, h3 { font-family: 'Cairo', sans-serif; }
     .bento-card { padding: 30px 20px; transform: none !important; /* إلغاء 3D في الجوال */ }
     .bento-grid { grid-template-columns: 1fr; perspective: none;}
 }
+/* =========================================
+    التفاعلات الدقيقة للكروت (Micro-interactions)
+========================================= */
+
+/* حاوية التفاعلات الأساسية (مخفية افتراضياً) */
+.micro-interaction {
+    margin-top: 20px;
+    height: 0;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ظهور التفاعلات عند تمرير الماوس */
+.bento-card:hover .micro-interaction {
+    height: 40px;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 1. تأثير النجوم (تقييم المحاضرين) */
+.stars-effect { gap: 5px; font-size: 1.5rem; color: #cbd5e1; direction: ltr;}
+.stars-effect span { transition: color 0.3s ease; }
+.bento-card:hover .stars-effect span {
+    color: #f59e0b;
+    transition-delay: var(--delay);
+}
+
+/* 2. تأثير شريط الإنجاز (الخطة الدراسية) */
+.progress-effect { flex-direction: column; gap: 5px; }
+.progress-bar { width: 100%; height: 8px; background: #e2e8f0; border-radius: 10px; overflow: hidden; position: relative; }
+.progress-fill { width: 0%; height: 100%; background: #10b981; border-radius: 10px; transition: width 1s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.bento-card:hover .progress-fill { width: 85%; }
+.progress-text { font-size: 0.75rem; color: #10b981; font-weight: bold; opacity: 0; transition: 0.5s 0.5s; }
+.bento-card:hover .progress-text { opacity: 1; }
+
+/* 3. تأثير التقويم (مزامنة جوجل) */
+.cal-sync-effect {
+    width: 150px; height: 40px; background: #f1f5f9; border: 1px dashed #0ea5e9; border-radius: 8px;
+    position: relative; overflow: hidden;
+}
+.cal-event {
+    position: absolute; top: -30px; left: 10px; right: 10px; background: #0ea5e9; color: white;
+    font-size: 0.7rem; font-weight: bold; padding: 4px; border-radius: 4px; text-align: center;
+    transition: top 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.bento-card:hover .cal-event { top: 8px; }
+
+/* 4. تأثير الجوال (الخلفيات) */
+.phone-effect { height: 60px !important; }
+.phone-screen {
+    width: 30px; height: 60px; border: 2px solid #1e293b; border-radius: 8px;
+    background: #e2e8f0; position: relative; overflow: hidden; transition: 0.3s;
+}
+.phone-screen::after {
+    content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 200%;
+    background: linear-gradient(to bottom, #ec4899, #8b5cf6, #3b82f6);
+    transform: translateY(-50%); transition: transform 1s ease;
+}
+.bento-card:hover .phone-screen::after { transform: translateY(0); }
+
+/* 5. تفاعلات الكرت الكبير (المنسق الذكي) */
+/* ليزر الماسح */
+.bento-scanner {
+    position: absolute; top: 0; left: 0; width: 100%; height: 3px;
+    background: #6366f1; box-shadow: 0 0 15px #6366f1, 0 0 30px #6366f1;
+    opacity: 0; transform: translateY(0); z-index: 0;
+}
+.bento-card.bento-large:hover .bento-scanner {
+    animation: scanAnimation 2s infinite ease-in-out;
+}
+@keyframes scanAnimation {
+    0% { transform: translateY(0); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(200px); opacity: 0; }
+}
+
+/* تروس تعمل (Gears) */
+.bento-gears {
+    position: absolute; top: 20px; left: 20px; font-size: 1.5rem; opacity: 0;
+    transition: 0.3s; display: flex; gap: 5px; color: rgba(255,255,255,0.5); filter: grayscale(1);
+}
+.bento-card.bento-large:hover .bento-gears { opacity: 0.3; }
+.bento-card.bento-large:hover .bento-gears::before { content: '⚙️'; animation: spinRight 3s linear infinite; }
+.bento-card.bento-large:hover .bento-gears::after { content: '⚙️'; animation: spinLeft 3s linear infinite; }
+
+@keyframes spinRight { 100% { transform: rotate(360deg); } }
+@keyframes spinLeft { 100% { transform: rotate(-360deg); } }
