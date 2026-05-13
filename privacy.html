@@ -4,27 +4,32 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>سياسة الخصوصية | مسار</title>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
     <style>
-        :root { --primary: #4f46e5; --primary-light: #e0e7ff; --secondary: #0f172a; --bg-light: #f8fafc; --text-main: #1e293b; --text-sec: #475569; }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'IBM Plex Sans Arabic', sans-serif; }
-        body { background-color: var(--bg-light); color: var(--text-main); line-height: 1.8; }
+        :root { --primary: #4f46e5; --secondary: #0f172a; --bg-light: #f8fafc; --text-main: #1e293b; --text-sec: #64748b; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Tajawal', sans-serif; }
+        body { background-color: var(--bg-light); color: var(--text-main); line-height: 1.8; overflow-x: hidden;}
         
-        .navbar { display: flex; justify-content: space-between; align-items: center; padding: 15px 5%; background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); border-bottom: 1px solid #e2e8f0; position: sticky; top:0; z-index: 100;}
-        .logo { display: flex; align-items: center; text-decoration: none; }
-        .logo img { height: 45px; width: auto; object-fit: contain; transition: transform 0.3s; }
-        
-        .back-btn { display: inline-block; padding: 8px 20px; background: white; color: var(--text-main); border: 1px solid #e2e8f0; border-radius: 8px; text-decoration: none; font-weight: 600; transition: 0.3s; box-shadow: 0 2px 4px rgba(0,0,0,0.02); }
-        .back-btn:hover { border-color: var(--primary); color: var(--primary); }
+        h1, h2, h3 { font-family: 'Cairo', sans-serif; }
 
-        .container { max-width: 850px; margin: 60px auto; background: white; padding: 60px; border-radius: 24px; box-shadow: 0 20px 40px rgba(15, 23, 42, 0.04); border: 1px solid #f1f5f9; }
+        .navbar { display: flex; justify-content: space-between; align-items: center; padding: 15px 5%; background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); border-bottom: 1px solid #e2e8f0; position: sticky; top:0; z-index: 100;}
+        .logo img { height: 40px; transition: 0.3s; }
+        .logo:hover img { transform: scale(1.05); }
+        
+        .back-btn { display: inline-block; padding: 8px 20px; background: white; color: var(--text-main); border: 1px solid #e2e8f0; border-radius: 8px; text-decoration: none; font-weight: 700; transition: 0.3s; box-shadow: 0 2px 4px rgba(0,0,0,0.02); }
+        .back-btn:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-2px); }
+
+        .container { max-width: 850px; margin: 60px auto; background: white; padding: 50px; border-radius: 24px; box-shadow: 0 20px 40px rgba(15, 23, 42, 0.04); border: 1px solid #f1f5f9; animation: slideUp 0.6s ease-out; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
         .page-title { color: var(--secondary); font-size: 2.5rem; font-weight: 800; margin-bottom: 10px; }
         .update-date { display: inline-block; background: var(--bg-light); padding: 5px 15px; border-radius: 50px; color: var(--text-sec); font-size: 0.9rem; font-weight: 500; margin-bottom: 40px; }
         
         h3 { color: var(--secondary); font-size: 1.4rem; font-weight: 700; margin-top: 40px; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
         h3::before { content: ''; display: block; width: 6px; height: 24px; background: var(--primary); border-radius: 4px; }
         
-        p, li { color: var(--text-sec); font-size: 1.1rem; margin-bottom: 15px; line-height: 1.9; }
+        p, li { color: var(--text-sec); font-size: 1.1rem; margin-bottom: 15px; }
         ul { padding-right: 25px; margin-bottom: 20px; }
         ul li::marker { color: var(--primary); font-weight: bold; }
         strong { color: var(--text-main); font-weight: 700; }
@@ -32,7 +37,7 @@
         .footer { text-align: center; padding: 40px 20px; color: var(--text-sec); font-size: 0.95rem; }
         
         @media (max-width: 768px) {
-            .container { margin: 30px 15px; padding: 30px 20px; }
+            .container { margin: 30px 5%; padding: 30px 20px; }
             .page-title { font-size: 2rem; }
         }
     </style>
@@ -52,25 +57,21 @@
         
         <h3>1. المعلومات التي نجمعها وكيفية استخدامها</h3>
         <ul>
-            <li><strong>الوصول إلى تقويم جوجل (Google Calendar API):</strong> عند طلب المزامنة، تطلب الإضافة صلاحية إضافة أحداث إلى تقويمك <code>(.../auth/calendar.events)</code>. يُستخدم هذا الوصول <strong>حصرياً</strong> لإنشاء مواعيد المحاضرات الخاصة بك. نحن لا نقرأ، ولا نعدل، ولا نحذف أي مواعيد سابقة موجودة في تقويمك.</li>
-            <li><strong>بيانات الجدول الجامعي:</strong> تتم معالجة بيانات جدولك وموادك <strong>محلياً</strong> داخل المتصفح الخاص بك (Local Processing) ولا تُرسل لأي خوادم خارجية غير مصرحة.</li>
+            <li><strong>الوصول إلى تقويم جوجل:</strong> عند طلب المزامنة، تطلب الإضافة صلاحية إضافة أحداث إلى تقويمك. يُستخدم هذا الوصول <strong>حصرياً</strong> لإنشاء مواعيد المحاضرات الخاصة بك. نحن لا نقرأ، ولا نعدل، ولا نحذف أي مواعيد سابقة موجودة في تقويمك.</li>
+            <li><strong>بيانات الجدول الجامعي:</strong> تتم معالجة بيانات جدولك وموادك <strong>محلياً</strong> داخل المتصفح الخاص بك (Local Processing) ولا تُرسل لأي خوادم خارجية.</li>
         </ul>
 
-        <h3>2. آليات حماية البيانات (Data Protection)</h3>
-        <p>نحن نستخدم بروتوكولات الأمان القياسية والمشفرة (HTTPS) لضمان أمان جميع الاتصالات بين المتصفح الخاص بك وخوادم جوجل. لا يتم إرسال أي من بياناتك الحساسة أو بيانات التقويم إلى خوادمنا الخاصة.</p>
+        <h3>2. آليات حماية البيانات</h3>
+        <p>نحن نستخدم بروتوكولات الأمان المشفرة لضمان أمان جميع الاتصالات. لا يتم إرسال أي من بياناتك الحساسة أو بيانات التقويم إلى خوادمنا الخاصة.</p>
 
         <h3>3. الاحتفاظ بالبيانات وحذفها</h3>
-        <p><strong>الاحتفاظ بالبيانات:</strong> لا تقوم إضافة "مسار" بتخزين بيانات حسابك الجامعي أو بيانات التقويم على أي قواعد بيانات خارجية أو خوادم سحابية.</p>
-        <p><strong>حذف البيانات:</strong> يمكنك في أي وقت مسح بياناتك تماماً عن طريق إزالة تثبيت الإضافة من متصفحك، أو إلغاء وصول الإضافة إلى تقويم جوجل من خلال إعدادات الأمان في حسابك بجوجل.</p>
+        <p>لا تقوم الإضافة بتخزين بيانات حسابك الجامعي. يمكنك في أي وقت مسح بياناتك تماماً عن طريق إزالة تثبيت الإضافة من متصفحك.</p>
 
         <h3>4. مشاركة البيانات</h3>
-        <p>نحن نلتزم التزاماً قاطعاً بعدم بيع، أو تأجير، أو مشاركة بياناتك، أو معلومات حسابك مع أي جهات خارجية إطلاقاً (Third Parties).</p>
+        <p>نحن نلتزم التزاماً قاطعاً بعدم بيع، أو تأجير، أو مشاركة بياناتك مع أي جهات خارجية إطلاقاً.</p>
 
-        <h3>5. التوافق مع سياسات جوجل</h3>
-        <p>يتوافق استخدام إضافة "مسار" للمعلومات الواردة من واجهات برمجة تطبيقات جوجل (Google APIs) مع سياسة بيانات مستخدمي خدمات جوجل، بما في ذلك متطلبات "الاستخدام المحدود" (Limited Use Requirements).</p>
-
-        <h3>6. التواصل معنا</h3>
-        <p>إذا كانت لديك أي أسئلة، استفسارات، أو ملاحظات تتعلق بخصوصيتك، يسعدنا تواصلك معنا عبر البريد الإلكتروني:<br><strong>d7oomy999678@gmail.com</strong></p>
+        <h3>5. التواصل معنا</h3>
+        <p>إذا كانت لديك أي أسئلة تتعلق بخصوصيتك، يسعدنا تواصلك معنا عبر البريد الإلكتروني:<br><strong>d7oomy999678@gmail.com</strong></p>
     </div>
 
     <footer class="footer">

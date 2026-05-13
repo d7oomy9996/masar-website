@@ -4,27 +4,32 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>الشروط والأحكام | مسار</title>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
     <style>
-        :root { --primary: #4f46e5; --primary-light: #e0e7ff; --secondary: #0f172a; --bg-light: #f8fafc; --text-main: #1e293b; --text-sec: #475569; }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'IBM Plex Sans Arabic', sans-serif; }
-        body { background-color: var(--bg-light); color: var(--text-main); line-height: 1.8; }
+        :root { --primary: #4f46e5; --secondary: #0f172a; --bg-light: #f8fafc; --text-main: #1e293b; --text-sec: #64748b; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Tajawal', sans-serif; }
+        body { background-color: var(--bg-light); color: var(--text-main); line-height: 1.8; overflow-x: hidden;}
         
-        .navbar { display: flex; justify-content: space-between; align-items: center; padding: 15px 5%; background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); border-bottom: 1px solid #e2e8f0; position: sticky; top:0; z-index: 100;}
-        .logo { display: flex; align-items: center; text-decoration: none; }
-        .logo img { height: 45px; width: auto; object-fit: contain; transition: transform 0.3s; }
-        
-        .back-btn { display: inline-block; padding: 8px 20px; background: white; color: var(--text-main); border: 1px solid #e2e8f0; border-radius: 8px; text-decoration: none; font-weight: 600; transition: 0.3s; box-shadow: 0 2px 4px rgba(0,0,0,0.02); }
-        .back-btn:hover { border-color: var(--primary); color: var(--primary); }
+        h1, h2, h3 { font-family: 'Cairo', sans-serif; }
 
-        .container { max-width: 850px; margin: 60px auto; background: white; padding: 60px; border-radius: 24px; box-shadow: 0 20px 40px rgba(15, 23, 42, 0.04); border: 1px solid #f1f5f9; }
+        .navbar { display: flex; justify-content: space-between; align-items: center; padding: 15px 5%; background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); border-bottom: 1px solid #e2e8f0; position: sticky; top:0; z-index: 100;}
+        .logo img { height: 40px; transition: 0.3s; }
+        .logo:hover img { transform: scale(1.05); }
+        
+        .back-btn { display: inline-block; padding: 8px 20px; background: white; color: var(--text-main); border: 1px solid #e2e8f0; border-radius: 8px; text-decoration: none; font-weight: 700; transition: 0.3s; box-shadow: 0 2px 4px rgba(0,0,0,0.02); }
+        .back-btn:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-2px); }
+
+        .container { max-width: 850px; margin: 60px auto; background: white; padding: 50px; border-radius: 24px; box-shadow: 0 20px 40px rgba(15, 23, 42, 0.04); border: 1px solid #f1f5f9; animation: slideUp 0.6s ease-out; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
         .page-title { color: var(--secondary); font-size: 2.5rem; font-weight: 800; margin-bottom: 10px; }
         .update-date { display: inline-block; background: var(--bg-light); padding: 5px 15px; border-radius: 50px; color: var(--text-sec); font-size: 0.9rem; font-weight: 500; margin-bottom: 40px; }
         
         h2 { color: var(--secondary); font-size: 1.4rem; font-weight: 700; margin-top: 40px; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
         h2::before { content: ''; display: block; width: 6px; height: 24px; background: var(--primary); border-radius: 4px; }
         
-        p, li { color: var(--text-sec); font-size: 1.1rem; margin-bottom: 15px; line-height: 1.9; }
+        p, li { color: var(--text-sec); font-size: 1.1rem; margin-bottom: 15px; }
         ul { padding-right: 25px; margin-bottom: 20px; }
         ul li::marker { color: var(--primary); font-weight: bold; }
         strong { color: var(--text-main); font-weight: 700; }
@@ -32,7 +37,7 @@
         .footer { text-align: center; padding: 40px 20px; color: var(--text-sec); font-size: 0.95rem; }
         
         @media (max-width: 768px) {
-            .container { margin: 30px 15px; padding: 30px 20px; }
+            .container { margin: 30px 5%; padding: 30px 20px; }
             .page-title { font-size: 2rem; }
         }
     </style>
@@ -48,41 +53,20 @@
         <h1 class="page-title">الشروط والأحكام</h1>
         <div class="update-date">تاريخ آخر تحديث: 2024</div>
 
-        <p>مرحباً بك في موقع وإضافة "مسار". تنظم هذه الشروط والأحكام استخدامك لخدماتنا الإلكترونية. يُرجى قراءتها بعناية قبل البدء باستخدام الإضافة أو إتمام أي عملية شراء.</p>
+        <p>مرحباً بك في موقع وإضافة "مسار". تنظم هذه الشروط والأحكام استخدامك لخدماتنا الإلكترونية. يُرجى قراءتها بعناية.</p>
 
-        <h2>1. وصف الخدمة (المنتج)</h2>
-        <p>مسار هي خدمة رقمية (إضافة لمتصفح جوجل كروم) مصممة لمساعدة الطلاب الجامعيين في تنسيق جداولهم الدراسية، استعراض تقييمات المحاضرين، وتصدير الجداول لتقويم جوجل. الخدمة <strong>رقمية بالكامل</strong> ولا تتضمن شحن أي منتجات مادية (Physical Goods).</p>
+        <h2>1. وصف الخدمة</h2>
+        <p>مسار هي خدمة رقمية (إضافة لمتصفح جوجل كروم) مصممة لمساعدة الطلاب الجامعيين في تنسيق جداولهم الدراسية، استعراض تقييمات المحاضرين، وتصدير الجداول لتقويم جوجل. الخدمة رقمية بالكامل.</p>
 
-        <h2>2. سياسة الدفع وتسليم الخدمة</h2>
-        <ul>
-            <li>نقبل الدفع عبر البطاقات الائتمانية (فيزا، ماستركارد)، بطاقات مدى، وخدمة Apple Pay.</li>
-            <li>بمجرد إتمام عملية الدفع بنجاح، يتم تفعيل الاشتراك للمستخدم بشكل <strong>فوري وتلقائي</strong> لرقمه الجامعي.</li>
-            <li>يجب على المستخدم تحديث (Refresh) صفحة الإضافة بعد الدفع لتنعكس حالة الاشتراك الجديدة.</li>
-        </ul>
-
-        <h2>3. سياسة الاسترجاع والإلغاء (Refund Policy)</h2>
-        <p>نظراً لطبيعة المنتج كخدمة رقمية (Digital Service) يتم استهلاكها والاستفادة منها فور تفعيلها، فإننا نطبق السياسة التالية:</p>
-        <ul>
-            <li><strong>لا يمكن استرداد المبالغ</strong> المدفوعة بعد تفعيل الاشتراك واستخدام الميزات المدفوعة للإضافة.</li>
-            <li>في حال حدوث خطأ تقني واضح من طرفنا منعك من الاستفادة من الخدمة تماماً، يجب عليك التواصل مع الدعم الفني خلال 48 ساعة من وقت الدفع. سيتم دراسة الحالة، وإذا ثبت وجود خلل تقني لا يمكن حله، يحق للمستخدم استرداد المبلغ.</li>
-            <li>يستغرق إرجاع المبالغ (في الحالات المقبولة) من 7 إلى 14 يوم عمل ليظهر في حساب العميل البنكي.</li>
-        </ul>
-
-        <h2>4. الأسعار والضرائب</h2>
-        <ul>
-            <li>جميع الأسعار المعروضة في صفحة الاشتراك هي بالريال السعودي (SAR).</li>
-            <li>الأسعار المعروضة نهائية وتشمل ضريبة القيمة المضافة (VAT) إن وجدت، ولا توجد أي رسوم خفية.</li>
-        </ul>
-
-        <h2>5. إخلاء المسؤولية</h2>
+        <h2>2. إخلاء المسؤولية</h2>
         <ul>
             <li>إضافة "مسار" هي أداة مساعدة <strong>مستقلة</strong> وليست مرتبطة أو معتمدة من قبل إدارة الجامعة بشكل رسمي.</li>
             <li>دور الإضافة يقتصر على المساعدة في (تنسيق واختيار) المواد. يجب على الطالب إتمام عملية (التسجيل الفعلي) بنفسه من خلال البوابة الرسمية للجامعة.</li>
-            <li>نحن لا نتحمل المسؤولية عن أي أخطاء يقوم بها الطالب في التسجيل، أو تعارض أوقات الاختبارات، أو إغلاق الشعب الجامعية من قبل الجامعة.</li>
+            <li>نحن لا نتحمل المسؤولية عن أي أخطاء يقوم بها الطالب في التسجيل، أو تعارض أوقات الاختبارات، أو إغلاق الشعب الجامعية.</li>
         </ul>
 
-        <h2>6. حقوق الملكية الفكرية</h2>
-        <p>جميع حقوق الملكية الفكرية لتصميم الإضافة، الأكواد البرمجية، والمحتوى المعروض تعود بشكل حصري لفريق تطوير "مسار". يُمنع منعاً باتاً هندسة الإضافة عكسياً، إعادة بيع الخدمة، أو استغلالها تجارياً دون إذن خطي مسبق.</p>
+        <h2>3. حقوق الملكية الفكرية</h2>
+        <p>جميع حقوق الملكية الفكرية لتصميم الإضافة، الأكواد البرمجية، والمحتوى المعروض تعود بشكل حصري لفريق تطوير "مسار". يُمنع منعاً باتاً هندسة الإضافة عكسياً أو استغلالها تجارياً دون إذن خطي مسبق.</p>
 
     </div>
 

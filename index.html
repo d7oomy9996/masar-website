@@ -6,7 +6,6 @@
     <title>مسار | رفيقك الذكي لجدولك الجامعي</title>
     <meta name="description" content="إضافة مسار لمتصفح كروم تساعد طلاب جامعة القصيم في تنسيق الجداول، مزامنة تقويم جوجل، وتقييم المحاضرين بكل سهولة.">
     
-    <!-- خطوط عصرية وفخمة -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -14,21 +13,15 @@
     <style>
         :root {
             --primary: #4f46e5;
-            --primary-dark: #3730a3;
             --secondary: #0f172a;
             --text-main: #1e293b;
             --text-sec: #64748b;
             --bg-light: #f8fafc;
-            --white: #ffffff;
-            --glass-bg: rgba(255, 255, 255, 0.7);
+            --glass-bg: rgba(255, 255, 255, 0.8);
             --glass-border: rgba(255, 255, 255, 0.5);
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             font-family: 'Tajawal', sans-serif;
@@ -36,327 +29,158 @@
             color: var(--text-main);
             overflow-x: hidden;
             line-height: 1.7;
+            scroll-behavior: smooth;
         }
 
-        h1, h2, h3, .brand-font {
-            font-family: 'Cairo', sans-serif;
-        }
+        h1, h2, h3 { font-family: 'Cairo', sans-serif; }
 
-        /* =========================================
-           الخلفية الديناميكية (الكرات المضيئة)
-           ========================================= */
-        .bg-orbs {
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100vh;
-            overflow: hidden; z-index: -1;
-        }
-        .orb {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(80px);
-            opacity: 0.5;
-            animation: floatOrb 10s infinite alternate ease-in-out;
-        }
-        .orb-1 { top: -10%; right: -5%; width: 500px; height: 500px; background: rgba(79, 70, 229, 0.4); animation-delay: 0s; }
-        .orb-2 { bottom: 10%; left: -10%; width: 400px; height: 400px; background: rgba(168, 85, 247, 0.3); animation-delay: -5s; }
+        /* --- خلفية متحركة --- */
+        .bg-orbs { position: absolute; top: 0; left: 0; width: 100%; height: 100vh; overflow: hidden; z-index: -1; }
+        .orb { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.5; animation: floatOrb 10s infinite alternate ease-in-out; }
+        .orb-1 { top: -10%; right: -5%; width: 50vw; height: 500px; background: rgba(79, 70, 229, 0.3); }
+        .orb-2 { bottom: 10%; left: -10%; width: 40vw; height: 400px; background: rgba(168, 85, 247, 0.2); animation-delay: -5s; }
 
         @keyframes floatOrb {
             0% { transform: translate(0, 0) scale(1); }
             100% { transform: translate(30px, 50px) scale(1.1); }
         }
 
-        /* =========================================
-           الشريط العلوي (Navbar - Glassmorphism)
-           ========================================= */
+        /* --- الهيدر (النافبار) --- */
         .navbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 15px 5%;
-            background: var(--glass-bg);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            position: fixed;
-            width: 100%;
-            top: 0;
-            z-index: 1000;
-            border-bottom: 1px solid var(--glass-border);
-            transition: all 0.3s ease;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 15px 5%; background: var(--glass-bg); backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px); position: fixed; width: 100%; top: 0;
+            z-index: 1000; border-bottom: 1px solid var(--glass-border); transition: all 0.3s;
         }
+        .navbar.scrolled { padding: 10px 5%; box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
 
-        .logo { display: flex; align-items: center; text-decoration: none; gap: 10px; }
-        .logo img { height: 45px; transition: 0.3s; }
-        .logo:hover img { transform: scale(1.05) rotate(-5deg); }
-        .logo-text { font-family: 'Cairo'; font-weight: 900; font-size: 1.8rem; color: var(--primary); letter-spacing: -1px;}
+        .logo img { height: 40px; transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .logo:hover img { transform: scale(1.1) rotate(-5deg); }
 
         .nav-links { display: flex; gap: 30px; align-items: center; }
-        .nav-links a { text-decoration: none; color: var(--text-main); font-weight: 700; font-size: 1.1rem; transition: 0.3s; }
+        .nav-links a { text-decoration: none; color: var(--text-main); font-weight: 700; font-size: 1.1rem; transition: 0.3s; position: relative; }
+        .nav-links a::after { content: ''; position: absolute; width: 0; height: 3px; background: var(--primary); bottom: -5px; right: 0; transition: 0.3s; border-radius: 5px; }
         .nav-links a:hover { color: var(--primary); }
+        .nav-links a:hover::after { width: 100%; }
 
-        /* =========================================
-           القسم الرئيسي (Hero Section)
-           ========================================= */
-        .hero {
-            position: relative;
-            padding: 180px 5% 100px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            min-height: 100vh;
-            gap: 50px;
-        }
+        /* --- القسم الرئيسي (Hero) --- */
+        .hero { position: relative; padding: 160px 5% 80px; display: flex; align-items: center; justify-content: space-between; min-height: 100vh; gap: 50px; }
+        .hero-text { flex: 1.1; max-width: 650px; opacity: 0; transform: translateY(30px); animation: fadeInUp 1s forwards cubic-bezier(0.16, 1, 0.3, 1); }
+        .hero-text h1 { font-size: 4rem; font-weight: 900; line-height: 1.2; color: var(--secondary); margin-bottom: 25px; }
+        .hero-text h1 span { background: linear-gradient(135deg, var(--primary) 0%, #a855f7 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero-text p { font-size: 1.25rem; color: var(--text-sec); margin-bottom: 40px; font-weight: 500; line-height: 1.8; }
 
-        .hero-text {
-            flex: 1.1;
-            max-width: 650px;
-            animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-
-        .hero-text h1 {
-            font-size: 4.5rem;
-            font-weight: 900;
-            line-height: 1.1;
-            color: var(--secondary);
-            margin-bottom: 25px;
-            letter-spacing: -1px;
-        }
-
-        .hero-text h1 span {
-            background: linear-gradient(135deg, var(--primary) 0%, #a855f7 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            position: relative;
-            display: inline-block;
-        }
-
-        .hero-text p {
-            font-size: 1.3rem;
-            color: var(--text-sec);
-            margin-bottom: 40px;
-            font-weight: 500;
-            line-height: 1.8;
-        }
-
-        /* 🚀 الزر الخورافي لمتجر كروم */
-        .chrome-btn-wrapper {
-            position: relative;
-            display: inline-block;
-        }
-        
-        /* تأثير النبض خلف الزر */
-        .chrome-btn-wrapper::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: linear-gradient(135deg, var(--primary), #8b5cf6);
-            border-radius: 16px;
-            filter: blur(15px);
-            opacity: 0.6;
-            animation: pulseGlow 2s infinite alternate;
-            z-index: -1;
-        }
-
-        @keyframes pulseGlow {
-            0% { transform: scale(0.95); opacity: 0.5; }
-            100% { transform: scale(1.05); opacity: 0.8; }
-        }
+        /* زر متجر كروم */
+        .chrome-btn-wrapper { position: relative; display: inline-block; transition: 0.3s; }
+        .chrome-btn-wrapper::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, var(--primary), #8b5cf6); border-radius: 16px; filter: blur(15px); opacity: 0.6; animation: pulseGlow 2s infinite alternate; z-index: -1; }
+        @keyframes pulseGlow { 0% { transform: scale(0.95); opacity: 0.5; } 100% { transform: scale(1.05); opacity: 0.8; } }
 
         .chrome-btn {
-            position: relative;
-            display: inline-flex;
-            align-items: center;
-            gap: 15px;
-            background: var(--secondary);
-            color: white;
-            padding: 18px 45px;
-            border-radius: 16px;
-            font-family: 'Cairo', sans-serif;
-            font-size: 1.4rem;
-            font-weight: 800;
-            text-decoration: none;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            border: 1px solid rgba(255,255,255,0.1);
+            position: relative; display: inline-flex; align-items: center; gap: 15px;
+            background: var(--secondary); color: white; padding: 18px 45px; border-radius: 16px;
+            font-family: 'Cairo', sans-serif; font-size: 1.4rem; font-weight: 800; text-decoration: none;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); overflow: hidden;
             box-shadow: inset 0 2px 4px rgba(255,255,255,0.1), 0 10px 20px rgba(0,0,0,0.2);
-            overflow: hidden;
         }
-
         .chrome-btn::after {
             content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
             background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
             transform: skewX(-20deg); transition: 0.5s;
         }
-
-        .chrome-btn:hover {
-            transform: translateY(-5px);
-            box-shadow: inset 0 2px 4px rgba(255,255,255,0.2), 0 15px 30px rgba(15, 23, 42, 0.4);
-            background: #000;
-        }
-
+        .chrome-btn:hover { transform: translateY(-5px) scale(1.02); box-shadow: inset 0 2px 4px rgba(255,255,255,0.2), 0 20px 40px rgba(15, 23, 42, 0.4); background: #000; }
         .chrome-btn:hover::after { left: 200%; }
-
         .chrome-btn svg { width: 32px; height: 32px; }
+        .chrome-btn:active { transform: scale(0.95); }
 
-        .availability {
-            margin-top: 15px;
-            font-size: 0.95rem;
-            color: var(--text-sec);
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
+        .availability { margin-top: 20px; font-size: 0.95rem; color: var(--text-sec); font-weight: 600; display: flex; align-items: center; gap: 8px; }
 
-        /* 💻 إطار العرض (App Mockup) */
-        .hero-image {
-            flex: 1;
-            perspective: 1000px;
-            animation: fadeUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-            animation-delay: 0.2s;
-            opacity: 0;
-        }
-
+        /* نافذة العرض (Mockup) */
+        .hero-image { flex: 1; perspective: 1000px; opacity: 0; transform: translateY(30px); animation: fadeInUp 1s 0.2s forwards cubic-bezier(0.16, 1, 0.3, 1); }
         .mockup-window {
-            background: rgba(255, 255, 255, 0.4);
-            border: 1px solid rgba(255,255,255,0.8);
-            backdrop-filter: blur(20px);
-            border-radius: 24px;
-            padding: 10px;
+            background: rgba(255, 255, 255, 0.4); border: 1px solid rgba(255,255,255,0.8);
+            backdrop-filter: blur(20px); border-radius: 24px; padding: 10px;
             box-shadow: 0 30px 60px rgba(15, 23, 42, 0.15);
             transform: rotateY(-10deg) rotateX(5deg) scale(0.95);
-            transition: all 0.5s ease;
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
             animation: floatMockup 6s ease-in-out infinite;
         }
-
-        @keyframes floatMockup {
-            0%, 100% { transform: translateY(0) rotateY(-10deg) rotateX(5deg) scale(0.95); }
-            50% { transform: translateY(-20px) rotateY(-8deg) rotateX(8deg) scale(0.97); }
-        }
-
-        .mockup-window:hover {
-            transform: rotateY(0) rotateX(0) scale(1) translateY(-10px);
-        }
-
-        .mockup-header {
-            display: flex; gap: 8px; padding: 10px 10px 15px;
-        }
+        @keyframes floatMockup { 0%, 100% { transform: translateY(0) rotateY(-10deg) rotateX(5deg) scale(0.95); } 50% { transform: translateY(-20px) rotateY(-8deg) rotateX(8deg) scale(0.97); } }
+        .mockup-window:hover { transform: rotateY(0) rotateX(0) scale(1) translateY(-10px); animation-play-state: paused; }
+        .mockup-header { display: flex; gap: 8px; padding: 10px 10px 15px; }
         .mockup-dot { width: 12px; height: 12px; border-radius: 50%; }
-        .dot-r { background: #ff5f56; }
-        .dot-y { background: #ffbd2e; }
-        .dot-g { background: #27c93f; }
+        .mockup-window img { width: 100%; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); display: block; }
 
-        .mockup-window img {
-            width: 100%;
-            border-radius: 12px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-            display: block;
-        }
-
-        /* =========================================
-           شبكة المميزات (Bento Grid 2.0)
-           ========================================= */
-        .features {
-            padding: 100px 5%;
-            background: white;
-            position: relative;
-        }
-
+        /* --- المميزات (Bento Grid) --- */
+        .features { padding: 100px 5%; background: white; position: relative; }
         .section-header { text-align: center; margin-bottom: 60px; }
         .section-header h2 { font-size: 3rem; color: var(--secondary); font-weight: 900; margin-bottom: 15px; }
         .section-header p { font-size: 1.2rem; color: var(--text-sec); }
 
-        .bento-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 25px;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
+        .bento-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; max-width: 1200px; margin: 0 auto; }
+        
         .bento-card {
-            background: var(--bg-light);
-            border-radius: 30px;
-            padding: 40px;
-            border: 1px solid var(--border-color);
-            transition: all 0.4s ease;
-            position: relative;
-            overflow: hidden;
-            z-index: 1;
+            background: var(--bg-light); border-radius: 30px; padding: 40px; border: 1px solid #e2e8f0;
+            position: relative; overflow: hidden; z-index: 1;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            opacity: 0; transform: translateY(40px); /* للأنيميشن عند السكرول */
         }
-
+        
+        /* 🔮 تأثير تتبع الماوس المضيء (Mouse Tracking Glow) */
         .bento-card::before {
-            content: ''; position: absolute; top: 0; right: 0; width: 100%; height: 100%;
-            background: linear-gradient(135deg, transparent, rgba(255,255,255,0.8));
-            z-index: -1; opacity: 0; transition: 0.4s;
+            content: ''; position: absolute; left: 0; top: 0; width: 100%; height: 100%;
+            background: radial-gradient(800px circle at var(--mouse-x, 0) var(--mouse-y, 0), rgba(79, 70, 229, 0.08), transparent 40%);
+            z-index: -1; opacity: 0; transition: opacity 0.3s; pointer-events: none;
         }
 
-        .bento-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.06);
-            border-color: #cbd5e1;
-        }
+        .bento-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.06); border-color: #cbd5e1; }
         .bento-card:hover::before { opacity: 1; }
 
-        .bento-large {
-            grid-column: span 2;
-            background: linear-gradient(135deg, var(--secondary) 0%, #1e293b 100%);
-            color: white;
-            border: none;
-            box-shadow: inset 0 2px 10px rgba(255,255,255,0.1);
-        }
+        .bento-large { grid-column: span 2; background: linear-gradient(135deg, var(--secondary) 0%, #1e293b 100%); color: white; border: none; }
         .bento-large h3 { color: white; }
-        .bento-large p { color: #94a3b8; }
+        .bento-large p { color: #cbd5e1; }
         
         .bento-icon {
-            width: 70px; height: 70px;
-            background: white;
-            border-radius: 20px;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 2rem; margin-bottom: 25px;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
-            transition: 0.3s;
+            width: 70px; height: 70px; background: white; border-radius: 20px;
+            display: flex; align-items: center; justify-content: center; font-size: 2rem; margin-bottom: 25px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05); transition: 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
         .bento-large .bento-icon { background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); }
-        .bento-card:hover .bento-icon { transform: scale(1.1) rotate(5deg); }
+        .bento-card:hover .bento-icon { transform: scale(1.15) rotate(10deg); }
 
         .bento-card h3 { font-size: 1.6rem; font-weight: 800; margin-bottom: 15px; color: var(--secondary); }
         .bento-card p { font-size: 1.1rem; color: var(--text-sec); line-height: 1.7; }
 
-        /* =========================================
-           الفوتر (Footer)
-           ========================================= */
-        .footer {
-            background: var(--bg-light);
-            padding: 50px 5%;
-            text-align: center;
-            border-top: 1px solid var(--border-color);
-        }
+        /* --- الفوتر --- */
+        .footer { background: var(--bg-light); padding: 50px 5%; text-align: center; border-top: 1px solid #e2e8f0; }
         .footer-links { display: flex; justify-content: center; gap: 30px; margin-bottom: 20px; flex-wrap: wrap; }
-        .footer-links a { color: var(--text-sec); text-decoration: none; font-weight: 600; font-size: 1.1rem; transition: 0.2s; }
+        .footer-links a { color: var(--text-sec); text-decoration: none; font-weight: 700; font-size: 1.1rem; transition: 0.2s; }
         .footer-links a:hover { color: var(--primary); }
-        .footer p { color: #94a3b8; font-weight: 500; }
 
-        /* =========================================
-           Animations & Responsive
-           ========================================= */
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(40px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+        /* --- الأنيميشنات والتجاوب --- */
+        @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+        .reveal.active { animation: fadeInUp 0.8s forwards cubic-bezier(0.16, 1, 0.3, 1); }
 
-        @media (max-width: 992px) {
-            .hero { flex-direction: column; text-align: center; padding-top: 150px; }
+        /* للآيباد (Tablets) */
+        @media (max-width: 1024px) {
+            .hero { flex-direction: column; text-align: center; padding-top: 120px; }
             .hero-text { flex: none; width: 100%; align-items: center; display: flex; flex-direction: column; }
             .hero-text h1 { font-size: 3.5rem; }
-            .mockup-window { transform: scale(1); animation: none; margin-top: 30px;}
+            .mockup-window { transform: scale(1); animation: none; margin-top: 20px; }
             .mockup-window:hover { transform: scale(1.02); }
-            .bento-grid { grid-template-columns: 1fr; }
             .bento-large { grid-column: span 1; }
         }
+
+        /* للجوال (Mobiles) */
         @media (max-width: 768px) {
-            .nav-links { display: none; }
-            .hero-text h1 { font-size: 2.8rem; }
-            .chrome-btn { padding: 15px 30px; font-size: 1.2rem; }
-            .section-header h2 { font-size: 2.3rem; }
+            .nav-links { display: none; /* إخفاء الروابط في الجوال لتبدو الصفحة أنظف */ }
+            .hero { padding-top: 120px; }
+            .hero-text h1 { font-size: 2.5rem; }
+            .hero-text p { font-size: 1.1rem; }
+            .chrome-btn { padding: 15px 25px; font-size: 1.1rem; width: 100%; justify-content: center;}
+            .chrome-btn-wrapper { width: 100%; }
+            .section-header h2 { font-size: 2.2rem; }
+            .bento-card { padding: 30px 20px; }
+            .bento-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -368,17 +192,16 @@
         <div class="orb orb-2"></div>
     </div>
 
-    <!-- الشريط العلوي -->
-    <header class="navbar">
+    <!-- النافبار -->
+    <header class="navbar" id="navbar">
         <a href="index.html" class="logo">
-            <!-- يرجى التأكد من مسار الشعار واسمه في ملفاتك -->
-            <img src="assets/new-logo.png" alt="شعار مسار" onerror="this.style.display='none'">
-            <span class="logo-text">مسار</span>
+            <!-- 🎯 الشعار الفعلي -->
+            <img src="logo.png" alt="شعار مسار" onerror="this.src='https://via.placeholder.com/100x40?text=Masar'">
         </a>
         <nav class="nav-links">
             <a href="#features">القدرات</a>
-            <a href="pages/subscription/subscription.html">الاشتراك</a>
-            <a href="pages/subscription/privacy.html">الخصوصية</a>
+            <a href="privacy.html">الخصوصية</a>
+            <a href="terms-of-use.html">الشروط</a>
         </nav>
     </header>
 
@@ -388,7 +211,6 @@
             <h1>رتب مسيرتك الجامعية.<br><span>بضغطة زر واحدة.</span></h1>
             <p>رفيقك الذكي الذي يختصر عليك ساعات من التفكير والتخطيط في بداية كل ترم. نسّق، قيّم الدكاترة، وصدر جدولك لتقويم جوجل بكل احترافية.</p>
             
-            <!-- الزر الخورافي -->
             <div class="chrome-btn-wrapper">
                 <a href="https://chromewebstore.google.com/detail/edpomamlcmdpimlnokmanhikhnlgocng?utm_source=item-share-cb" target="_blank" class="chrome-btn">
                     <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -410,54 +232,49 @@
         <div class="hero-image">
             <div class="mockup-window">
                 <div class="mockup-header">
-                    <div class="mockup-dot dot-r"></div>
-                    <div class="mockup-dot dot-y"></div>
-                    <div class="mockup-dot dot-g"></div>
+                    <div class="mockup-dot" style="background:#ff5f56"></div>
+                    <div class="mockup-dot" style="background:#ffbd2e"></div>
+                    <div class="mockup-dot" style="background:#27c93f"></div>
                 </div>
-                <!-- صورة تعبيرية لشكل الإضافة (استبدلها بصورة حقيقية لصفحة المنسق من مسار) -->
+                <!-- صورة تعبيرية لشكل الإضافة -->
                 <img src="https://images.unsplash.com/photo-1555421689-d68471e189f2?q=80&w=800&auto=format&fit=crop" alt="واجهة مسار">
             </div>
         </div>
     </section>
 
-    <!-- قسم المميزات (Bento Grid) -->
+    <!-- قسم المميزات -->
     <section id="features" class="features">
-        <div class="section-header">
+        <div class="section-header reveal">
             <h2>كل ما تحتاجه في مكان واحد</h2>
             <p>أدوات بُنيت خصيصاً لطلاب جامعة القصيم لحل أزمات التسجيل</p>
         </div>
         
         <div class="bento-grid">
-            <!-- الكرت الكبير (المنسق الذكي) -->
-            <div class="bento-card bento-large">
+            <div class="bento-card bento-large reveal">
                 <div class="bento-icon">🤖</div>
                 <h3>المنسق الذكي للجداول</h3>
                 <p>أداة جبارة تقوم بتجربة آلاف الاحتمالات لجدولك الدراسي بناءً على رغباتك (أيام الأوف، أوقات الفراغ، والدكاترة المفضلين) لتخرج لك بالجدول المثالي لتخصصك في ثوانٍ معدودة.</p>
             </div>
 
-            <!-- كرت تقويم جوجل -->
-            <div class="bento-card">
+            <div class="bento-card reveal" style="animation-delay: 0.1s;">
                 <div class="bento-icon" style="color: #0ea5e9;">📅</div>
                 <h3>مزامنة تقويم جوجل</h3>
                 <p>بنقرة زر واحدة، قم بتصدير جدولك الجامعي بأوقات المحاضرات والاختبارات إلى تقويم جوجل ليصلك إشعار قبل كل كلاس.</p>
             </div>
 
-            <!-- كرت تقييم الدكاترة -->
-            <div class="bento-card">
+            <div class="bento-card reveal" style="animation-delay: 0.2s;">
                 <div class="bento-icon" style="color: #f59e0b;">🌟</div>
                 <h3>تقييم المحاضرين</h3>
                 <p>نظام تقييم مبني على تجارب حقيقية لطلاب الجامعة. اكتشف أفضل الدكاترة واقرأ تعليقات الطلاب قبل تسجيل المادة.</p>
             </div>
 
-            <!-- كرت استخراج الصور -->
-            <div class="bento-card">
+            <div class="bento-card reveal" style="animation-delay: 0.3s;">
                 <div class="bento-icon" style="color: #ec4899;">📱</div>
                 <h3>خلفيات للآيباد والجوال</h3>
                 <p>حوّل جدولك المعقد إلى صورة فنية مصممة خصيصاً لتكون خلفية لشاشة جوالك أو جهازك اللوحي لتبقى على إطلاع دائم.</p>
             </div>
             
-            <!-- كرت الخطة -->
-            <div class="bento-card">
+            <div class="bento-card reveal" style="animation-delay: 0.4s;">
                 <div class="bento-icon" style="color: #10b981;">🗺️</div>
                 <h3>تتبع الخطة الدراسية</h3>
                 <p>اسحب خطتك الدراسية بالكامل لتعرف المواد المتبقية لك وتقوم بفلترتها داخل المنسق حسب المستوى الدراسي.</p>
@@ -469,12 +286,43 @@
     <footer class="footer">
         <div class="footer-links">
             <a href="index.html">الرئيسية</a>
-            <a href="pages/subscription/subscription.html">الاشتراك</a>
-            <a href="pages/subscription/privacy.html">سياسة الخصوصية</a>
-            <a href="pages/subscription/terms-of-use.html">الشروط والأحكام</a>
+            <!-- 🎯 تم تصحيح مسارات الصفحات هنا -->
+            <a href="privacy.html">سياسة الخصوصية</a>
+            <a href="terms-of-use.html">الشروط والأحكام</a>
         </div>
         <p>&copy; 2024 مسار (Masar). جميع الحقوق محفوظة.</p>
     </footer>
 
+    <!-- سكربتات التفاعلية الخرافية -->
+    <script>
+        // 1. تصغير النافبار عند النزول للأسفل
+        window.addEventListener('scroll', () => {
+            document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // 2. تأثير تتبع الماوس المضيء للكروت (Glow Effect)
+        document.querySelectorAll('.bento-card').forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+            });
+        });
+
+        // 3. كشف العناصر عند التمرير (Scroll Reveal)
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+    </script>
 </body>
 </html>
