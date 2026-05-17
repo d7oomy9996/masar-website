@@ -23,22 +23,27 @@
         .container { max-width: 850px; margin: 60px auto; background: white; padding: 50px; border-radius: 24px; box-shadow: 0 20px 40px rgba(15, 23, 42, 0.04); border: 1px solid #f1f5f9; animation: slideUp 0.6s ease-out; }
         @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
 
-        .page-title { color: var(--secondary); font-size: 2.5rem; font-weight: 800; margin-bottom: 10px; }
+        .page-title { color: var(--secondary); font-size: 2.2rem; font-weight: 800; margin-bottom: 10px; }
         .update-date { display: inline-block; background: var(--bg-light); padding: 5px 15px; border-radius: 50px; color: var(--text-sec); font-size: 0.9rem; font-weight: 500; margin-bottom: 40px; }
         
-        h3 { color: var(--secondary); font-size: 1.4rem; font-weight: 700; margin-top: 40px; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
-        h3::before { content: ''; display: block; width: 6px; height: 24px; background: var(--primary); border-radius: 4px; }
+        h3 { color: var(--secondary); font-size: 1.3rem; font-weight: 700; margin-top: 40px; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; direction: ltr; justify-content: flex-end;}
+        h3::after { content: ''; display: block; width: 6px; height: 24px; background: var(--primary); border-radius: 4px; }
         
         p, li { color: var(--text-sec); font-size: 1.1rem; margin-bottom: 15px; }
         ul { padding-right: 25px; margin-bottom: 20px; }
         ul li::marker { color: var(--primary); font-weight: bold; }
         strong { color: var(--text-main); font-weight: 700; }
 
+        /* تنسيق مخصص للنص الإنجليزي ليظهر بشكل سليم */
+        .en-text { direction: ltr; display: block; text-align: left; color: var(--text-main); font-weight: 500; margin-bottom: 5px; }
+        .ar-text { display: block; margin-bottom: 15px; }
+        .policy-link { color: var(--primary); text-decoration: underline; font-weight: bold; }
+
         .footer { text-align: center; padding: 40px 20px; color: var(--text-sec); font-size: 0.95rem; }
         
         @media (max-width: 768px) {
             .container { margin: 30px 5%; padding: 30px 20px; }
-            .page-title { font-size: 2rem; }
+            .page-title { font-size: 1.8rem; }
         }
     </style>
 </head>
@@ -50,32 +55,76 @@
     </header>
 
     <div class="container">
-        <h1 class="page-title">سياسة الخصوصية</h1>
-        <div class="update-date">تاريخ آخر تحديث: أبريل 2024</div>
+        <h1 class="page-title">Privacy Policy | سياسة الخصوصية</h1>
+        <div class="update-date">تاريخ آخر تحديث: فبراير 2024 | Last Updated: February 2024</div>
         
-        <p>نحن في إضافة <strong>"مسار"</strong> نضع حماية بياناتك وخصوصيتك على رأس أولوياتنا. توضح هذه الوثيقة بشفافية كيفية تعاملنا مع البيانات عند استخدامك للإضافة.</p>
+        <p>
+            <span class="en-text">Welcome to Masar. We are committed to protecting your privacy. This Privacy Policy explains how we collect, use, and safeguard your information when you use the Masar Chrome Extension.</span>
+            <span class="ar-text">أهلاً بك في إضافة مسار. نحن ملتزمون بحماية خصوصيتك. توضح سياسة الخصوصية هذه كيف نقوم بجمع واستخدام وحماية معلوماتك عند استخدامك للإضافة.</span>
+        </p>
         
-        <h3>1. المعلومات التي نجمعها وكيفية استخدامها</h3>
+        <h3>Information We Collect | البيانات التي نجمعها .1</h3>
+        <p>
+            <span class="en-text">Masar collects the minimum amount of data necessary to provide its core features:</span>
+            <span class="ar-text">تجمع إضافة مسار الحد الأدنى من البيانات اللازمة لتقديم ميزاتها الأساسية:</span>
+        </p>
         <ul>
-            <li><strong>الوصول إلى تقويم جوجل:</strong> عند طلب المزامنة، تطلب الإضافة صلاحية إضافة أحداث إلى تقويمك. يُستخدم هذا الوصول <strong>حصرياً</strong> لإنشاء مواعيد المحاضرات الخاصة بك. نحن لا نقرأ، ولا نعدل، ولا نحذف أي مواعيد سابقة موجودة في تقويمك.</li>
-            <li><strong>بيانات الجدول الجامعي:</strong> تتم معالجة بيانات جدولك وموادك <strong>محلياً</strong> داخل المتصفح الخاص بك (Local Processing) ولا تُرسل لأي خوادم خارجية.</li>
+            <li>
+                <span class="en-text"><strong>Local Data:</strong> Your university schedules, saved courses, and extension preferences are saved locally on your browser (Chrome Local Storage) and are NEVER sent to our servers.</span>
+                <span class="ar-text"><strong>بيانات محلية:</strong> جداولك الجامعية، المقررات المحفوظة، وتفضيلات الإضافة يتم حفظها محلياً في متصفحك ولا يتم إرسالها إلى خوادمنا إطلاقاً.</span>
+            </li>
+            <li>
+                <span class="en-text"><strong>Anonymized Data:</strong> To manage instructor reviews and avoid duplicate ratings, we collect your Student ID. However, the ID is strongly HASHED before leaving your browser. We cannot see your real Student ID. We also collect your College and Major to personalize the dashboard.</span>
+                <span class="ar-text"><strong>بيانات مشفرة:</strong> لإدارة تقييمات المحاضرين ومنع التكرار، نقوم بجمع الرقم الجامعي. ومع ذلك، يتم تشفير الرقم (Hashed) بالكامل قبل مغادرة متصفحك ولا يمكننا معرفة رقمك الحقيقي. نجمع أيضاً اسم كليتك وتخصصك لتخصيص واجهة الإضافة.</span>
+            </li>
+            <li>
+                <span class="en-text"><strong>Instructor Reviews:</strong> Comments and ratings you submit are stored securely in our database (Supabase) to be shared with other students.</span>
+                <span class="ar-text"><strong>تقييمات المحاضرين:</strong> التعليقات والتقييمات التي ترسلها يتم حفظها بشكل آمن في قاعدة بياناتنا لمشاركتها مع الطلاب الآخرين.</span>
+            </li>
         </ul>
 
-        <h3>2. آليات حماية البيانات</h3>
-        <p>نحن نستخدم بروتوكولات الأمان المشفرة لضمان أمان جميع الاتصالات. لا يتم إرسال أي من بياناتك الحساسة أو بيانات التقويم إلى خوادمنا الخاصة.</p>
+        <h3>Google Calendar API Usage | استخدام تقويم جوجل .2</h3>
+        <p>
+            <span class="en-text">Masar offers a feature to export your university schedule to Google Calendar.</span>
+            <span class="ar-text">تقدم إضافة مسار ميزة تصدير جدولك الجامعي إلى تقويم جوجل.</span>
+        </p>
+        <ul>
+            <li>
+                <span class="en-text">We only request permission to <strong>CREATE</strong> new events (your classes and exams) in your calendar.</span>
+                <span class="ar-text">نحن نطلب الصلاحية فقط لـ <strong>إنشاء</strong> أحداث جديدة (محاضراتك واختباراتك) في تقويمك.</span>
+            </li>
+            <li>
+                <span class="en-text">We <strong>DO NOT</strong> read, modify, or delete any of your existing personal calendar events.</span>
+                <span class="ar-text">نحن <strong>لا</strong> نقوم بقراءة، أو تعديل، أو حذف أي من أحداث تقويمك الشخصية الحالية.</span>
+            </li>
+            <li>
+                <span class="en-text">Masar's use and transfer of information received from Google APIs to any other app will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" class="policy-link" target="_blank">Google API Services User Data Policy</a>, including the Limited Use requirements.</span>
+                <span class="ar-text">يتوافق استخدام مسار لأي معلومات يتم تلقيها من واجهات برمجة تطبيقات جوجل مع سياسة بيانات مستخدم خدمات جوجل، بما في ذلك متطلبات الاستخدام المحدود.</span>
+            </li>
+        </ul>
 
-        <h3>3. الاحتفاظ بالبيانات وحذفها</h3>
-        <p>لا تقوم الإضافة بتخزين بيانات حسابك الجامعي. يمكنك في أي وقت مسح بياناتك تماماً عن طريق إزالة تثبيت الإضافة من متصفحك.</p>
+        <h3>Data Sharing and Selling | مشاركة وبيع البيانات .3</h3>
+        <p>
+            <span class="en-text">We strictly adhere to the Chrome Web Store Limited Use Policy. We <strong>DO NOT</strong> sell, rent, or share any of your personal data or extension data with third parties for advertising or any other purposes.</span>
+            <span class="ar-text">نحن نلتزم تماماً بسياسة الاستخدام المحدود لمتجر كروم. نحن <strong>لا</strong> نبيع، أو نؤجر، أو نشارك أيًا من بياناتك الشخصية أو بيانات الإضافة مع أطراف ثالثة لأغراض إعلانية أو أي أغراض أخرى.</span>
+        </p>
 
-        <h3>4. مشاركة البيانات</h3>
-        <p>نحن نلتزم التزاماً قاطعاً بعدم بيع، أو تأجير، أو مشاركة بياناتك مع أي جهات خارجية إطلاقاً.</p>
+        <h3>Data Security | أمن البيانات .4</h3>
+        <p>
+            <span class="en-text">Your anonymized data and reviews are stored using secure, industry-standard databases (Supabase) with strict Row Level Security (RLS) policies to prevent unauthorized access or deletion.</span>
+            <span class="ar-text">يتم حفظ بياناتك المشفرة وتقييماتك باستخدام قواعد بيانات آمنة ومتوافقة مع معايير الصناعة مع سياسات أمان صارمة لمنع الوصول غير المصرح به أو الحذف.</span>
+        </p>
 
-        <h3>5. التواصل معنا</h3>
-        <p>إذا كانت لديك أي أسئلة تتعلق بخصوصيتك، يسعدنا تواصلك معنا عبر البريد الإلكتروني:<br><strong>d7oomy999678@gmail.com</strong></p>
+        <h3>Contact Us | تواصل معنا .5</h3>
+        <p>
+            <span class="en-text">If you have any questions about this Privacy Policy, please contact us at:</span>
+            <span class="ar-text">إذا كانت لديك أي أسئلة حول سياسة الخصوصية هذه، يسعدنا تواصلك معنا عبر البريد الإلكتروني:</span><br>
+            <strong style="font-size: 1.2rem;">d7oomy999678@gmail.com</strong>
+        </p>
     </div>
 
     <footer class="footer">
-        &copy; 2024 مسار. جميع الحقوق محفوظة.
+        &copy; 2024 Masar Extension. All rights reserved | مسار. جميع الحقوق محفوظة.
     </footer>
 
 </body>
