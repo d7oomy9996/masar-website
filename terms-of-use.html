@@ -23,22 +23,25 @@
         .container { max-width: 850px; margin: 60px auto; background: white; padding: 50px; border-radius: 24px; box-shadow: 0 20px 40px rgba(15, 23, 42, 0.04); border: 1px solid #f1f5f9; animation: slideUp 0.6s ease-out; }
         @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
 
-        .page-title { color: var(--secondary); font-size: 2.5rem; font-weight: 800; margin-bottom: 10px; }
+        .page-title { color: var(--secondary); font-size: 2.2rem; font-weight: 800; margin-bottom: 10px; }
         .update-date { display: inline-block; background: var(--bg-light); padding: 5px 15px; border-radius: 50px; color: var(--text-sec); font-size: 0.9rem; font-weight: 500; margin-bottom: 40px; }
         
-        h2 { color: var(--secondary); font-size: 1.4rem; font-weight: 700; margin-top: 40px; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
-        h2::before { content: ''; display: block; width: 6px; height: 24px; background: var(--primary); border-radius: 4px; }
+        h2 { color: var(--secondary); font-size: 1.3rem; font-weight: 700; margin-top: 40px; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; direction: ltr; justify-content: flex-end;}
+        h2::after { content: ''; display: block; width: 6px; height: 24px; background: var(--primary); border-radius: 4px; }
         
         p, li { color: var(--text-sec); font-size: 1.1rem; margin-bottom: 15px; }
         ul { padding-right: 25px; margin-bottom: 20px; }
         ul li::marker { color: var(--primary); font-weight: bold; }
         strong { color: var(--text-main); font-weight: 700; }
 
+        .en-text { direction: ltr; display: block; text-align: left; color: var(--text-main); font-weight: 500; margin-bottom: 5px; }
+        .ar-text { display: block; margin-bottom: 15px; }
+
         .footer { text-align: center; padding: 40px 20px; color: var(--text-sec); font-size: 0.95rem; }
         
         @media (max-width: 768px) {
             .container { margin: 30px 5%; padding: 30px 20px; }
-            .page-title { font-size: 2rem; }
+            .page-title { font-size: 1.8rem; }
         }
     </style>
 </head>
@@ -50,28 +53,59 @@
     </header>
 
     <div class="container">
-        <h1 class="page-title">الشروط والأحكام</h1>
-        <div class="update-date">تاريخ آخر تحديث: 2024</div>
+        <h1 class="page-title">Terms of Use | الشروط والأحكام</h1>
+        <div class="update-date">تاريخ آخر تحديث: فبراير 2024 | Last Updated: February 2024</div>
 
-        <p>مرحباً بك في موقع وإضافة "مسار". تنظم هذه الشروط والأحكام استخدامك لخدماتنا الإلكترونية. يُرجى قراءتها بعناية.</p>
+        <p>
+            <span class="en-text">Welcome to "Masar". These Terms and Conditions govern your use of our extension and services. Please read them carefully.</span>
+            <span class="ar-text">مرحباً بك في إضافة "مسار". تنظم هذه الشروط والأحكام استخدامك لخدماتنا الإلكترونية. يُرجى قراءتها بعناية.</span>
+        </p>
 
-        <h2>1. وصف الخدمة</h2>
-        <p>مسار هي خدمة رقمية (إضافة لمتصفح جوجل كروم) مصممة لمساعدة الطلاب الجامعيين في تنسيق جداولهم الدراسية، استعراض تقييمات المحاضرين، وتصدير الجداول لتقويم جوجل. الخدمة رقمية بالكامل.</p>
+        <h2>Description of Service | وصف الخدمة .1</h2>
+        <p>
+            <span class="en-text">Masar is a digital service (Chrome Extension) designed to help university students organize their academic schedules, view instructor ratings, and export schedules to Google Calendar.</span>
+            <span class="ar-text">مسار هي خدمة رقمية (إضافة لمتصفح جوجل كروم) مصممة لمساعدة الطلاب الجامعيين في تنسيق جداولهم الدراسية، استعراض تقييمات المحاضرين، وتصدير الجداول لتقويم جوجل.</span>
+        </p>
 
-        <h2>2. إخلاء المسؤولية</h2>
+        <h2>Disclaimer | إخلاء المسؤولية .2</h2>
         <ul>
-            <li>إضافة "مسار" هي أداة مساعدة <strong>مستقلة</strong> وليست مرتبطة أو معتمدة من قبل إدارة الجامعة بشكل رسمي.</li>
-            <li>دور الإضافة يقتصر على المساعدة في (تنسيق واختيار) المواد. يجب على الطالب إتمام عملية (التسجيل الفعلي) بنفسه من خلال البوابة الرسمية للجامعة.</li>
-            <li>نحن لا نتحمل المسؤولية عن أي أخطاء يقوم بها الطالب في التسجيل، أو تعارض أوقات الاختبارات، أو إغلاق الشعب الجامعية.</li>
+            <li>
+                <span class="en-text"><strong>Independence:</strong> Masar is an independent tool and is NOT officially affiliated with or endorsed by the university administration.</span>
+                <span class="ar-text"><strong>الاستقلالية:</strong> إضافة "مسار" هي أداة مساعدة مستقلة وليست مرتبطة أو معتمدة من قبل إدارة الجامعة بشكل رسمي.</span>
+            </li>
+            <li>
+                <span class="en-text"><strong>User Responsibility:</strong> The extension's role is strictly limited to assisting in schedule planning. The student MUST complete the actual course registration process manually through the official university portal.</span>
+                <span class="ar-text"><strong>مسؤولية الطالب:</strong> دور الإضافة يقتصر على المساعدة في (تنسيق وتخطيط) المواد. يجب على الطالب إتمام عملية (التسجيل الفعلي) بنفسه من خلال البوابة الرسمية للجامعة.</span>
+            </li>
+            <li>
+                <span class="en-text"><strong>No Liability:</strong> We are not responsible for any registration errors made by the student, exam time conflicts, or closed university sections.</span>
+                <span class="ar-text"><strong>عدم تحمل المسؤولية:</strong> نحن لا نتحمل المسؤولية عن أي أخطاء يقوم بها الطالب في التسجيل، أو تعارض أوقات الاختبارات، أو إغلاق الشعب الجامعية.</span>
+            </li>
         </ul>
 
-        <h2>3. حقوق الملكية الفكرية</h2>
-        <p>جميع حقوق الملكية الفكرية لتصميم الإضافة، الأكواد البرمجية، والمحتوى المعروض تعود بشكل حصري لفريق تطوير "مسار". يُمنع منعاً باتاً هندسة الإضافة عكسياً أو استغلالها تجارياً دون إذن خطي مسبق.</p>
+        <h2>User Conduct & Reviews | سلوك المستخدم والتقييمات .3</h2>
+        <p>
+            <span class="en-text">When submitting instructor reviews or comments, you agree to use respectful language. We reserve the right to monitor, edit, or delete any comment that contains profanity, hate speech, or violates our community standards, without prior notice.</span>
+            <span class="ar-text">عند كتابة التقييمات أو التعليقات الخاصة بالمحاضرين، أنت توافق على التزام الأدب والاحترام. نحتفظ بالحق الكامل في مراقبة، تعديل، أو حذف أي تعليق يحتوي على ألفاظ نابية، إساءة، أو يخالف معايير المجتمع، وذلك دون إشعار مسبق.</span>
+        </p>
+
+        <h2>Intellectual Property | حقوق الملكية الفكرية .4</h2>
+        <p>
+            <span class="en-text">All intellectual property rights for the extension's design, code, and content belong exclusively to the Masar development team. Reverse engineering or commercial exploitation of the extension without prior written permission is strictly prohibited.</span>
+            <span class="ar-text">جميع حقوق الملكية الفكرية لتصميم الإضافة، الأكواد البرمجية، والمحتوى المعروض تعود بشكل حصري لفريق تطوير "مسار". يُمنع منعاً باتاً هندسة الإضافة عكسياً أو استغلالها تجارياً دون إذن خطي مسبق.</span>
+        </p>
+        
+        <h2>Contact Us | تواصل معنا .5</h2>
+        <p>
+            <span class="en-text">If you have any questions about these Terms, please contact us at:</span>
+            <span class="ar-text">إذا كانت لديك أي أسئلة حول هذه الشروط، يسعدنا تواصلك معنا عبر البريد الإلكتروني:</span><br>
+            <strong style="font-size: 1.2rem;">d7oomy999678@gmail.com</strong>
+        </p>
 
     </div>
 
     <footer class="footer">
-        &copy; 2024 مسار. جميع الحقوق محفوظة.
+        &copy; 2024 Masar Extension. All rights reserved | مسار. جميع الحقوق محفوظة.
     </footer>
 
 </body>
