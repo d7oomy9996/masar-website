@@ -1,0 +1,18 @@
+/* TEAM */
+Developer: عبدالرحمن الروضان (أبو عبدالله)
+Contact: d7oomy999678@gmail.com
+Twitter: https://x.com/abwbdallh52936
+TikTok: https://www.tiktok.com/@abo.abdullah.25
+Location: Al-Qassim, Saudi Arabia
+
+/* SITE */
+Last update: 2026/06/30
+Standards: HTML5, CSS3, Schema.org
+Components: Progressive Enhancement, Mobile-First
+Software: GitHub Pages, Supabase
+
+/* ACKNOWLEDGMENTS */
+- Google Fonts (Cairo, Tajawal)
+- Chrome Web Store team
+- جامعة القصيم - طلابنا الأعزاء
+- جميع المساهمين في اختبار الإضافة

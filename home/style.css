@@ -36,17 +36,18 @@ h1, h2, h3 { font-family: 'Cairo', sans-serif; }
 ========================================= */
 .navbar {
     display: flex; justify-content: space-between; align-items: center;
-    padding: 15px 5%; background: var(--glass-bg); backdrop-filter: blur(20px);
+    padding: 8px 5%; background: var(--glass-bg); backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px); position: fixed; width: 100%; top: 0;
     z-index: 1000; border-bottom: 1px solid var(--glass-border); transition: all 0.3s;
+    min-height: 150px;
 }
-.navbar.scrolled { padding: 10px 5%; box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
+.navbar.scrolled { padding: 5px 5%; box-shadow: 0 4px 20px rgba(0,0,0,0.05); min-height: 130px; }
 
-.logo img { height: 45px; transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); display: block;}
+.logo img { height: 130px; transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); display: block;}
 .logo:hover img { transform: scale(1.05) rotate(-5deg); }
 
 .nav-links { display: flex; gap: 30px; align-items: center; }
-.nav-links a { text-decoration: none; color: var(--text-main); font-weight: 700; font-size: 1.1rem; transition: 0.3s; position: relative; }
+.nav-links a { text-decoration: none; color: var(--text-main); font-weight: 700; font-size: 1.15rem; transition: 0.3s; position: relative; }
 .nav-links a::after { content: ''; position: absolute; width: 0; height: 3px; background: var(--primary); bottom: -5px; right: 0; transition: 0.3s; border-radius: 5px; }
 .nav-links a:hover { color: var(--primary); }
 .nav-links a:hover::after { width: 100%; }
@@ -54,7 +55,7 @@ h1, h2, h3 { font-family: 'Cairo', sans-serif; }
 /* =========================================
     الهيرو (Hero)
 ========================================= */
-.hero { position: relative; padding: 160px 5% 80px; display: flex; align-items: center; justify-content: space-between; min-height: 100vh; gap: 50px; }
+.hero { position: relative; padding: 240px 5% 80px; display: flex; align-items: center; justify-content: space-between; min-height: 100vh; gap: 50px; }
 .hero-text { flex: 1.1; max-width: 650px; animation: fadeInUp 1s forwards cubic-bezier(0.16, 1, 0.3, 1); }
 .hero-text h1 { font-size: 4rem; font-weight: 900; line-height: 1.2; color: var(--secondary); margin-bottom: 25px; }
 .hero-text h1 span { background: linear-gradient(135deg, var(--primary) 0%, #a855f7 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
@@ -152,7 +153,7 @@ h1, h2, h3 { font-family: 'Cairo', sans-serif; }
 .section-header { text-align: center; margin-bottom: 60px; }
 .section-header h2 { font-size: 3rem; color: var(--secondary); font-weight: 900; margin-bottom: 15px; }
 .section-header p { font-size: 1.2rem; color: var(--text-sec); }
-.bento-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; max-width: 1200px; margin: 0 auto; perspective: 1000px; }
+.bento-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 25px; max-width: 1200px; margin: 0 auto; perspective: 1000px; }
 
 .bento-card { 
     background: var(--bg-light); border-radius: 30px; padding: 40px; border: 1px solid #e2e8f0; 
@@ -178,22 +179,24 @@ h1, h2, h3 { font-family: 'Cairo', sans-serif; }
 }
 .bento-card:hover::before { opacity: 1; }
 
-.bento-card.bento-large { 
-    grid-column: span 2; 
-    background: linear-gradient(135deg, var(--secondary) 0%, #1e293b 100%); 
-    border: none; 
+.bento-card.bento-large {
+    grid-column: 1 / -1;
+    background: linear-gradient(135deg, var(--secondary) 0%, #1e293b 100%);
+    border: none;
 }
 
 /* 🎯 إصلاح لون الكرت الداكن */
 .bento-card.bento-large h3 { color: #ffffff !important; transform: translateZ(30px); }
 .bento-card.bento-large p { color: #cbd5e1 !important; transform: translateZ(20px); }
 
-.bento-icon { 
-    width: 70px; height: 70px; background: white; border-radius: 20px; 
-    display: flex; align-items: center; justify-content: center; font-size: 2rem; margin-bottom: 25px; 
-    box-shadow: 0 10px 20px rgba(0,0,0,0.05); transition: 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); 
+.bento-icon {
+    width: 70px; height: 70px; background: white; border-radius: 20px;
+    display: flex; align-items: center; justify-content: center; font-size: 2rem; margin-bottom: 25px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05); transition: 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
     transform: translateZ(40px); /* يبرز للأمام في تأثير الـ 3D */
 }
+
+
 .bento-card.bento-large .bento-icon { background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); color: white;}
 .bento-card:hover .bento-icon { transform: translateZ(50px) scale(1.15) rotate(10deg); }
 
@@ -201,12 +204,339 @@ h1, h2, h3 { font-family: 'Cairo', sans-serif; }
 .bento-card p { font-size: 1.1rem; color: var(--text-sec); line-height: 1.7; transform: translateZ(20px); }
 
 /* =========================================
+    قسم الثقة (Trust Signals)
+========================================= */
+.trust { padding: 80px 5%; background: linear-gradient(135deg, #eef2ff 0%, #f5f3ff 100%); }
+.trust-inner { max-width: 1100px; margin: 0 auto; text-align: center; }
+.trust h2 { font-family: 'Cairo', sans-serif; font-size: 2.5rem; font-weight: 900; color: var(--secondary); margin-bottom: 15px; }
+.trust-subtitle { font-size: 1.15rem; color: var(--text-sec); margin-bottom: 50px; }
+.trust-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 25px; }
+.trust-item { background: white; padding: 35px 20px; border-radius: 20px; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.04); border: 1px solid #e2e8f0; transition: 0.3s; }
+.trust-item:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(79, 70, 229, 0.12); border-color: #c7d2fe; }
+.trust-num { font-family: 'Cairo', sans-serif; font-size: 3rem; font-weight: 900; background: linear-gradient(135deg, var(--primary), #a855f7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 8px; }
+.trust-label { color: var(--text-sec); font-weight: 700; font-size: 1rem; }
+
+/* =========================================
+    قسم "كيف تشتغل" (How It Works)
+========================================= */
+.how-it-works { padding: 100px 5%; background: white; }
+.steps-list { max-width: 1100px; margin: 0 auto; list-style: none; padding: 0; counter-reset: steps; }
+.step-item { display: flex; gap: 25px; padding: 30px; margin-bottom: 25px; background: var(--bg-light); border-radius: 20px; border: 1px solid #e2e8f0; transition: 0.3s; align-items: flex-start; }
+.step-item:hover { border-color: var(--primary); background: white; box-shadow: 0 15px 35px rgba(79, 70, 229, 0.08); transform: translateX(-8px); }
+.step-num { flex-shrink: 0; width: 60px; height: 60px; border-radius: 16px; background: linear-gradient(135deg, var(--primary), #a855f7); color: white; display: flex; align-items: center; justify-content: center; font-family: 'Cairo', sans-serif; font-size: 1.6rem; font-weight: 900; box-shadow: 0 10px 20px rgba(79, 70, 229, 0.3); }
+.step-content h3 { font-family: 'Cairo', sans-serif; font-size: 1.3rem; font-weight: 800; color: var(--secondary); margin-bottom: 8px; }
+.step-content p { color: var(--text-sec); line-height: 1.7; font-size: 1.05rem; }
+.step-content a { color: var(--primary); text-decoration: none; font-weight: 700; border-bottom: 1px dashed var(--primary); }
+.step-content a:hover { border-bottom-style: solid; }
+
+/* خطوات مع صور */
+.step-item.step-with-image {
+    flex-wrap: wrap;
+    align-items: center;
+}
+.step-item.step-with-image .step-content {
+    flex: 1 1 300px;
+}
+.step-image {
+    flex: 0 0 400px;
+    max-width: 100%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.1);
+    border: 1px solid #e2e8f0;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    margin-top: 10px;
+}
+.step-item:hover .step-image {
+    transform: scale(1.02);
+    box-shadow: 0 15px 35px rgba(79, 70, 229, 0.15);
+}
+
+/* =========================================
+    قسم FAQ
+========================================= */
+.faq-section { padding: 100px 5%; background: var(--bg-light); position: relative; overflow: hidden; }
+.faq-section::before {
+    content: '';
+    position: absolute;
+    top: -100px;
+    right: -100px;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(79, 70, 229, 0.08), transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: float-bg 8s ease-in-out infinite;
+}
+.faq-section::after {
+    content: '';
+    position: absolute;
+    bottom: -100px;
+    left: -100px;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(168, 85, 247, 0.08), transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: float-bg 8s ease-in-out infinite 4s;
+}
+@keyframes float-bg {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(30px, -30px); }
+}
+.faq-container { max-width: 850px; margin: 0 auto; position: relative; z-index: 1; }
+.faq-item {
+    background: white;
+    border-radius: 16px;
+    margin-bottom: 15px;
+    border: 1px solid #e2e8f0;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    opacity: 0;
+    transform: translateY(20px);
+    animation: faq-fade-in 0.6s ease-out forwards;
+}
+.faq-item:nth-child(1) { animation-delay: 0.1s; }
+.faq-item:nth-child(2) { animation-delay: 0.2s; }
+.faq-item:nth-child(3) { animation-delay: 0.3s; }
+.faq-item:nth-child(4) { animation-delay: 0.4s; }
+.faq-item:nth-child(5) { animation-delay: 0.5s; }
+.faq-item:nth-child(6) { animation-delay: 0.6s; }
+.faq-item:nth-child(7) { animation-delay: 0.7s; }
+.faq-item:nth-child(8) { animation-delay: 0.8s; }
+.faq-item:nth-child(n+9) { animation-delay: 0.9s; }
+@keyframes faq-fade-in {
+    to { opacity: 1; transform: translateY(0); }
+}
+.faq-item:hover {
+    border-color: #c7d2fe;
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(15, 23, 42, 0.06);
+}
+.faq-item[open] {
+    border-color: var(--primary);
+    box-shadow: 0 15px 40px rgba(79, 70, 229, 0.12);
+    background: linear-gradient(135deg, #ffffff 0%, #fafbff 100%);
+}
+.faq-question {
+    padding: 22px 25px;
+    cursor: pointer;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: var(--secondary);
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s ease;
+    position: relative;
+}
+.faq-question::-webkit-details-marker { display: none; }
+.faq-question::before {
+    content: '';
+    position: absolute;
+    right: -10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 0;
+    background: linear-gradient(180deg, var(--primary), #a855f7);
+    border-radius: 4px;
+    transition: height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.faq-item[open] .faq-question::before {
+    height: 60%;
+}
+.faq-question:hover {
+    color: var(--primary);
+    padding-right: 30px;
+}
+.faq-question:hover::before {
+    height: 40%;
+}
+.faq-icon {
+    font-size: 1.5rem;
+    font-weight: 300;
+    color: var(--primary);
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(79, 70, 229, 0.1);
+    border-radius: 50%;
+    margin-right: 10px;
+}
+.faq-item[open] .faq-icon {
+    transform: rotate(135deg);
+    background: var(--primary);
+    color: white;
+}
+.faq-answer {
+    padding: 0 25px;
+    color: var(--text-sec);
+    line-height: 1.8;
+    font-size: 1.05rem;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease, padding 0.4s ease;
+}
+.faq-item[open] .faq-answer {
+    padding: 0 25px 25px 25px;
+    max-height: 600px;
+    opacity: 1;
+}
+.faq-answer p {
+    transform: translateY(-10px);
+    opacity: 0;
+    transition: all 0.4s ease 0.1s;
+}
+.faq-item[open] .faq-answer p {
+    transform: translateY(0);
+    opacity: 1;
+}
+.faq-answer a { color: var(--primary); text-decoration: none; font-weight: 700; }
+.faq-answer a:hover { text-decoration: underline; }
+
+/* تأثير الموجة (Ripple Effect) عند الضغط */
+.faq-item { position: relative; overflow: hidden; }
+.faq-ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(79, 70, 229, 0.15);
+    transform: scale(0);
+    animation: ripple-effect 0.7s ease-out;
+    pointer-events: none;
+    z-index: 0;
+}
+@keyframes ripple-effect {
+    to {
+        transform: scale(2.5);
+        opacity: 0;
+    }
+}
+
+/* تحسينات الـ summary و details */
+details > summary { list-style: none; cursor: pointer; }
+details > summary::-webkit-details-marker { display: none; }
+details > summary::marker { display: none; content: ''; }
+
+/* أيقونة سؤال قبل الفتح */
+.faq-question-text {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+}
+.faq-question-text::before {
+    content: '؟';
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    background: rgba(79, 70, 229, 0.1);
+    color: var(--primary);
+    border-radius: 50%;
+    font-size: 0.95rem;
+    font-weight: 900;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+.faq-item[open] .faq-question-text::before {
+    background: var(--primary);
+    color: white;
+    transform: rotate(15deg) scale(1.1);
+}
+
+/* =========================================
+    CTA Section
+========================================= */
+.cta-section { padding: 100px 5%; background: linear-gradient(135deg, var(--secondary) 0%, #1e293b 100%); text-align: center; }
+.cta-inner { max-width: 700px; margin: 0 auto; }
+.cta-section h2 { font-family: 'Cairo', sans-serif; font-size: 2.8rem; font-weight: 900; color: white; margin-bottom: 15px; }
+.cta-section p { color: #cbd5e1; font-size: 1.2rem; margin-bottom: 40px; }
+.cta-section .chrome-btn { display: inline-flex; align-items: center; gap: 12px; }
+
+/* =========================================
     الفوتر
 ========================================= */
-.footer { background: var(--bg-light); padding: 50px 5%; text-align: center; border-top: 1px solid #e2e8f0; }
-.footer-links { display: flex; justify-content: center; gap: 30px; margin-bottom: 20px; flex-wrap: wrap; }
-.footer-links a { color: var(--text-sec); text-decoration: none; font-weight: 700; font-size: 1.1rem; transition: 0.2s; }
+.footer { background: var(--bg-light); padding: 60px 5% 30px; text-align: center; border-top: 1px solid #e2e8f0; }
+.footer-brand { margin-bottom: 30px; }
+.footer-brand img { height: 130px; margin-bottom: 12px; }
+.footer-brand p { color: var(--text-sec); max-width: 500px; margin: 0 auto; font-size: 0.95rem; }
+.footer-links { display: flex; justify-content: center; gap: 25px; margin-bottom: 25px; flex-wrap: wrap; }
+.footer-links a { color: var(--text-sec); text-decoration: none; font-weight: 700; font-size: 1rem; transition: 0.2s; }
 .footer-links a:hover { color: var(--primary); }
+.footer-social { display: flex; justify-content: center; gap: 15px; margin-bottom: 25px; }
+.footer-social a { width: 45px; height: 45px; border-radius: 50%; background: white; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; font-weight: 800; color: var(--text-sec); text-decoration: none; transition: 0.3s; overflow: hidden; }
+.footer-social a img { width: 24px; height: 24px; object-fit: contain; }
+.footer-social a:hover { background: var(--primary); color: white; transform: translateY(-3px); border-color: var(--primary); }
+.footer-copy { color: var(--text-sec); font-size: 0.9rem; padding-top: 20px; border-top: 1px solid #e2e8f0; }
+
+/* =========================================
+    Blog Styles
+========================================= */
+.blog-page { padding: 210px 5% 80px; background: var(--bg-light); min-height: 100vh; }
+.blog-header { text-align: center; max-width: 700px; margin: 0 auto 60px; }
+.blog-header h1 { font-family: 'Cairo', sans-serif; font-size: 3rem; font-weight: 900; color: var(--secondary); margin-bottom: 15px; }
+.blog-header p { font-size: 1.2rem; color: var(--text-sec); }
+.blog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; max-width: 1100px; margin: 0 auto; }
+.blog-card { background: white; border-radius: 24px; overflow: hidden; border: 1px solid #e2e8f0; transition: 0.3s; text-decoration: none; color: inherit; display: flex; flex-direction: column; }
+.blog-card:hover { transform: translateY(-8px); box-shadow: 0 25px 50px rgba(15, 23, 42, 0.08); border-color: var(--primary); }
+.blog-card-image { height: 200px; background: linear-gradient(135deg, var(--primary), #a855f7); display: flex; align-items: center; justify-content: center; font-size: 4rem; color: white; }
+.blog-card-image.green { background: linear-gradient(135deg, #10b981, #059669); }
+.blog-card-image.orange { background: linear-gradient(135deg, #f59e0b, #ea580c); }
+.blog-card-image.pink { background: linear-gradient(135deg, #ec4899, #be185d); }
+.blog-card-body { padding: 30px; flex: 1; display: flex; flex-direction: column; }
+.blog-meta { display: flex; gap: 12px; align-items: center; margin-bottom: 15px; font-size: 0.85rem; color: var(--text-sec); font-weight: 600; }
+.blog-tag { background: #eef2ff; color: var(--primary); padding: 4px 12px; border-radius: 20px; font-weight: 700; font-size: 0.8rem; }
+.blog-card h2 { font-family: 'Cairo', sans-serif; font-size: 1.4rem; font-weight: 800; color: var(--secondary); margin-bottom: 12px; line-height: 1.4; }
+.blog-card p { color: var(--text-sec); line-height: 1.7; flex: 1; margin-bottom: 15px; }
+.blog-card .read-more { color: var(--primary); font-weight: 800; display: inline-flex; align-items: center; gap: 6px; }
+
+/* Single blog post styles */
+.blog-post { padding: 140px 5% 80px; background: var(--bg-light); }
+.blog-post-container { max-width: 800px; margin: 0 auto; background: white; border-radius: 24px; padding: 50px; box-shadow: 0 20px 40px rgba(15, 23, 42, 0.04); border: 1px solid #f1f5f9; }
+.blog-post-container h1 { font-family: 'Cairo', sans-serif; font-size: 2.4rem; font-weight: 900; color: var(--secondary); margin-bottom: 15px; line-height: 1.3; }
+.blog-post-container .lead { font-size: 1.2rem; color: var(--text-sec); line-height: 1.8; margin-bottom: 30px; font-weight: 500; }
+.blog-post-container h2 { font-family: 'Cairo', sans-serif; font-size: 1.7rem; font-weight: 800; color: var(--secondary); margin: 40px 0 15px; padding-right: 15px; border-right: 5px solid var(--primary); }
+.blog-post-container h3 { font-family: 'Cairo', sans-serif; font-size: 1.3rem; font-weight: 700; color: var(--secondary); margin: 25px 0 12px; }
+.blog-post-container p { color: var(--text-sec); line-height: 1.9; font-size: 1.1rem; margin-bottom: 18px; }
+.blog-post-container ul, .blog-post-container ol { padding-right: 25px; margin-bottom: 20px; }
+.blog-post-container li { color: var(--text-sec); line-height: 1.9; font-size: 1.05rem; margin-bottom: 8px; }
+.blog-post-container strong { color: var(--text-main); font-weight: 700; }
+.blog-post-container a { color: var(--primary); text-decoration: underline; font-weight: 700; }
+.blog-post-container blockquote { background: #eef2ff; border-right: 5px solid var(--primary); padding: 20px 25px; border-radius: 12px; margin: 25px 0; font-style: italic; color: var(--text-main); font-weight: 600; }
+
+/* =========================================
+    About & Contact page styles
+========================================= */
+.about-page { padding: 210px 5% 80px; background: white; min-height: 100vh; }
+.about-container { max-width: 850px; margin: 0 auto; }
+.about-container h1 { font-family: 'Cairo', sans-serif; font-size: 2.8rem; font-weight: 900; color: var(--secondary); margin-bottom: 20px; }
+.about-container .lead { font-size: 1.25rem; color: var(--text-sec); line-height: 1.8; margin-bottom: 40px; }
+.about-container h2 { font-family: 'Cairo', sans-serif; font-size: 1.7rem; font-weight: 800; color: var(--secondary); margin: 40px 0 15px; padding-right: 15px; border-right: 5px solid var(--primary); }
+.about-container p { color: var(--text-sec); line-height: 1.9; font-size: 1.1rem; margin-bottom: 18px; }
+.about-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; margin: 40px 0; padding: 30px; background: var(--bg-light); border-radius: 20px; border: 1px solid #e2e8f0; }
+.about-stat { text-align: center; }
+.about-stat-num { font-family: 'Cairo', sans-serif; font-size: 2.5rem; font-weight: 900; color: var(--primary); }
+.about-stat-label { color: var(--text-sec); font-weight: 700; font-size: 0.95rem; }
+
+.contact-page { padding: 210px 5% 80px; background: var(--bg-light); min-height: 100vh; }
+.contact-container { max-width: 700px; margin: 0 auto; background: white; padding: 50px; border-radius: 24px; box-shadow: 0 20px 40px rgba(15, 23, 42, 0.04); border: 1px solid #f1f5f9; }
+.contact-container h1 { font-family: 'Cairo', sans-serif; font-size: 2.5rem; font-weight: 900; color: var(--secondary); margin-bottom: 15px; }
+.contact-methods { display: grid; gap: 20px; margin-top: 30px; }
+.contact-method { display: flex; align-items: center; gap: 20px; padding: 25px; background: var(--bg-light); border-radius: 16px; border: 1px solid #e2e8f0; text-decoration: none; color: inherit; transition: 0.3s; }
+.contact-method:hover { border-color: var(--primary); transform: translateY(-3px); box-shadow: 0 10px 20px rgba(79, 70, 229, 0.08); }
+.contact-icon { width: 60px; height: 60px; background: linear-gradient(135deg, var(--primary), #a855f7); border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; flex-shrink: 0; overflow: hidden; }
+.contact-icon img { width: 32px; height: 32px; object-fit: contain; }
+.contact-info h3 { font-family: 'Cairo', sans-serif; font-size: 1.2rem; font-weight: 800; color: var(--secondary); margin-bottom: 4px; }
+.contact-info p { color: var(--text-sec); font-size: 0.95rem; }
 
 /* --- الأنيميشنات والتجاوب --- */
 @keyframes fadeInUp { to { opacity: 1; transform: translateY(0) rotateX(0) rotateY(0); } }
@@ -220,14 +550,44 @@ h1, h2, h3 { font-family: 'Cairo', sans-serif; }
     .mockup-window { transform: scale(1); }
     .mockup-window:hover { transform: scale(1.02); }
     .bento-card.bento-large { grid-column: span 1; }
+    .step-item { flex-direction: column; align-items: flex-start; }
+    .step-item.step-with-image { flex-direction: column; align-items: stretch; }
+    .step-item.step-with-image .step-content { flex: 0 1 auto; width: 100%; }
+    .step-image { flex: 0 0 auto; width: 100%; max-width: 500px; margin: 15px auto 0 auto; display: block; }
 }
 @media (max-width: 768px) {
+    .navbar { justify-content: center; padding: 8px 5%; }
     .nav-links { display: none; }
-    .hero { padding-top: 120px; }
+    .navbar .logo { margin: 0 auto; }
+    .hero { padding-top: 150px; }
     .hero-text h1 { font-size: 2.8rem; }
     .chrome-btn { padding: 15px 30px; font-size: 1.2rem; width: 100%; justify-content: center;}
     .chrome-btn-wrapper { width: 100%; }
     .section-header h2 { font-size: 2.3rem; }
-    .bento-card { padding: 30px 20px; transform: none !important; /* إلغاء 3D في الجوال */ }
+    .trust h2 { font-size: 1.9rem; }
+    .cta-section h2 { font-size: 2rem; }
+    .bento-card { padding: 30px 20px; transform: none !important; }
     .bento-grid { grid-template-columns: 1fr; perspective: none;}
+    .blog-header h1 { font-size: 2.2rem; }
+    .blog-post-container { padding: 30px 20px; }
+    .blog-post-container h1 { font-size: 1.9rem; }
+    .about-container h1 { font-size: 2.2rem; }
+    .contact-container { padding: 30px 20px; }
+    .contact-container h1 { font-size: 2rem; }
+    .step-item { padding: 20px; }
+    .step-num { width: 50px; height: 50px; font-size: 1.3rem; }
+    .faq-question { font-size: 1rem; padding: 18px 20px; }
+    .faq-answer { padding: 0 20px 20px; }
+    .footer-links { gap: 15px; }
+    .footer-links a { font-size: 0.9rem; }
+}
+
+/* موبايل أصغر - تصغير الشعار */
+@media (max-width: 480px) {
+    .logo img { height: 80px; }
+    .footer-brand img { height: 80px; }
+    .navbar { min-height: 100px; }
+    .navbar.scrolled { min-height: 90px; }
+    .hero { padding-top: 130px; }
+    .blog-page, .about-page, .contact-page { padding-top: 140px; }
 }

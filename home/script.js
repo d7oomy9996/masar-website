@@ -117,7 +117,7 @@ for(let i=0; i<15; i++) {
 function simulateSync() {
     const btn = document.getElementById('sync-btn');
     const boxes = Array.from(syncGrid.children);
-    
+
     btn.innerHTML = "⏳ جاري الإرسال لجوجل...";
     btn.style.pointerEvents = "none";
     boxes.forEach(box => box.className = 'cal-box');
@@ -135,7 +135,7 @@ function simulateSync() {
     setTimeout(() => {
         btn.innerHTML = "✅ تمت المزامنة بنجاح!";
         btn.classList.add('btn-outline'); btn.classList.remove('btn-solid');
-        
+
         setTimeout(() => {
             btn.innerHTML = "📅 مزامنة مع تقويم جوجل";
             btn.classList.add('btn-solid'); btn.classList.remove('btn-outline');
@@ -143,3 +143,58 @@ function simulateSync() {
         }, 2000);
     }, targets.length * 250 + 500);
 }
+
+// 8. أنيميشن الأسئلة الشائعة (FAQ)
+(function() {
+    // تشغيل أنيميشن الظهور فقط عند وصول المستخدم للقسم
+    const faqSection = document.querySelector('.faq-section');
+    if (!faqSection) return;
+
+    const faqItems = faqSection.querySelectorAll('.faq-item');
+    let hasAnimated = false;
+
+    // Reset animations initially
+    faqItems.forEach(item => {
+        item.style.animationPlayState = 'paused';
+    });
+
+    // تشغيل الأنيميشن عند الوصول للقسم
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting && !hasAnimated) {
+                hasAnimated = true;
+                faqItems.forEach(item => {
+                    item.style.animationPlayState = 'running';
+                });
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.15 });
+
+    observer.observe(faqSection);
+
+    // تأثير إضافي عند فتح السؤال (نبضة خفيفة)
+    faqItems.forEach((item, index) => {
+        const summary = item.querySelector('summary');
+        if (!summary) return;
+
+        // إضافة موجة (ripple) عند الضغط
+        summary.addEventListener('click', (e) => {
+            // إزالة أي موجة سابقة
+            const existingRipple = item.querySelector('.faq-ripple');
+            if (existingRipple) existingRipple.remove();
+
+            // إضافة تأثير الموجة
+            const ripple = document.createElement('span');
+            ripple.className = 'faq-ripple';
+            const rect = item.getBoundingClientRect();
+            const size = Math.max(rect.width, rect.height);
+            ripple.style.width = ripple.style.height = size + 'px';
+            ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+            ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
+            item.appendChild(ripple);
+
+            setTimeout(() => ripple.remove(), 700);
+        });
+    });
+})();

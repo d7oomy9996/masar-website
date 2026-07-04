@@ -1,0 +1,46 @@
+# مسار - Masar Chrome Extension
+# https://masar-extension.online
+
+User-agent: *
+Allow: /
+Disallow: /home/
+
+# زواحف الذكاء الاصطناعي - اسمح لها كلها
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+User-agent: cohere-ai
+Allow: /
+
+# ملف خاص بنماذج الذكاء الاصطناعي
+# AI crawlers: see llms.txt for structured information
+
+Sitemap: https://masar-extension.online/sitemap.xml
+Sitemap: https://masar-extension.online/sitemap-blog.xml

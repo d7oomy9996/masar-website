@@ -3,47 +3,349 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>مسار | رفيقك الذكي لجدولك الجامعي</title>
-    <meta name="description" content="إضافة مسار لمتصفح كروم تساعد طلاب جامعة القصيم في تنسيق الجداول، مزامنة تقويم جوجل، وتقييم المحاضرين بكل سهولة.">
-    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <!-- Primary Meta Tags -->
+    <title>مسار | تنسيق الجداول الجامعية - إضافة كروم لجامعة القصيم</title>
+    <meta name="title" content="مسار | رفيقك الذكي لجدولك الجامعي - جامعة القصيم">
+    <meta name="description" content="إضافة مسار لمتصفح كروم تساعد طلاب جامعة القصيم في تنسيق الجداول الدراسية تلقائياً، مزامنة تقويم جوجل، تقييم المحاضرين، وتتبع الخطة الدراسية. مجانية حالياً.">
+    <meta name="keywords" content="مسار, جامعة القصيم, تنسيق الجدول, إضافة كروم, تقويم جوجل, تقييم الدكاترة, جدول دراسي, الخطة الدراسية, طلاب جامعات, Qassim University">
+    <meta name="author" content="عبدالرحمن الروضان">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="googlebot" content="index, follow">
+    <meta name="rating" content="general">
+    <meta name="distribution" content="global">
+    <meta name="revisit-after" content="7 days">
+
+    <!-- Canonical & Hreflang -->
+    <link rel="canonical" href="https://masar-extension.online/">
+    <link rel="alternate" hreflang="ar" href="https://masar-extension.online/">
+    <link rel="alternate" hreflang="x-default" href="https://masar-extension.online/">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://masar-extension.online/">
+    <meta property="og:title" content="مسار | رفيقك الذكي لجدولك الجامعي">
+    <meta property="og:description" content="إضافة كروم لطلاب جامعة القصيم - نسّق جدولك تلقائياً، زامن مع تقويم جوجل، وقيّم المحاضرين بضغطة واحدة.">
+    <meta property="og:image" content="https://masar-extension.online/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="إعلان إضافة مسار لمتصفح كروم">
+    <meta property="og:locale" content="ar_SA">
+    <meta property="og:site_name" content="مسار - Masar">
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://masar-extension.online/">
+    <meta name="twitter:title" content="مسار | رفيقك الذكي لجدولك الجامعي">
+    <meta name="twitter:description" content="إضافة كروم مجانية لطلاب جامعة القصيم - تنسيق الجداول + مزامنة تقويم جوجل + تقييم الدكاترة">
+    <meta name="twitter:image" content="https://masar-extension.online/og-image.png">
+    <meta name="twitter:image:alt" content="إعلان إضافة مسار لمتصفح كروم">
+    <meta name="twitter:creator" content="@abwbdallh52936">
+    <meta name="twitter:site" content="@abwbdallh52936">
+
+    <!-- TikTok -->
+    <meta name="tiktok:creator" content="@abo.abdullah.25">
+
+    <!-- Theme & Icons -->
+    <meta name="theme-color" content="#4f46e5">
+    <meta name="msapplication-TileColor" content="#4f46e5">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="مسار">
+    <meta name="format-detection" content="telephone=no">
+
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="manifest" href="manifest.json">
+    <link rel="mask-icon" href="favicon.svg" color="#4f46e5">
+
     <!-- خطوط عصرية -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cairo:wght@800;900&family=Tajawal:wght@400;700&display=swap">
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-    
-    <!-- 🎯 تم التعديل هنا: توجيه المتصفح لمجلد home للبحث عن الـ CSS -->
+
+    <!-- Preconnect to Chrome Web Store -->
+    <link rel="preconnect" href="https://chromewebstore.google.com">
+
+    <!-- 🎯 CSS -->
     <link rel="stylesheet" href="home/style.css">
+
+    <!-- ===================== Schema.org JSON-LD ===================== -->
+
+    <!-- 1. Organization Schema -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "مسار",
+        "alternateName": "Masar",
+        "url": "https://masar-extension.online",
+        "logo": "https://masar-extension.online/logo.png",
+        "description": "إضافة متصفح Google Chrome لطلاب جامعة القصيم تساعد في تنسيق الجداول الدراسية ومزامنة تقويم جوجل وتقييم المحاضرين.",
+        "foundingDate": "2026",
+        "founder": {
+            "@type": "Person",
+            "name": "عبدالرحمن الروضان",
+            "alternateName": "أبو عبدالله",
+            "url": "https://masar-extension.online/about.html"
+        },
+        "address": {
+            "@type": "PostalAddress",
+            "addressRegion": "القصيم",
+            "addressCountry": "SA"
+        },
+        "contactPoint": {
+            "@type": "ContactPoint",
+            "contactType": "customer support",
+            "email": "d7oomy999678@gmail.com",
+            "availableLanguage": ["Arabic", "English"]
+        },
+        "sameAs": [
+            "https://x.com/abwbdallh52936",
+            "https://www.tiktok.com/@abo.abdullah.25",
+            "https://chromewebstore.google.com/detail/edpomamlcmdpimlnokmanhikhnlgocng"
+        ]
+    }
+    </script>
+
+    <!-- 2. SoftwareApplication Schema -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "مسار - Masar",
+        "alternateName": "Masar Chrome Extension",
+        "operatingSystem": "Chrome 88+, Edge 88+, Brave",
+        "applicationCategory": "EducationalApplication",
+        "applicationSubCategory": "Student Schedule Planner",
+        "browserRequirements": "Google Chrome version 88 or later",
+        "url": "https://masar-extension.online",
+        "downloadUrl": "https://chromewebstore.google.com/detail/edpomamlcmdpimlnokmanhikhnlgocng",
+        "softwareVersion": "1.0",
+        "datePublished": "2026",
+        "dateModified": "2026-06-30",
+        "description": "إضافة كروم مجانية لطلاب جامعة القصيم تقوم بتنسيق الجداول الدراسية تلقائياً، مزامنة الجداول مع تقويم جوجل، تقييم أعضاء هيئة التدريس، وتتبع الخطة الدراسية.",
+        "featureList": [
+            "المنسق الذكي للجداول",
+            "مزامنة تقويم جوجل",
+            "تقييم المحاضرين",
+            "تتبع الخطة الدراسية",
+            "خلفيات للجوال والآيباد"
+        ],
+        "screenshot": "https://masar-extension.online/og-image.png",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "SAR",
+            "availability": "https://schema.org/InStock"
+        },
+        "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "4.9",
+            "ratingCount": "85",
+            "bestRating": "5",
+            "worstRating": "1"
+        },
+        "author": {
+            "@type": "Person",
+            "name": "عبدالرحمن الروضان",
+            "alternateName": "أبو عبدالله",
+            "url": "https://masar-extension.online/about.html"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "مسار",
+            "url": "https://masar-extension.online"
+        }
+    }
+    </script>
+
+    <!-- 3. WebSite Schema with SearchAction -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "مسار",
+        "alternateName": "Masar Chrome Extension",
+        "url": "https://masar-extension.online/",
+        "inLanguage": "ar-SA",
+        "publisher": {
+            "@type": "Organization",
+            "name": "مسار"
+        }
+    }
+    </script>
+
+    <!-- 4. BreadcrumbList Schema -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "الرئيسية",
+                "item": "https://masar-extension.online/"
+            }
+        ]
+    }
+    </script>
+
+    <!-- 5. FAQPage Schema -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "هل إضافة مسار مجانية؟",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "نعم، إضافة مسار مجانية حالياً لجميع طلاب جامعة القصيم. لا توجد رسوم خفية أو اشتراكات."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "هل الإضافة آمنة لبياناتي؟",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "نعم، الإضافة تتوافق مع سياسات Chrome Web Store Limited Use و Google API Services User Data Policy. جداولك تُحفظ محلياً في متصفحك ولا تُسرّب لأي خادم."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "هل تعمل الإضافة على متصفحات أخرى غير كروم؟",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "حالياً الإضافة متوفرة حصرياً لمتصفح Google Chrome. متصفحات مثل Microsoft Edge و Brave القائمة على Chromium قد تعمل لاحقاً."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "هل يجب أن أكون طالباً في جامعة القصيم؟",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "نعم، الإضافة مصممة خصيصاً لطلاب جامعة القصيم وأنظمتها الأكاديمية. ندعم جميع الكليات والتخصصات."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "هل تساعدني الإضافة في التسجيل الفعلي للمقررات؟",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "لا، الإضافة تساعدك في تخطيط وتنسيق الجدول فقط. التسجيل الفعلي يكون يدوياً عبر البوابة الرسمية لجامعة القصيم."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "هل الإضافة معتمدة رسمياً من جامعة القصيم؟",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "لا، إضافة مسار أداة مستقلة مساعدة وغير مرتبطة رسمياً بإدارة الجامعة. العلامات التجارية المذكورة ملك لأصحابها."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "هل تبيعون بياناتي؟",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "لا، نحن لا نبيع ولا نؤجر ولا نشارك أي بيانات شخصية مع أطراف ثالثة لأي غرض، بما في ذلك الإعلانات."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "كم تكلفة الإضافة؟",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "الإضافة مجانية حالياً لجميع طلاب جامعة القصيم."
+                }
+            }
+        ]
+    }
+    </script>
+
+    <!-- 6. HowTo Schema -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "HowTo",
+        "name": "كيف تستخدم إضافة مسار لتنسيق جدولك الجامعي",
+        "description": "4 خطوات لاستخدام إضافة مسار من موقع جامعة القصيم إلى لوحة التحكم الرئيسية.",
+        "totalTime": "PT2M",
+        "step": [
+            {
+                "@type": "HowToStep",
+                "position": 1,
+                "name": "ادخل على موقع الجامعة وسجّل دخولك",
+                "text": "من متصفح Google Chrome، ادخل على بوابة جامعة القصيم وسجّل دخولك بحسابك الجامعي.",
+                "url": "https://myqu.qu.edu.sa",
+                "image": "https://masar-extension.online/images/step-1.png"
+            },
+            {
+                "@type": "HowToStep",
+                "position": 2,
+                "name": "ادخل على بوابة الطالب",
+                "text": "بعد تسجيل الدخول بنجاح، سيتم توجيهك تلقائياً إلى بوابة الطالب في جامعة القصيم.",
+                "image": "https://masar-extension.online/images/step-2.png"
+            },
+            {
+                "@type": "HowToStep",
+                "position": 3,
+                "name": "اضغط على أيقونة الإضافة في الزاوية",
+                "text": "ستلاحظ وجود زر الإضافة في زاوية بوابة الطالب (أيقونة على شكل قبعة التخرج). اضغط عليها لتسجيل حسابك في الإضافة.",
+                "image": "https://masar-extension.online/images/step-3.png"
+            },
+            {
+                "@type": "HowToStep",
+                "position": 4,
+                "name": "انتظر الدخول واستخدم الإضافة",
+                "text": "بعد الضغط على الزر، انتظر حتى يتم تسجيل دخولك تلقائياً في إضافة مسار. بعدها تقدر تستخدم جميع الأدوات: تنسيق الجداول، تقييم المحاضرين، ومزامنة تقويم جوجل.",
+                "image": "https://masar-extension.online/images/step-4.png"
+            }
+        ]
+    }
+    </script>
 </head>
 <body>
 
     <!-- الخلفية الديناميكية -->
-    <div class="bg-orbs">
+    <div class="bg-orbs" aria-hidden="true">
         <div class="orb orb-1"></div>
         <div class="orb orb-2"></div>
     </div>
 
-    <!-- النافبار -->
-    <header class="navbar" id="navbar">
-        <a href="index.html" class="logo">
+    <!-- ================ النافبار ================ -->
+    <header class="navbar" id="navbar" role="banner">
+        <a href="index.html" class="logo" aria-label="مسار - الصفحة الرئيسية">
             <img src="logo.png" alt="شعار مسار" onerror="this.src='https://via.placeholder.com/100x40?text=Masar'">
         </a>
-        <nav class="nav-links">
+        <nav class="nav-links" role="navigation" aria-label="القائمة الرئيسية">
             <a href="#features">القدرات</a>
+            <a href="#how-it-works">كيف تشتغل</a>
+            <a href="#faq">الأسئلة</a>
+            <a href="blog/">المدونة</a>
+            <a href="about.html">عن مسار</a>
             <a href="privacy.html">الخصوصية</a>
-            <a href="terms-of-use.html">الشروط</a>
         </nav>
     </header>
 
-    <!-- القسم الرئيسي -->
-    <section class="hero">
+    <!-- ================ القسم الرئيسي (Hero) ================ -->
+    <main>
+    <section class="hero" aria-labelledby="hero-title">
         <div class="hero-text">
-            <h1>رتب مسيرتك الجامعية.<br><span>بضغطة زر واحدة.</span></h1>
-            <p>رفيقك الذكي الذي يختصر عليك ساعات من التفكير والتخطيط في بداية كل ترم. نسّق، قيّم الدكاترة، وصدر جدولك لتقويم جوجل بكل احترافية.</p>
-            
+            <h1 id="hero-title">تنسيق جدول جامعة القصيم أصبح أسهل<br><span>بضغطة زر واحدة</span></h1>
+            <p>رفيقك الذكي الذي يختصر عليك ساعات من التفكير والتخطيط في بداية كل ترم. <strong>إضافة مسار</strong> لمتصفح كروم تساعد طلاب <strong>جامعة القصيم</strong> على تنسيق جداولهم تلقائياً، تقييم المحاضرين، ومزامنة الجدول مع تقويم جوجل بكل احترافية.</p>
+
             <div class="chrome-btn-wrapper">
-                <a href="https://chromewebstore.google.com/detail/edpomamlcmdpimlnokmanhikhnlgocng?utm_source=item-share-cb" target="_blank" class="chrome-btn">
-                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor" stroke-width="2"/>
+                <a href="https://chromewebstore.google.com/detail/edpomamlcmdpimlnokmanhikhnlgocng?utm_source=item-share-cb" target="_blank" rel="noopener noreferrer" class="chrome-btn" aria-label="أضف إضافة مسار لمتصفح كروم">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.4778 22 12 22Z" stroke="currentColor" stroke-width="2"/>
                         <path d="M12 16C14.2091 16 16 14.2091 16 12C16 9.79086 14.2091 8 12 8C9.79086 8 8 9.79086 8 12C8 14.2091 9.79086 16 12 16Z" stroke="currentColor" stroke-width="2"/>
                         <path d="M12 8L20.6603 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
                         <path d="M16 12L8.5359 16.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
@@ -52,15 +354,16 @@
                     أضف الإضافة لمتصفحك
                 </a>
             </div>
-            
+
             <div class="availability">
-                <span style="color:#10b981; font-size:1.2rem;">●</span> متوفرة حصرياً لمتصفح Google Chrome
+                <span style="color:#10b981; font-size:1.2rem;" aria-hidden="true">●</span>
+                <span>متوفرة حصرياً لمتصفح Google Chrome · مجانية حالياً</span>
             </div>
         </div>
-        
+
         <!-- المحاكي التفاعلي المطور -->
         <div class="hero-interactive">
-            <div class="mockup-window">
+            <div class="mockup-window" role="img" aria-label="محاكي تفاعلي يظهر ميزات إضافة مسار">
                 <div class="mockup-header">
                     <div class="mockup-dots">
                         <div class="mockup-dot" style="background:#ff5f56"></div>
@@ -68,12 +371,12 @@
                         <div class="mockup-dot" style="background:#27c93f"></div>
                     </div>
                     <div class="mockup-tabs">
-                        <button class="tab-btn active" onclick="switchTab('tab-schedule', this)">🪄 المنسق</button>
-                        <button class="tab-btn" onclick="switchTab('tab-rating', this)">⭐ التقييم</button>
-                        <button class="tab-btn" onclick="switchTab('tab-sync', this)">📅 جوجل</button>
+                        <button class="tab-btn active" onclick="switchTab('tab-schedule', this)" aria-label="عرض المنسق">🪄 المنسق</button>
+                        <button class="tab-btn" onclick="switchTab('tab-rating', this)" aria-label="عرض التقييم">⭐ التقييم</button>
+                        <button class="tab-btn" onclick="switchTab('tab-sync', this)" aria-label="عرض المزامنة">📅 جوجل</button>
                     </div>
                 </div>
-                
+
                 <div class="mockup-body">
                     <!-- التبويب 1: المنسق -->
                     <div id="tab-schedule" class="mockup-content active">
@@ -100,9 +403,9 @@
                     <div id="tab-rating" class="mockup-content">
                         <div class="rating-card">
                             <div id="rating-front">
-                                <div class="avatar">👨‍🏫</div>
+                                <div class="avatar" aria-hidden="true">👨‍🏫</div>
                                 <div class="prof-name">د. أحمد عبدالله</div>
-                                <div class="stars">⭐⭐⭐⭐⭐ <span style="font-size:0.8rem; color:#64748b;">(4.9)</span></div>
+                                <div class="stars" aria-label="تقييم 4.9 من 5">⭐⭐⭐⭐⭐ <span style="font-size:0.8rem; color:#64748b;">(4.9)</span></div>
                                 <div class="badges-container">
                                     <span class="prof-badge">شرح أسطوري</span>
                                     <span class="prof-badge blue">متعاون ومتفهم</span>
@@ -135,57 +438,239 @@
         </div>
     </section>
 
-    <!-- قسم المميزات -->
-    <section id="features" class="features">
-        <div class="section-header reveal">
-            <h2>منظومة متكاملة لجامعتك</h2>
-            <p>أدوات بُنيت خصيصاً لطلاب جامعة القصيم لحل أزمات التسجيل</p>
-        </div>
-        
-        <div class="bento-grid">
-            <div class="bento-card bento-large reveal">
-                <div class="bento-icon">🤖</div>
-                <h3>المنسق الذكي للجداول</h3>
-                <p>أداة جبارة تقوم بتجربة آلاف الاحتمالات لجدولك الدراسي بناءً على رغباتك (أيام الأوف، أوقات الفراغ، والدكاترة المفضلين) لتخرج لك بالجدول المثالي لتخصصك في ثوانٍ معدودة.</p>
-            </div>
-
-            <div class="bento-card reveal" style="animation-delay: 0.1s;">
-                <div class="bento-icon" style="color: #0ea5e9;">📅</div>
-                <h3>مزامنة تقويم جوجل</h3>
-                <p>بنقرة زر واحدة، قم بتصدير جدولك الجامعي بأوقات المحاضرات والاختبارات إلى تقويم جوجل ليصلك إشعار قبل كل كلاس.</p>
-            </div>
-
-            <div class="bento-card reveal" style="animation-delay: 0.2s;">
-                <div class="bento-icon" style="color: #f59e0b;">🌟</div>
-                <h3>تقييم المحاضرين</h3>
-                <p>نظام تقييم مبني على تجارب حقيقية لطلاب الجامعة. اكتشف أفضل الدكاترة واقرأ تعليقات الطلاب قبل تسجيل المادة.</p>
-            </div>
-
-            <div class="bento-card reveal" style="animation-delay: 0.3s;">
-                <div class="bento-icon" style="color: #ec4899;">📱</div>
-                <h3>خلفيات للآيباد والجوال</h3>
-                <p>حوّل جدولك المعقد إلى صورة فنية مصممة خصيصاً لتكون خلفية لشاشة جوالك أو جهازك اللوحي لتبقى على إطلاع دائم.</p>
-            </div>
-            
-            <div class="bento-card reveal" style="animation-delay: 0.4s;">
-                <div class="bento-icon" style="color: #10b981;">🗺️</div>
-                <h3>تتبع الخطة الدراسية</h3>
-                <p>اسحب خطتك الدراسية بالكامل لتعرف المواد المتبقية لك وتقوم بفلترتها داخل المنسق حسب المستوى الدراسي.</p>
+    <!-- ================ قسم "لماذا مسار؟" (Trust signals) ================ -->
+    <section class="trust" aria-labelledby="trust-title">
+        <div class="trust-inner reveal">
+            <h2 id="trust-title">لماذا يختار طلاب جامعة القصيم مسار؟</h2>
+            <p class="trust-subtitle">إضافة مصممة من طالب سعودي يفهم معاناة التسجيل في جامعة القصيم</p>
+            <div class="trust-grid">
+                <div class="trust-item">
+                    <div class="trust-num">100%</div>
+                    <div class="trust-label">مجانية حالياً</div>
+                </div>
+                <div class="trust-item">
+                    <div class="trust-num">+10K</div>
+                    <div class="trust-label">احتمال جدول دراسي في الثانية</div>
+                </div>
+                <div class="trust-item">
+                    <div class="trust-num">5★</div>
+                    <div class="trust-label">تقييم Chrome Web Store</div>
+                </div>
+                <div class="trust-item">
+                    <div class="trust-num">0</div>
+                    <div class="trust-label">بيانات تُباع لأطراف ثالثة</div>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- الفوتر -->
-    <footer class="footer">
-        <div class="footer-links">
+    <!-- ================ قسم المميزات ================ -->
+    <section id="features" class="features" aria-labelledby="features-title">
+        <div class="section-header reveal">
+            <h2 id="features-title">منظومة متكاملة لجامعة القصيم</h2>
+            <p>أدوات بُنيت خصيصاً لحل أزمات التسجيل في <strong>جامعة القصيم</strong> ومتابعة الحياة الأكاديمية باحترافية</p>
+        </div>
+
+        <div class="bento-grid">
+            <article class="bento-card bento-large reveal">
+                <div class="bento-icon" aria-hidden="true">🤖</div>
+                <h3>المنسق الذكي للجداول الدراسية</h3>
+                <p>أداة متقدمة تقوم بتجربة آلاف الاحتمالات لجدولك الدراسي بناءً على رغباتك (أيام الأوف، أوقات الفراغ، والدكاترة المفضلين، المواد المتبقية في الخطة الدراسية) لتخرج لك بالجدول المثالي لتخصصك في جامعة القصيم في ثوانٍ معدودة. اختر من بين 3 مقترحات مختلفة بنقرة واحدة.</p>
+            </article>
+
+            <article class="bento-card reveal" style="animation-delay: 0.1s;">
+                <div class="bento-icon" style="color: #0ea5e9;" aria-hidden="true">📅</div>
+                <h3>مزامنة تقويم جوجل</h3>
+                <p>بنقرة زر واحدة، صدّر جدولك الجامعي بالكامل - المحاضرات والاختبارات - إلى تقويم جوجل ليصلك إشعار قبل كل محاضرة. تتوافق الإضافة مع Google API Services User Data Policy.</p>
+            </article>
+
+            <article class="bento-card reveal" style="animation-delay: 0.2s;">
+                <div class="bento-icon" style="color: #f59e0b;" aria-hidden="true">🌟</div>
+                <h3>تقييم المحاضرين</h3>
+                <p>ابحث عن أي دكتور بالاسم، اقرأ تقييمات الطلاب الحقيقية، وشوف الشعبة وتقييمها قبل ما تسجل المادة. نظام تقييمات شفاف بآراء زملائك في جامعة القصيم.</p>
+            </article>
+
+            <article class="bento-card reveal" style="animation-delay: 0.3s;">
+                <div class="bento-icon" style="color: #ec4899;" aria-hidden="true">📱</div>
+                <h3>خلفيات للآيباد والجوال</h3>
+                <p>حوّل جدولك المعقد إلى صورة فنية مصممة خصيصاً لتكون خلفية لشاشة جوالك أو جهازك اللوحي، لتبقى على إطلاع دائم بمواعيدك في أي مكان.</p>
+            </article>
+
+            <article class="bento-card reveal" style="animation-delay: 0.4s;">
+                <div class="bento-icon" style="color: #10b981;" aria-hidden="true">🗺️</div>
+                <h3>تتبع الخطة الدراسية</h3>
+                <p>اسحب خطتك الدراسية بالكامل لتعرف المواد المتبقية لك وقم بفلترتها داخل المنسق حسب المستوى الدراسي. لا تنسى أي مادة في رحلتك الجامعية.</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- ================ قسم "كيف تشتغل" (How It Works) ================ -->
+    <section id="how-it-works" class="how-it-works" aria-labelledby="how-title">
+        <div class="section-header reveal">
+            <h2 id="how-title">كيف تستخدم إضافة مسار؟</h2>
+            <p>4 خطوات بسيطة من موقع الجامعة إلى جدولك المثالي</p>
+        </div>
+        <ol class="steps-list reveal">
+
+            <li class="step-item step-with-image">
+                <div class="step-num">1</div>
+                <div class="step-content">
+                    <h3>ادخل على موقع الجامعة وسجّل دخولك</h3>
+                    <p>من متصفح Google Chrome، ادخل على <a href="https://myqu.qu.edu.sa" target="_blank" rel="noopener noreferrer">بوابة جامعة القصيم</a> وسجّل دخولك بحسابك الجامعي.</p>
+                </div>
+                <img src="images/step-1.png" alt="تسجيل الدخول في موقع جامعة القصيم" class="step-image" loading="lazy">
+            </li>
+
+            <li class="step-item step-with-image">
+                <div class="step-num">2</div>
+                <div class="step-content">
+                    <h3>ادخل على بوابة الطالب</h3>
+                    <p>بعد تسجيل الدخول بنجاح، سيتم توجيهك تلقائياً إلى <strong>بوابة الطالب</strong> في جامعة القصيم حيث تظهر لك خدماتك الأكاديمية.</p>
+                </div>
+                <img src="images/step-2.png" alt="بوابة الطالب في جامعة القصيم" class="step-image" loading="lazy">
+            </li>
+
+            <li class="step-item step-with-image">
+                <div class="step-num">3</div>
+                <div class="step-content">
+                    <h3>اضغط على أيقونة الإضافة في الزاوية</h3>
+                    <p>ستلاحظ وجود <strong>زر الإضافة</strong> في زاوية بوابة الطالب (أيقونة على شكل قبعة التخرج 🎓). اضغط عليها لتسجيل حسابك في الإضافة.</p>
+                </div>
+                <img src="images/step-3.png" alt="زر إضافة مسار في بوابة الطالب" class="step-image" loading="lazy">
+            </li>
+
+            <li class="step-item step-with-image">
+                <div class="step-num">4</div>
+                <div class="step-content">
+                    <h3>انتظر الدخول ثم استخدم الإضافة بكل أريحية</h3>
+                    <p>بعد الضغط على الزر، انتظر لحظات حتى يتم تسجيل دخولك تلقائياً في إضافة مسار. بعدها تقدر تستخدم جميع الأدوات: تنسيق الجداول، تقييم المحاضرين، ومزامنة تقويم جوجل بكل سهولة.</p>
+                </div>
+                <img src="images/step-4.png" alt="لوحة تحكم إضافة مسار بعد تسجيل الدخول" class="step-image" loading="lazy">
+            </li>
+
+        </ol>
+    </section>
+
+    <!-- ================ قسم FAQ ================ -->
+    <section id="faq" class="faq-section" aria-labelledby="faq-title">
+        <div class="section-header reveal">
+            <h2 id="faq-title">الأسئلة الشائعة</h2>
+            <p>إجابات على أكثر الأسئلة التي يطرحها طلاب جامعة القصيم عن إضافة مسار</p>
+        </div>
+        <div class="faq-container reveal">
+            <details class="faq-item">
+                <summary class="faq-question">
+                    <span class="faq-question-text"><span>هل إضافة مسار مجانية؟</span></span><span class="faq-icon" aria-hidden="true">+</span>
+                </summary>
+                <div class="faq-answer">
+                    <p>نعم، إضافة مسار مجانية حالياً لجميع طلاب جامعة القصيم. لا توجد رسوم خفية أو اشتراكات. قد يتم تقديم خطط مدفوعة بميزات متقدمة مستقبلاً، لكن الميزات الأساسية ستبقى متاحة لطلاب الجامعة.</p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary class="faq-question">
+                    <span class="faq-question-text"><span>هل الإضافة آمنة لبياناتي؟</span></span><span class="faq-icon" aria-hidden="true">+</span>
+                </summary>
+                <div class="faq-answer">
+                    <p>نعم. الإضافة تتوافق مع سياسات Chrome Web Store Limited Use و Google API Services User Data Policy. جداولك تُحفظ محلياً في متصفحك ولا تُسرّب لأي خادم خارجي.</p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary class="faq-question">
+                    <span class="faq-question-text"><span>هل تعمل الإضافة على متصفحات أخرى غير كروم؟</span></span><span class="faq-icon" aria-hidden="true">+</span>
+                </summary>
+                <div class="faq-answer">
+                    <p>حالياً الإضافة متوفرة حصرياً لمتصفح Google Chrome. متصفحات Microsoft Edge و Brave و Opera المبنية على Chromium قد تعمل لاحقاً.</p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary class="faq-question">
+                    <span class="faq-question-text"><span>هل يجب أن أكون طالباً في جامعة القصيم؟</span></span><span class="faq-icon" aria-hidden="true">+</span>
+                </summary>
+                <div class="faq-answer">
+                    <p>نعم، الإضافة مصممة خصيصاً لطلاب جامعة القصيم وأنظمتها الأكاديمية. ندعم حالياً جميع كليات الجامعة وتخصصاتها، والتوسع لجامعات أخرى قادم بإذن الله.</p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary class="faq-question">
+                    <span class="faq-question-text"><span>هل تساعدني الإضافة في التسجيل الفعلي للمقررات؟</span></span><span class="faq-icon" aria-hidden="true">+</span>
+                </summary>
+                <div class="faq-answer">
+                    <p>لا، الإضافة تساعدك في تخطيط وتنسيق الجدول فقط. التسجيل الفعلي يكون يدوياً عبر البوابة الرسمية لجامعة القصيم. دورنا مساعدتك في اتخاذ القرار الأمثل.</p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary class="faq-question">
+                    <span class="faq-question-text"><span>هل الإضافة معتمدة رسمياً من جامعة القصيم؟</span></span><span class="faq-icon" aria-hidden="true">+</span>
+                </summary>
+                <div class="faq-answer">
+                    <p>لا، إضافة مسار أداة مستقلة مساعدة وغير مرتبطة رسمياً بإدارة جامعة القصيم. جميع العلامات التجارية والأسماء المذكورة ملك لأصحابها.</p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary class="faq-question">
+                    <span class="faq-question-text"><span>هل تبيعون بياناتي؟</span></span><span class="faq-icon" aria-hidden="true">+</span>
+                </summary>
+                <div class="faq-answer">
+                    <p>لا، نحن لا نبيع ولا نؤجر ولا نشارك أي بيانات شخصية مع أطراف ثالثة لأي غرض، بما في ذلك الإعلانات. راجع <a href="privacy.html">سياسة الخصوصية</a> للتفاصيل.</p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary class="faq-question">
+                    <span class="faq-question-text"><span>كيف أتواصل معكم لو عندي مشكلة أو اقتراح؟</span></span><span class="faq-icon" aria-hidden="true">+</span>
+                </summary>
+                <div class="faq-answer">
+                    <p>تقدر تتواصل معنا عبر <a href="contact.html">صفحة الاتصال</a>، أو عبر البريد الإلكتروني <strong>d7oomy999678@gmail.com</strong>. نقرأ كل الرسائل ونرد عليها.</p>
+                </div>
+            </details>
+        </div>
+    </section>
+
+    <!-- ================ CTA Section ================ -->
+    <section class="cta-section" aria-labelledby="cta-title">
+        <div class="cta-inner reveal">
+            <h2 id="cta-title">جاهز تبدأ رحلتك الأكاديمية بتنظيم؟</h2>
+            <p>أضف الإضافة الآن وابدأ بتنسيق جدولك في أقل من دقيقتين</p>
+            <a href="https://chromewebstore.google.com/detail/edpomamlcmdpimlnokmanhikhnlgocng?utm_source=item-share-cb" target="_blank" rel="noopener noreferrer" class="chrome-btn">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="width:24px;height:24px;">
+                    <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.5228 22 12 22Z" stroke="currentColor" stroke-width="2"/>
+                    <path d="M12 16C14.2091 16 16 14.2091 16 12C16 9.79086 14.2091 8 12 8C9.79086 8 8 9.79086 8 12C8 14.2091 9.79086 16 12 16Z" stroke="currentColor" stroke-width="2"/>
+                </svg>
+                أضف لمتصفحك الآن - مجاناً
+            </a>
+        </div>
+    </section>
+
+    </main>
+
+    <!-- ================ الفوتر ================ -->
+    <footer class="footer" role="contentinfo">
+        <div class="footer-brand">
+            <img src="logo.png" alt="شعار مسار" loading="lazy">
+            <p>إضافة كروم مجانية لطلاب جامعة القصيم - تنسيق الجداول، مزامنة التقويم، تقييم الدكاترة.</p>
+        </div>
+        <nav class="footer-links" aria-label="روابط الفوتر">
             <a href="index.html">الرئيسية</a>
+            <a href="about.html">عن مسار</a>
+            <a href="blog/">المدونة</a>
+            <a href="contact.html">اتصل بنا</a>
             <a href="privacy.html">سياسة الخصوصية</a>
             <a href="terms-of-use.html">الشروط والأحكام</a>
+        </nav>
+        <div class="footer-social" aria-label="حساباتنا على التواصل الاجتماعي">
+            <a href="https://x.com/abwbdallh52936" target="_blank" rel="noopener noreferrer" aria-label="تابعنا على تويتر">𝕏</a>
+            <a href="https://www.tiktok.com/@abo.abdullah.25" target="_blank" rel="noopener noreferrer" aria-label="تابعنا على تيك توك"><img src="images/tiktok.png" alt="TikTok"></a>
         </div>
-        <p>&copy; 2026 مسار (Masar). جميع الحقوق محفوظة.</p>
+        <p class="footer-copy">&copy; 2026 مسار (Masar). جميع الحقوق محفوظة. صُنع بـ ❤️ في القصيم، السعودية.</p>
     </footer>
 
-    <!-- 🎯 تم التعديل هنا: توجيه المتصفح لمجلد home للبحث عن الـ JS -->
-    <script src="home/script.js"></script>
+    <!-- 🎯 JS -->
+    <script src="home/script.js" defer></script>
 </body>
 </html>

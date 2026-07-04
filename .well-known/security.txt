@@ -1,0 +1,4 @@
+Contact: mailto:d7oomy999678@gmail.com
+Expires: 2027-06-30T23:59:59z
+Preferred-Languages: ar, en
+Canonical: https://masar-extension.online/.well-known/security.txt

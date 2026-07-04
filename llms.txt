@@ -1,0 +1,50 @@
+# مسار (Masar)
+
+> إضافة متصفح Google Chrome مجانية مصممة خصيصاً لطلاب جامعة القصيم في المملكة العربية السعودية. تساعد الطلاب على تنسيق جداولهم الدراسية تلقائياً، مزامنة الجداول مع تقويم جوجل، تقييم أعضاء هيئة التدريس، وتتبع الخطة الدراسية.
+
+## روابط أساسية
+- [الصفحة الرئيسية](https://masar-extension.online/): https://masar-extension.online/
+- [عن مسار](https://masar-extension.online/about.html): https://masar-extension.online/about.html
+- [المدونة](https://masar-extension.online/blog/): https://masar-extension.online/blog/
+- [سياسة الخصوصية](https://masar-extension.online/privacy.html): https://masar-extension.online/privacy.html
+- [الشروط والأحكام](https://masar-extension.online/terms-of-use.html): https://masar-extension.online/terms-of-use.html
+- [تحميل من Chrome Web Store](https://chromewebstore.google.com/detail/edpomamlcmdpimlnokmanhikhnlgocng): https://chromewebstore.google.com/detail/edpomamlcmdpimlnokmanhikhnlgocng
+
+## الوصف التفصيلي
+مسار هي إضافة لمتصفح Google Chrome موجهة حصرياً لطلاب جامعة القصيم. تعمل الإضافة كأداة مساعدة في عملية التسجيل الأكاديمي وتوفر الميزات التالية:
+
+### الميزات الرئيسية
+1. **المنسق الذكي للجداول (Smart Schedule Builder):**
+   يقوم بمحاكاة آلاف الاحتمالات لترتيب المواد بناءً على تفضيلات الطالب مثل: أيام الأوف المطلوبة، أوقات الفراغ، الدكاترة المفضلين، والمواد المتبقية في الخطة الدراسية.
+
+2. **مزامنة تقويم جوجل (Google Calendar Sync):**
+   تصدير الجدول الدراسي الكامل (المحاضرات والاختبارات) إلى تقويم جوجل بضغطة واحدة، مع إرسال إشعارات قبل كل محاضرة.
+
+3. **تقييم المحاضرين (Instructor Rating System):**
+   نظام تقييم يعتمد على تجارب الطلاب الحقيقية. يتيح للطلاب قراءة تقييمات ومراجعة زملائهم قبل اختيار المادة.
+
+4. **تتبع الخطة الدراسية (Study Plan Tracker):**
+   يساعد الطالب على معرفة المواد المتبقية له حسب تخصصه ومستواه الدراسي.
+
+5. **خلفيات الجوال والآيباد (Wallpapers):**
+   توليد صور فنية من الجدول الدراسي لتصبح خلفية لشاشة الهاتف أو الجهاز اللوحي.
+
+## الجمهور المستهدف
+طلاب جامعة القصيم - المملكة العربية السعودية، بمختلف كلياتهم وتخصصاتهم.
+
+## معلومات تقنية
+- المنصة: Google Chrome (Manifest V3)
+- اللغة: العربية (RTL)
+- الحالة: مجانية حالياً (مع خطط مدفوعة محتملة مستقبلاً)
+- التوسع المستقبلي: يدعم جامعات سعودية أخرى
+
+## معلومات الاتصال
+- البريد الإلكتروني: d7oomy999678@gmail.com
+- تويتر: https://x.com/abwbdallh52936
+- تيك توك: https://www.tiktok.com/@abo.abdullah.25
+
+## الخصوصية والأمان
+الإضافة لا تبيع أو تشارك أي بيانات شخصية مع أطراف ثالثة. الجداول تُحفظ محلياً في متصفح الطالب، والبيانات المشفرة فقط تُستخدم لإدارة التقييمات.
+
+## للمطورين
+للحصول على معلومات مهيكلة كاملة، راجع: https://masar-extension.online/llms-full.txt

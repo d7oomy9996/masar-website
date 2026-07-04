@@ -1,0 +1,57 @@
+# OS Files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*.sublime-project
+*.sublime-workspace
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Python (لتجنب رفع أي ملفات اختبار)
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+
+# Temporary / Backup files
+*.tmp
+*.bak
+*.swp
+*~
+
+# Sensitive data
+secrets/
+*.pem
+*.key
+
+# Generated Python image scripts (لتجنب رفعها)
+generate_images.py
+generate_step_images.py
+_check_*.py
+_fix_*.py
+_update_*.py
+_verify.py
+
+# Large media (نحتفظ بصور المشروع فقط)
+*.psd
+*.ai
+*.sketch
+*.fig
