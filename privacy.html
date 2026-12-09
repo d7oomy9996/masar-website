@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <title>سياسة الخصوصية | مسار - إضافة كروم لطلاب جامعة القصيم</title>
-    <meta name="description" content="سياسة الخصوصية لإضافة مسار لمتصفح Google Chrome. كيف نجمع ونحمي بيانات طلاب جامعة القصيم. التزامنا بسياسات Chrome Web Store و Google API.">
+    <meta name="description" content="سياسة الخصوصية لإضافة مسار لمتصفح Google Chrome. تفاصيل كاملة عن جمع ومعالجة وتخزين ومشاركة بيانات طلاب جامعة القصيم والالتزام بسياسات Chrome Web Store و Google API.">
     <meta name="keywords" content="سياسة الخصوصية, مسار, جامعة القصيم, خصوصية الإضافة, حماية البيانات">
     <meta name="author" content="عبدالرحمن الروضان">
     <meta name="robots" content="index, follow">
@@ -16,7 +16,7 @@
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://masar-extension.online/privacy.html">
     <meta property="og:title" content="سياسة الخصوصية | مسار">
-    <meta property="og:description" content="كيف نحمي بياناتك في إضافة مسار.">
+    <meta property="og:description" content="تفاصيل جمع ومعالجة وتخزين ومشاركة البيانات في إضافة مسار.">
     <meta property="og:image" content="https://masar-extension.online/og-image.png">
     <meta name="twitter:card" content="summary_large_image">
 
@@ -32,14 +32,14 @@
     <style>
         :root { --primary: #4f46e5; --secondary: #0f172a; --bg-light: #f8fafc; --text-main: #1e293b; --text-sec: #64748b; }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Tajawal', sans-serif; }
-        body { background-color: var(--bg-light); color: var(--text-main); line-height: 1.8; overflow-x: hidden;}
-        
+        body { background-color: var(--bg-light); color: var(--text-main); line-height: 1.8; overflow-x: hidden; }
+
         h1, h2, h3 { font-family: 'Cairo', sans-serif; }
 
-        .navbar { display: flex; justify-content: space-between; align-items: center; padding: 15px 5%; background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); border-bottom: 1px solid #e2e8f0; position: sticky; top:0; z-index: 100;}
+        .navbar { display: flex; justify-content: space-between; align-items: center; padding: 15px 5%; background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); border-bottom: 1px solid #e2e8f0; position: sticky; top: 0; z-index: 100; }
         .logo img { height: 40px; transition: 0.3s; }
         .logo:hover img { transform: scale(1.05); }
-        
+
         .back-btn { display: inline-block; padding: 8px 20px; background: white; color: var(--text-main); border: 1px solid #e2e8f0; border-radius: 8px; text-decoration: none; font-weight: 700; transition: 0.3s; box-shadow: 0 2px 4px rgba(0,0,0,0.02); }
         .back-btn:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-2px); }
 
@@ -48,21 +48,25 @@
 
         .page-title { color: var(--secondary); font-size: 2.2rem; font-weight: 800; margin-bottom: 10px; }
         .update-date { display: inline-block; background: var(--bg-light); padding: 5px 15px; border-radius: 50px; color: var(--text-sec); font-size: 0.9rem; font-weight: 500; margin-bottom: 40px; }
-        
-        h3 { color: var(--secondary); font-size: 1.3rem; font-weight: 700; margin-top: 40px; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; direction: ltr; justify-content: flex-end;}
+
+        h3 { color: var(--secondary); font-size: 1.3rem; font-weight: 700; margin-top: 40px; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; direction: ltr; justify-content: flex-end; }
         h3::after { content: ''; display: block; width: 6px; height: 24px; background: var(--primary); border-radius: 4px; }
-        
-        p, li { color: var(--text-sec); font-size: 1.1rem; margin-bottom: 15px; }
+
+        p, li { color: var(--text-sec); font-size: 1.05rem; margin-bottom: 14px; }
         ul { padding-right: 25px; margin-bottom: 20px; }
         ul li::marker { color: var(--primary); font-weight: bold; }
         strong { color: var(--text-main); font-weight: 700; }
 
         .en-text { direction: ltr; display: block; text-align: left; color: var(--text-main); font-weight: 500; margin-bottom: 5px; }
-        .ar-text { display: block; margin-bottom: 15px; }
+        .ar-text { display: block; margin-bottom: 14px; }
         .policy-link { color: var(--primary); text-decoration: underline; font-weight: bold; }
 
+        .summary-box { background: #eef2ff; border: 1px solid #c7d2fe; border-radius: 16px; padding: 20px 24px; margin-bottom: 30px; }
+        .summary-box p { margin-bottom: 8px; }
+        .summary-box p:last-child { margin-bottom: 0; }
+
         .footer { text-align: center; padding: 40px 20px; color: var(--text-sec); font-size: 0.95rem; }
-        
+
         @media (max-width: 768px) {
             .container { margin: 30px 5%; padding: 30px 20px; }
             .page-title { font-size: 1.8rem; }
@@ -75,7 +79,7 @@
         "@type": "PrivacyPolicy",
         "name": "سياسة الخصوصية - مسار",
         "url": "https://masar-extension.online/privacy.html",
-        "dateModified": "2026-05-01",
+        "dateModified": "2026-12-09",
         "publisher": {
             "@type": "Organization",
             "name": "مسار",
@@ -108,74 +112,183 @@
 
     <div class="container">
         <h1 class="page-title">Privacy Policy | سياسة الخصوصية</h1>
-        <!-- تم تعديل التاريخ هنا للوقت الحالي -->
-        <div class="update-date">تاريخ آخر تحديث: مايو 2026 | Last Updated: May 2026</div>
-        
+        <div class="update-date">تاريخ آخر تحديث: ديسمبر 2026 | Last Updated: December 2026</div>
+
         <p>
-            <span class="en-text">Welcome to Masar. We are committed to protecting your privacy. This Privacy Policy explains how we collect, use, and safeguard your information when you use the Masar Chrome Extension.</span>
-            <span class="ar-text">أهلاً بك في إضافة مسار. نحن ملتزمون بحماية خصوصيتك. توضح سياسة الخصوصية هذه كيف نقوم بجمع واستخدام وحماية معلوماتك عند استخدامك للإضافة.</span>
+            <span class="en-text">Welcome to <strong>Masar (مسار | Masar)</strong>, an independent Google Chrome extension built to help Qassim University students plan their class schedules, view and submit instructor evaluations, review aggregated professor grade statistics, and optionally export schedules to Google Calendar. This Privacy Policy comprehensively explains how Masar <strong>collects, handles/processes, stores, retains, and shares</strong> user data, as well as your privacy rights.</span>
+            <span class="ar-text">أهلاً بك في إضافة <strong>مسار (Masar | مسار)</strong>، وهي إضافة مستقلة لمتصفح Google Chrome مصممة لمساعدة طلاب جامعة القصيم في تنسيق الجداول الدراسية، واستعراض وإضافة تقييمات المحاضرين، والاطلاع على متوسط تقديرات المحاضرين التجميعي، وتصدير الجدول اختيارياً إلى تقويم جوجل. توضح سياسة الخصوصية هذه بشكل شامل كيفية <strong>جمع، ومعالجة، وتخزين، والاحتفاظ، ومشاركة</strong> بيانات المستخدمين، بالإضافة إلى حقوقك المتعلقة بالخصوصية.</span>
         </p>
-        
-        <h3>Information We Collect | البيانات التي نجمعها .1</h3>
+
+        <div class="summary-box">
+            <p>
+                <span class="en-text"><strong>Prominent In-Product Disclosure &amp; Consent:</strong> Masar does not collect or transmit any academic or personal data automatically upon installation or page load. Before any data is collected from the Qassim University Student Portal (<code>stu-gate.qu.edu.sa</code>), Masar displays a prominent in-product disclosure explaining what data is collected, how it is processed and stored, and with whom it is shared, and requires your explicit affirmative consent.</span>
+                <span class="ar-text"><strong>الإفصاح الصريح والموافقة داخل الإضافة:</strong> لا تجمع إضافة مسار ولا ترسل أي بيانات شخصية أو أكاديمية تلقائياً عند التثبيت أو فتح الصفحة. قبل جمع أي بيانات من بوابة طالب جامعة القصيم (<code>stu-gate.qu.edu.sa</code>)، تعرض الإضافة نافذة إفصاح واضحة تشرح تفاصيل الجمع والمعالجة والتخزين والمشاركة وتطلب موافقتك الصريحة للمتابعة.</span>
+            </p>
+        </div>
+
+        <!-- SECTION 1: DATA COLLECTION -->
+        <h3>1. Data Collection | جمع البيانات</h3>
         <p>
-            <span class="en-text">Masar collects the minimum amount of data necessary to provide its core features:</span>
-            <span class="ar-text">تجمع إضافة مسار الحد الأدنى من البيانات اللازمة لتقديم ميزاتها الأساسية:</span>
+            <span class="en-text">Only after you grant explicit consent inside the Qassim University Student Portal (<code>stu-gate.qu.edu.sa</code>), Masar collects the following categories of user data strictly necessary to provide its core features:</span>
+            <span class="ar-text">فقط بعد منحك الموافقة الصريحة داخل بوابة طالب جامعة القصيم (<code>stu-gate.qu.edu.sa</code>)، تجمع إضافة مسار الفئات التالية من البيانات اللازمة لتشغيل ميزاتها الأساسية فقط:</span>
         </p>
         <ul>
             <li>
-                <span class="en-text"><strong>Local Data:</strong> Your university schedules, saved courses, and extension preferences are saved locally on your browser (Chrome Local Storage) and are NEVER sent to our servers.</span>
-                <span class="ar-text"><strong>بيانات محلية:</strong> جداولك الجامعية، المقررات المحفوظة، وتفضيلات الإضافة يتم حفظها محلياً في متصفحك ولا يتم إرسالها إلى خوادمنا إطلاقاً.</span>
+                <span class="en-text"><strong>Student Profile Information:</strong> Your Student ID, full name, college, major, and current semester as displayed on the student portal, plus a timestamp of your last usage/login (<code>last_login</code>).</span>
+                <span class="ar-text"><strong>بيانات الملف الأكاديمي للطالب:</strong> الرقم الجامعي، الاسم، الكلية، التخصص، والفصل الدراسي الحالي كما تظهر في بوابة الطالب، بالإضافة إلى تاريخ ووقت آخر استخدام (<code>last_login</code>).</span>
             </li>
             <li>
-                <span class="en-text"><strong>Anonymized Data:</strong> To manage instructor reviews and avoid duplicate ratings, we collect your Student ID. However, the ID is strongly HASHED before leaving your browser. We cannot see your real Student ID. We also collect your College and Major to personalize the dashboard.</span>
-                <span class="ar-text"><strong>بيانات مشفرة:</strong> لإدارة تقييمات المحاضرين ومنع التكرار، نقوم بجمع الرقم الجامعي. ومع ذلك، يتم تشفير الرقم (Hashed) بالكامل قبل مغادرة متصفحك ولا يمكننا معرفة رقمك الحقيقي. نجمع أيضاً اسم كليتك وتخصصك لتخصيص واجهة الإضافة.</span>
+                <span class="en-text"><strong>Course, Study Plan &amp; Schedule Data:</strong> Offered courses across available semesters, your registered courses, weekly class days/times/rooms, exam dates, academic study plan levels, and instructor names.</span>
+                <span class="ar-text"><strong>بيانات المقررات والخطة والجدول الدراسي:</strong> المقررات المطروحة في الفصول المتاحة، مقرراتك المسجلة، أيام وأوقات وقاعات المحاضرات، مواعيد الاختبارات، مستويات الخطة الدراسية، وأسماء المحاضرين.</span>
             </li>
             <li>
-                <span class="en-text"><strong>Contact Information (Optional):</strong> We provide an option for users to link their email address to their account to receive important updates. This email is verified via OTP and stored securely. It will never be used for spam or shared with third parties.</span>
-                <span class="ar-text"><strong>بيانات التواصل (اختياري):</strong> نوفر خياراً للمستخدمين لربط عنوان البريد الإلكتروني بحسابهم لتلقي التحديثات الهامة. يتم توثيق البريد عبر رمز تحقق (OTP) ويُحفظ بشكل آمن. لن يتم استخدامه للبريد المزعج أو مشاركته مع أي طرف ثالث.</span>
+                <span class="en-text"><strong>Final Course Grades:</strong> Final letter grades (e.g., A+, A, B+) and their corresponding course codes, course names, semester labels, and associated instructor names read from the portal's registered courses and course results pages.</span>
+                <span class="ar-text"><strong>التقديرات النهائية للمقررات:</strong> التقديرات النهائية (مثل أ+، أ، ب+) مع رمز المقرر واسمه والفصل الدراسي واسم المحاضر المرتبط بها من صفحات المقررات المسجلة ونتائج المقررات.</span>
             </li>
             <li>
-                <span class="en-text"><strong>Instructor Reviews:</strong> Comments and ratings you submit are stored securely in our database (Supabase) to be shared with other students.</span>
-                <span class="ar-text"><strong>تقييمات المحاضرين:</strong> التعليقات والتقييمات التي ترسلها يتم حفظها بشكل آمن في قاعدة بياناتنا لمشاركتها مع الطلاب الآخرين.</span>
+                <span class="en-text"><strong>Instructor Ratings &amp; Reviews (User-Submitted):</strong> Star ratings, attribute badges, written comments, and associated student profile context (name, college, major, and hashed student ID) when you voluntarily submit or delete an instructor review.</span>
+                <span class="ar-text"><strong>تقييمات وتعليقات المحاضرين (بإدخال المستخدم):</strong> التقييم بالنجوم، والوسوم (Badges)، والتعليقات النصية، مع بيانات السياق (الاسم، الكلية، التخصص، والمعرّف المُجزّأ) عند قيامك بإضافة أو حذف تقييم لمحاضر اختيارياً.</span>
+            </li>
+            <li>
+                <span class="en-text"><strong>Optional Contact Information:</strong> Email address or phone number only if you voluntarily choose to link and verify contact details via a one-time passcode (OTP).</span>
+                <span class="ar-text"><strong>بيانات التواصل (اختياري):</strong> البريد الإلكتروني أو رقم الجوال فقط في حال اختيارك الطوعي لربط وتوثيق بيانات التواصل عبر رمز التحقق (OTP).</span>
+            </li>
+            <li>
+                <span class="en-text"><strong>Data We Do NOT Collect:</strong> We never collect or access your university portal password, authentication cookies outside the portal's own browser session, financial/banking information, private messages, or browsing history on any website other than <code>stu-gate.qu.edu.sa</code>.</span>
+                <span class="ar-text"><strong>بيانات لا نجمعها أبداً:</strong> لا نجمع ولا نصل إلى كلمة مرورك الجامعية، أو بياناتك البنكية، أو رسائلك الخاصة، أو سجل تصفحك في أي موقع آخر خارج <code>stu-gate.qu.edu.sa</code>.</span>
             </li>
         </ul>
 
-        <h3>Google Calendar API Usage | استخدام تقويم جوجل .2</h3>
+        <!-- SECTION 2: DATA HANDLING & PROCESSING -->
+        <h3>2. Data Handling &amp; Processing | معالجة واستخدام البيانات</h3>
         <p>
-            <span class="en-text">Masar offers a feature to export your university schedule to Google Calendar.</span>
-            <span class="ar-text">تقدم إضافة مسار ميزة تصدير جدولك الجامعي إلى تقويم جوجل.</span>
+            <span class="en-text">We process the collected data solely to deliver and improve Masar's student-facing features, in full compliance with the Chrome Web Store Limited Use policy:</span>
+            <span class="ar-text">نقوم بمعالجة البيانات المجمعة حصرياً لتقديم وتحسين ميزات مسار للطلاب، وبما يتوافق تماماً مع سياسة الاستخدام المحدود لمتجر كروم:</span>
         </p>
         <ul>
             <li>
-                <span class="en-text">We only request permission to <strong>CREATE</strong> new events (your classes and exams) in your calendar.</span>
-                <span class="ar-text">نحن نطلب الصلاحية فقط لـ <strong>إنشاء</strong> أحداث جديدة (محاضراتك واختباراتك) في تقويمك.</span>
+                <span class="en-text"><strong>Server-Side Student ID Hashing:</strong> Your raw Student ID is sent over encrypted HTTPS to our Supabase Edge Function (<code>hash-student-id</code>), where it is immediately transformed using keyed <strong>HMAC-SHA256</strong> into an irreversible cryptographic hash (<code>hashedId</code>). The raw Student ID is <strong>never stored in plain text</strong> in our cloud database. The hashed ID is used strictly to link your records, prevent duplicate reviews/grade entries, and enable data deletion requests.</span>
+                <span class="ar-text"><strong>تجزئة الرقم الجامعي على الخادم:</strong> يُرسل رقمك الجامعي عبر اتصال HTTPS مشفّر إلى دالة سحابية آمنة (<code>hash-student-id</code> في Supabase) لتحويله فورياً بتقنية <strong>HMAC-SHA256</strong> إلى معرّف مُجزّأ غير قابل للعكس (<code>hashedId</code>). لا يُخزّن الرقم الجامعي الخام أبداً في قاعدة البيانات السحابية، ويُستخدم المعرّف المُجزّأ فقط لربط سجلاتك ومنع التكرار وتنفيذ طلبات الحذف.</span>
             </li>
             <li>
-                <span class="en-text">We <strong>DO NOT</strong> read, modify, or delete any of your existing personal calendar events.</span>
-                <span class="ar-text">نحن <strong>لا</strong> نقوم بقراءة، أو تعديل، أو حذف أي من أحداث تقويمك الشخصية الحالية.</span>
+                <span class="en-text"><strong>Schedule Planning &amp; Display:</strong> Course catalogs, registered schedules, and study plan mappings are processed locally in your browser to build conflict-free schedules, filter courses by academic level, save favorite schedule proposals, render timetable views, and export schedule images/wallpapers.</span>
+                <span class="ar-text"><strong>تنسيق وعرض الجداول:</strong> تتم معالجة المقررات المطروحة والمسجلة وخطة الطالب محلياً في متصفحك لإنشاء جداول خالية من التعارض، وفلترة المواد حسب المستوى الدراسي، وحفظ الجداول المفضلة، وعرض جدولك وتصديره كصور أو خلفيات.</span>
             </li>
             <li>
-                <span class="en-text">Masar's use and transfer of information received from Google APIs to any other app will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" class="policy-link" target="_blank">Google API Services User Data Policy</a>, including the Limited Use requirements.</span>
-                <span class="ar-text">يتوافق استخدام مسار لأي معلومات يتم تلقيها من واجهات برمجة تطبيقات جوجل مع سياسة بيانات مستخدم خدمات جوجل، بما في ذلك متطلبات الاستخدام المحدود.</span>
+                <span class="en-text"><strong>Aggregated Professor Grade Statistics:</strong> Individual course grades linked to your hashed ID are converted to numeric values and aggregated in our database view (<code>v_professor_grade_stats</code>) to display overall average grades per instructor to students. Your individual grade record is <strong>never displayed</strong> publicly or linked to your name.</span>
+                <span class="ar-text"><strong>حساب متوسط تقديرات المحاضرين التجميعي:</strong> تُحوّل التقديرات المرتبطة بمعرّفك المُجزّأ إلى قيم رقمية وتُحتسب إحصائياً بشكل تجميعي (<code>v_professor_grade_stats</code>) لعرض المتوسط العام لكل محاضر للطلاب، دون إظهار تقديرك الفردي أو ربطه باسمك للعامة أبداً.</span>
+            </li>
+            <li>
+                <span class="en-text"><strong>Instructor Directory &amp; Reviews:</strong> Instructor names, courses, campuses, colleges, and majors extracted from course listings update our shared instructor directory so students can search, read, and submit reviews.</span>
+                <span class="ar-text"><strong>دليل وتقييمات المحاضرين:</strong> تُستخدم أسماء المحاضرين ومقرراتهم وكلياتهم وتخصصاتهم لتحديث دليل المحاضرين المشترك وتمكين الطلاب من البحث وإضافة واستعراض التقييمات.</span>
+            </li>
+            <li>
+                <span class="en-text"><strong>Optional Google Calendar Synchronization:</strong> Upon your explicit request, your registered classes and final exams are formatted into calendar events and synced with your primary Google Calendar.</span>
+                <span class="ar-text"><strong>المزامنة الاختيارية مع تقويم جوجل:</strong> بناءً على طلبك الصريح فقط، يتم تحويل محاضراتك واختباراتك النهائية إلى أحداث ومزامنتها مع تقويم جوجل الأساسي الخاص بك.</span>
             </li>
         </ul>
 
-        <h3>Data Sharing and Selling | مشاركة وبيع البيانات .3</h3>
-        <p>
-            <span class="en-text">We strictly adhere to the Chrome Web Store Limited Use Policy. We <strong>DO NOT</strong> sell, rent, or share any of your personal data or extension data with third parties for advertising or any other purposes.</span>
-            <span class="ar-text">نحن نلتزم تماماً بسياسة الاستخدام المحدود لمتجر كروم. نحن <strong>لا</strong> نبيع، أو نؤجر، أو نشارك أيًا من بياناتك الشخصية أو بيانات الإضافة مع أطراف ثالثة لأغراض إعلانية أو أي أغراض أخرى.</span>
-        </p>
+        <!-- SECTION 3: DATA STORAGE, SECURITY & RETENTION -->
+        <h3>3. Data Storage, Security &amp; Retention | تخزين البيانات وأمنها ومدة الاحتفاظ</h3>
+        <ul>
+            <li>
+                <span class="en-text"><strong>Local Browser Storage (<code>chrome.storage.local</code>):</strong> Your profile details (for UI display), offered courses, registered schedules, academic study plan, cached professor grade averages, favorite schedules, personal review tracking, theme preferences, and privacy consent state are stored locally in your Chrome browser. Stale semester and course cache data is automatically removed after <strong>180 days</strong> (TTL), and all local data is removed immediately if you uninstall the extension or clear extension storage.</span>
+                <span class="ar-text"><strong>التخزين المحلي في المتصفح (<code>chrome.storage.local</code>):</strong> تُحفظ بيانات العرض الشخصية، والمقررات المطروحة والمسجلة، والخطة الدراسية، ونسخة مؤقتة من متوسطات التقديرات، والجداول المفضلة، وتتبع تقييماتك، وتفضيلات المظهر وحالة الموافقة محلياً في متصفح كروم. يتم حذف بيانات الفصول القديمة تلقائياً بعد <strong>180 يوماً</strong>، كما تُحذف جميع البيانات المحلية فوراً عند إزالة الإضافة أو مسح بيانات المتصفح.</span>
+            </li>
+            <li>
+                <span class="en-text"><strong>Cloud Database Storage (Supabase PostgreSQL):</strong> The following data is stored in our cloud PostgreSQL database hosted by Supabase Inc.: (a) <code>students</code> table (hashed student ID, student name, college, major, current semester, last login timestamp, and optional verified contact info), (b) <code>instructor_grade_records</code> table (hashed student ID, instructor name, course code/name, semester, grade), (c) <code>instructors_evaluations</code> table (instructor directory, aggregated star/badge counts, and public review comments), and (d) <code>my_ratings</code> table (individual user ratings linked to hashed student ID).</span>
+                <span class="ar-text"><strong>التخزين السحابي (Supabase PostgreSQL):</strong> تُخزّن البيانات التالية في قاعدة بيانات سحابية مستضافة لدى Supabase Inc.: (أ) جدول <code>students</code> (المعرّف المُجزّأ، الاسم، الكلية، التخصص، الفصل الحالي، آخر استخدام، وبيانات التواصل الاختيارية إن وُجدت)، (ب) جدول <code>instructor_grade_records</code> (المعرّف المُجزّأ، اسم المحاضر، رمز واسم المقرر، الفصل، التقدير)، (ج) جدول <code>instructors_evaluations</code> (دليل المحاضرين وإحصائيات التقييم والتعليقات العامة)، و(د) جدول <code>my_ratings</code> (سجل التقييمات المرتبط بالمعرّف المُجزّأ).</span>
+            </li>
+            <li>
+                <span class="en-text"><strong>Data Security:</strong> All network transfers between the extension and external services are encrypted via <strong>HTTPS/TLS</strong>. Our cloud database enforces <strong>Row-Level Security (RLS)</strong> policies, server-side peppered HMAC-SHA256 hashing for Student IDs, and strict Content Security Policy (CSP) restrictions inside the extension.</span>
+                <span class="ar-text"><strong>أمن البيانات:</strong> جميع عمليات نقل البيانات بين الإضافة والخدمات السحابية مشفرة عبر بروتوكول <strong>HTTPS/TLS</strong>، وتُطبّق قاعدة البيانات السحابية سياسات أمان <strong>Row-Level Security (RLS)</strong> وتجزئة HMAC-SHA256 مع مفتاح سري على الخادم (Pepper) للأرقام الجامعية، إضافة إلى سياسات أمان محتوى صارمة (CSP) داخل الإضافة.</span>
+            </li>
+            <li>
+                <span class="en-text"><strong>Data Retention:</strong> Cloud records are retained only for as long as needed to provide the service (such as maintaining accurate instructor ratings and aggregated grade averages) or until you request deletion of your data.</span>
+                <span class="ar-text"><strong>مدة الاحتفاظ بالبيانات:</strong> نحتفظ بالسجلات السحابية فقط طوال المدة اللازمة لتقديم الخدمة (مثل عرض تقييمات المحاضرين ومتوسطات التقديرات بدقة) أو حتى تطلب حذف بياناتك.</span>
+            </li>
+        </ul>
 
-        <h3>Data Security | أمن البيانات .4</h3>
+        <!-- SECTION 4: DATA SHARING & ALL THIRD PARTIES -->
+        <h3>4. Data Sharing &amp; Third Parties | مشاركة البيانات وجميع الأطراف الثالثة</h3>
         <p>
-            <span class="en-text">Your anonymized data and reviews are stored using secure, industry-standard databases (Supabase) with strict Row Level Security (RLS) policies to prevent unauthorized access or deletion.</span>
-            <span class="ar-text">يتم حفظ بياناتك المشفرة وتقييماتك باستخدام قواعد بيانات آمنة ومتوافقة مع معايير الصناعة مع سياسات أمان صارمة لمنع الوصول غير المصرح به أو الحذف.</span>
+            <span class="en-text">We strictly disclose <strong>all parties</strong> with whom user data may be shared to operate Masar:</span>
+            <span class="ar-text">نفصح بشكل كامل وشفاف عن <strong>جميع الأطراف</strong> التي قد تتم مشاركة بيانات المستخدمين معها لتشغيل إضافة مسار:</span>
         </p>
+        <ul>
+            <li>
+                <span class="en-text"><strong>Supabase Inc. (Cloud Infrastructure &amp; Database Processor):</strong> Acts as our backend database and serverless Edge Functions provider. Receives student profile fields, Student ID in transit solely for immediate HMAC-SHA256 hashing, course grade records (stored with hashed ID), and instructor ratings/comments.</span>
+                <span class="ar-text"><strong>شركة Supabase Inc. (مزوّد قاعدة البيانات والبنية السحابية):</strong> تعمل كمزوّد لقاعدة البيانات والدوال السحابية؛ تستقبل بيانات الملف الأكاديمي، والرقم الجامعي أثناء النقل بغرض التجزئة الفورية بـ HMAC-SHA256 فقط، وسجلات التقديرات (المربوطة بالمعرّف المُجزّأ)، وتقييمات وتعليقات المحاضرين.</span>
+            </li>
+            <li>
+                <span class="en-text"><strong>Google LLC (Google Calendar API &amp; OAuth Identity):</strong> Receives your class schedule and final exam event details (course name, location, days, times) <strong>only</strong> when you explicitly click to sync your schedule with Google Calendar and authorize access via Google OAuth.</span>
+                <span class="ar-text"><strong>شركة Google LLC (واجهة تقويم جوجل والمصادقة OAuth):</strong> تستقبل بيانات جدول محاضراتك ومواعيد اختباراتك (اسم المقرر، القاعة، الأيام، الأوقات) <strong>فقط</strong> عند ضغطك صراحةً على مزامنة الجدول مع تقويم جوجل وموافقتك على الإذن.</span>
+            </li>
+            <li>
+                <span class="en-text"><strong>EmailJS (Optional OTP Email Delivery):</strong> Used <strong>only</strong> if you voluntarily initiate optional email verification, receiving only your email address and a one-time verification code (OTP).</span>
+                <span class="ar-text"><strong>خدمة EmailJS (إرسال رمز التحقق اختيارياً):</strong> تُستخدم <strong>فقط</strong> في حال قمت اختيارياً بتفعيل التحقق من البريد الإلكتروني، حيث تستقبل بريدك الإلكتروني ورمز التحقق (OTP) فقط.</span>
+            </li>
+            <li>
+                <span class="en-text"><strong>Other Masar Users (Community Features):</strong> Instructor star ratings, badges, and written comments that you voluntarily submit are visible to other Masar users. Aggregated, anonymized grade averages per instructor are also shown to other users without revealing any individual student's grade or identity.</span>
+                <span class="ar-text"><strong>مستخدمو إضافة مسار الآخرون (الميزات المجتمعية):</strong> تظهر تقييماتك ووسومك وتعليقاتك التي تضيفها اختيارياً للمحاضرين لبقية مستخدمي مسار، كما تظهر متوسطات التقديرات التجميعية المجهولة لكل محاضر دون الكشف عن تقديرك الفردي أو هويتك.</span>
+            </li>
+            <li>
+                <span class="en-text"><strong>Strict No-Sale &amp; Limited Use Commitment:</strong> We <strong>DO NOT</strong> sell, rent, or transfer user data to third parties for advertising, marketing, creditworthiness, or data-brokering purposes. The use of information received from Google APIs or Chrome Web Store extension permissions adheres strictly to the <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use/" class="policy-link" target="_blank" rel="noopener noreferrer">Chrome Web Store Limited Use Policy</a>.</span>
+                <span class="ar-text"><strong>الالتزام الصارم بعدم البيع والاستخدام المحدود:</strong> نحن <strong>لا نبيع</strong> ولا نؤجّر ولا ننقل بيانات المستخدمين لأي أطراف ثالثة لأغراض إعلانية أو تسويقية أو تجارية. يلتزم استخدام جميع البيانات بالكامل بـ <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use/" class="policy-link" target="_blank" rel="noopener noreferrer">سياسة الاستخدام المحدود لمتجر كروم</a>.</span>
+            </li>
+        </ul>
 
-        <h3>Contact Us | تواصل معنا .5</h3>
+        <!-- SECTION 5: GOOGLE CALENDAR API -->
+        <h3>5. Google Calendar API Usage | استخدام واجهة تقويم جوجل</h3>
         <p>
-            <span class="en-text">If you have any questions about this Privacy Policy, please contact us at:</span>
-            <span class="ar-text">إذا كانت لديك أي أسئلة حول سياسة الخصوصية هذه، يسعدنا تواصلك معنا عبر البريد الإلكتروني:</span><br>
+            <span class="en-text">Masar requests the optional <code>https://www.googleapis.com/auth/calendar.events</code> OAuth scope strictly when you choose to sync your university schedule to Google Calendar:</span>
+            <span class="ar-text">تطلب إضافة مسار الصلاحية الاختيارية <code>https://www.googleapis.com/auth/calendar.events</code> فقط عندما تختار مزامنة جدولك الجامعي مع تقويم جوجل:</span>
+        </p>
+        <ul>
+            <li>
+                <span class="en-text">Masar creates, updates, and removes <strong>only</strong> calendar events created by Masar (identified exclusively via our private extended property <code>masarId</code>) so your synced classes and exams remain accurate when your schedule changes.</span>
+                <span class="ar-text">تقوم مسار بإنشاء وتحديث وحذف الأحداث التي أنشأتها الإضافة <strong>فقط</strong> (المميّزة حصرياً بالخاصية الخاصة <code>masarId</code>) لضمان بقاء جدول محاضراتك واختباراتك محدّثاً عند تغيّر جدولك.</span>
+            </li>
+            <li>
+                <span class="en-text">We <strong>DO NOT</strong> read, modify, or delete any of your other personal calendar events, nor do we store your Google OAuth access token on our servers.</span>
+                <span class="ar-text">نحن <strong>لا</strong> نقرأ ولا نعدّل ولا نحذف أي أحداث شخصية أخرى في تقويمك، ولا نخزّن رمز الوصول (OAuth Token) على خوادمنا.</span>
+            </li>
+            <li>
+                <span class="en-text">Masar's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" class="policy-link" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>, including the Limited Use requirements.</span>
+                <span class="ar-text">يتوافق استخدام مسار لأي معلومات يتم تلقيها من واجهات برمجة تطبيقات جوجل ونقلها مع <a href="https://developers.google.com/terms/api-services-user-data-policy" class="policy-link" target="_blank" rel="noopener noreferrer">سياسة بيانات مستخدم خدمات جوجل</a>، بما في ذلك متطلبات الاستخدام المحدود.</span>
+            </li>
+        </ul>
+
+        <!-- SECTION 6: USER RIGHTS & DATA DELETION -->
+        <h3>6. Your Privacy Rights &amp; Data Deletion | حقوقك وحذف البيانات</h3>
+        <ul>
+            <li>
+                <span class="en-text"><strong>Right to Decline Consent:</strong> You may decline our in-product data disclosure at any time; if declined, no data is collected or transmitted.</span>
+                <span class="ar-text"><strong>حق رفض الموافقة:</strong> يمكنك رفض نافذة الإفصاح داخل الإضافة في أي وقت، وفي هذه الحالة لن يتم جمع أو إرسال أي بيانات.</span>
+            </li>
+            <li>
+                <span class="en-text"><strong>Delete Local Data:</strong> You can erase all locally stored data immediately by uninstalling the Masar extension or clearing extension storage in Chrome.</span>
+                <span class="ar-text"><strong>حذف البيانات المحلية:</strong> يمكنك مسح جميع البيانات المخزنة محلياً فوراً عبر إزالة إضافة مسار أو مسح بيانات الإضافة من متصفح كروم.</span>
+            </li>
+            <li>
+                <span class="en-text"><strong>Delete Reviews &amp; Cloud Data:</strong> You can delete any instructor review you submitted directly from the extension's Evaluations page. To request permanent deletion of all cloud records associated with your account (including your hashed student profile and grade records), email us at <strong>d7oomy999678@gmail.com</strong> and we will complete your request within 30 days.</span>
+                <span class="ar-text"><strong>حذف التقييمات والبيانات السحابية:</strong> يمكنك حذف أي تقييم أضفته مباشرة من صفحة التقييمات داخل الإضافة. ولطلب الحذف النهائي لجميع سجلاتك السحابية (بما في ذلك ملفك المُجزّأ وسجلات التقديرات)، راسلنا عبر البريد الإلكتروني <strong>d7oomy999678@gmail.com</strong> وسننفّذ طلبك خلال 30 يوماً كحد أقصى.</span>
+            </li>
+            <li>
+                <span class="en-text"><strong>Revoke Google Calendar Access:</strong> You can revoke Masar's access to your Google Calendar at any time via your <a href="https://myaccount.google.com/permissions" class="policy-link" target="_blank" rel="noopener noreferrer">Google Account Permissions</a> page.</span>
+                <span class="ar-text"><strong>إلغاء صلاحية تقويم جوجل:</strong> يمكنك سحب صلاحية وصول مسار إلى تقويم جوجل في أي وقت عبر صفحة <a href="https://myaccount.google.com/permissions" class="policy-link" target="_blank" rel="noopener noreferrer">أذونات حساب Google</a>.</span>
+            </li>
+        </ul>
+
+        <!-- SECTION 7: CHANGES & CONTACT -->
+        <h3>7. Policy Updates &amp; Contact Us | تحديثات السياسة وتواصل معنا</h3>
+        <p>
+            <span class="en-text">If we make material changes to how we collect, handle, store, or share user data, we will update the "Last Updated" date on this page and prompt users inside the extension to review and re-consent to the updated disclosure.</span>
+            <span class="ar-text">في حال إجراء أي تغييرات جوهرية على طريقة جمع أو معالجة أو تخزين أو مشاركة البيانات، سنقوم بتحديث تاريخ "آخر تحديث" في هذه الصفحة وإعادة عرض نافذة الإفصاح داخل الإضافة لمراجعتها والموافقة عليها.</span>
+        </p>
+        <p>
+            <span class="en-text">If you have any questions about this Privacy Policy or wish to exercise your data deletion rights, please contact us at:</span>
+            <span class="ar-text">إذا كانت لديك أي أسئلة حول سياسة الخصوصية هذه أو رغبت في طلب حذف بياناتك، يسعدنا تواصلك معنا عبر البريد الإلكتروني:</span><br>
             <strong style="font-size: 1.2rem;">d7oomy999678@gmail.com</strong>
         </p>
     </div>
