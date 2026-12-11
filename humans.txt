@@ -6,7 +6,7 @@ TikTok: https://www.tiktok.com/@abo.abdullah.25
 Location: Al-Qassim, Saudi Arabia
 
 /* SITE */
-Last update: 2026/06/30
+Last update: 2026/12/11
 Standards: HTML5, CSS3, Schema.org
 Components: Progressive Enhancement, Mobile-First
 Software: GitHub Pages, Supabase

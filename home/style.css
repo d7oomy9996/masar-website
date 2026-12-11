@@ -591,3 +591,58 @@ details > summary::marker { display: none; content: ''; }
     .hero { padding-top: 130px; }
     .blog-page, .about-page, .contact-page { padding-top: 140px; }
 }
+
+
+/* =========================================
+    SEO/GEO additions (2026-12)
+========================================= */
+/* keep logo aspect ratio when width/height attributes are set */
+.logo img, .footer-brand img { width: auto; }
+
+/* "What is Masar?" definition + quick facts */
+.what-is { padding: 80px 5%; background: white; }
+.what-is-inner { max-width: 900px; margin: 0 auto; }
+.what-is h2 { font-family: 'Cairo', sans-serif; font-size: 2.5rem; font-weight: 900; color: var(--secondary); text-align: center; margin-bottom: 25px; }
+.what-is-definition { font-size: 1.2rem; line-height: 2; color: var(--text-sec); margin-bottom: 35px; text-align: center; }
+.what-is-definition strong { color: var(--text-main); }
+.facts-table { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--bg-light); border: 1px solid #e2e8f0; border-radius: 20px; overflow: hidden; }
+.facts-table caption { font-family: 'Cairo', sans-serif; font-weight: 800; font-size: 1.3rem; color: var(--secondary); margin-bottom: 15px; }
+.facts-table th, .facts-table td { padding: 14px 22px; text-align: right; border-bottom: 1px solid #e2e8f0; font-size: 1.02rem; }
+.facts-table tr:last-child th, .facts-table tr:last-child td { border-bottom: none; }
+.facts-table th { width: 32%; color: var(--secondary); font-weight: 800; background: #eef2ff; }
+.facts-table td { color: var(--text-sec); font-weight: 600; }
+.facts-table a { color: var(--primary); font-weight: 800; }
+
+/* Home: latest articles */
+.home-blog { padding: 100px 5%; background: white; }
+.home-blog .section-header a { color: var(--primary); font-weight: 800; }
+.blog-card h3 { font-family: 'Cairo', sans-serif; font-size: 1.3rem; font-weight: 800; color: var(--secondary); margin-bottom: 12px; line-height: 1.4; }
+
+/* Blog: author box + related articles */
+.post-updated { color: var(--text-sec); font-size: 0.9rem; font-weight: 600; margin-bottom: 25px; }
+.author-box { display: flex; gap: 18px; align-items: flex-start; margin: 40px 0 10px; padding: 25px; background: var(--bg-light); border: 1px solid #e2e8f0; border-radius: 18px; }
+.author-avatar { flex-shrink: 0; width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), #a855f7); color: white; display: flex; align-items: center; justify-content: center; font-family: 'Cairo', sans-serif; font-weight: 900; font-size: 1.5rem; }
+.author-box h3 { margin: 0 0 6px !important; font-size: 1.15rem !important; }
+.author-box p { margin: 0 !important; font-size: 1rem !important; }
+.related-articles { margin-top: 35px; }
+.related-articles ul { list-style: none; padding: 0; display: grid; gap: 12px; }
+.related-articles li { background: #eef2ff; border-radius: 12px; padding: 14px 18px; margin: 0 !important; }
+.related-articles a { text-decoration: none !important; }
+
+/* 404 page */
+.error-page { padding: 210px 5% 100px; min-height: 80vh; text-align: center; }
+.error-page h1 { font-family: 'Cairo', sans-serif; font-size: 6rem; font-weight: 900; background: linear-gradient(135deg, var(--primary), #a855f7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; line-height: 1.1; }
+.error-page h2 { font-family: 'Cairo', sans-serif; font-size: 2rem; color: var(--secondary); margin: 10px 0 15px; }
+.error-page p { color: var(--text-sec); font-size: 1.15rem; margin-bottom: 30px; }
+.error-links { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
+.error-links a { padding: 12px 26px; border-radius: 12px; background: var(--primary); color: white; text-decoration: none; font-weight: 800; }
+.error-links a.secondary { background: white; color: var(--primary); border: 1px solid var(--primary); }
+
+@media (max-width: 768px) {
+    .what-is h2 { font-size: 1.9rem; }
+    .what-is-definition { font-size: 1.05rem; text-align: right; }
+    .facts-table th, .facts-table td { padding: 12px 14px; font-size: 0.95rem; }
+    .facts-table th { width: 40%; }
+    .error-page { padding-top: 140px; }
+    .error-page h1 { font-size: 4.5rem; }
+}

@@ -5,12 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>مدونة مسار | نصائح وأدلة لطلاب جامعة القصيم</title>
     <meta name="description" content="مدونة إضافة مسار: نصائح، أدلة، ومقالات تساعد طلاب جامعة القصيم على تنظيم حياتهم الأكاديمية. تعلم كيف تنسّق جدولك وتختار أفضل الدكاترة.">
-    <meta name="keywords" content="مدونة مسار, نصائح طلاب, جامعة القصيم, تنسيق الجدول, تقييم الدكاترة">
 
     <link rel="canonical" href="https://masar-extension.online/blog/">
     <link rel="alternate" hreflang="ar" href="https://masar-extension.online/blog/">
 
     <meta property="og:type" content="website">
+    <meta property="og:site_name" content="مسار - Masar">
+    <meta property="og:locale" content="ar_SA">
     <meta property="og:url" content="https://masar-extension.online/blog/">
     <meta property="og:title" content="مدونة مسار">
     <meta property="og:description" content="نصائح وأدلة لطلاب جامعة القصيم.">
@@ -19,6 +20,9 @@
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="مدونة مسار">
+    <meta name="twitter:description" content="نصائح وأدلة لطلاب جامعة القصيم.">
+    <meta name="twitter:site" content="@abwbdallh52936">
     <meta name="twitter:image" content="https://masar-extension.online/og-image.jpg">
 
     <meta name="theme-color" content="#4f46e5">
@@ -35,36 +39,105 @@
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../home/style.css">
 
+    <!-- Schema.org JSON-LD (unified @graph) -->
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
-        "@type": "Blog",
-        "name": "مدونة مسار",
-        "description": "مدونة إضافة مسار لطلاب جامعة القصيم",
-        "url": "https://masar-extension.online/blog/",
-        "publisher": {
-            "@type": "Organization",
-            "name": "مسار",
-            "url": "https://masar-extension.online"
-        },
-        "blogPost": [
+        "@graph": [
             {
-                "@type": "BlogPosting",
-                "headline": "دليل تنسيق الجدول الجامعي الذكي",
-                "url": "https://masar-extension.online/blog/smart-schedule-guide.html",
-                "datePublished": "2026-06-15"
+                "@type": "Blog",
+                "@id": "https://masar-extension.online/blog/#blog",
+                "name": "مدونة مسار",
+                "description": "نصائح، أدلة، ومقالات لطلاب جامعة القصيم حول تنسيق الجداول، تقييم المحاضرين، ومزامنة تقويم جوجل.",
+                "url": "https://masar-extension.online/blog/",
+                "inLanguage": "ar-SA",
+                "isPartOf": {
+                    "@id": "https://masar-extension.online/#website"
+                },
+                "publisher": {
+                    "@id": "https://masar-extension.online/#organization"
+                },
+                "blogPost": [
+                    {
+                        "@type": "BlogPosting",
+                        "headline": "دليل تنسيق الجدول الجامعي الذكي: كيف تحصل على جدول أحلامك في 5 دقائق",
+                        "url": "https://masar-extension.online/blog/smart-schedule-guide.html",
+                        "datePublished": "2026-06-15",
+                        "dateModified": "2026-12-11",
+                        "author": {
+                            "@id": "https://masar-extension.online/#founder"
+                        }
+                    },
+                    {
+                        "@type": "BlogPosting",
+                        "headline": "كيف تختار أفضل المحاضرين في جامعة القصيم قبل التسجيل",
+                        "url": "https://masar-extension.online/blog/best-instructors-rating.html",
+                        "datePublished": "2026-06-20",
+                        "dateModified": "2026-12-11",
+                        "author": {
+                            "@id": "https://masar-extension.online/#founder"
+                        }
+                    },
+                    {
+                        "@type": "BlogPosting",
+                        "headline": "مزامنة جدولك الجامعي مع تقويم جوجل: لن تنسى أي محاضرة بعد اليوم",
+                        "url": "https://masar-extension.online/blog/google-calendar-export.html",
+                        "datePublished": "2026-06-25",
+                        "dateModified": "2026-12-11",
+                        "author": {
+                            "@id": "https://masar-extension.online/#founder"
+                        }
+                    }
+                ]
             },
             {
-                "@type": "BlogPosting",
-                "headline": "كيف تختار أفضل المحاضرين في جامعة القصيم",
-                "url": "https://masar-extension.online/blog/best-instructors-rating.html",
-                "datePublished": "2026-06-20"
+                "@type": "Organization",
+                "@id": "https://masar-extension.online/#organization",
+                "name": "مسار",
+                "alternateName": [
+                    "Masar",
+                    "Masar Extension"
+                ],
+                "url": "https://masar-extension.online/",
+                "logo": {
+                    "@type": "ImageObject",
+                    "url": "https://masar-extension.online/logo.png",
+                    "width": 2398,
+                    "height": 2398
+                }
             },
             {
-                "@type": "BlogPosting",
-                "headline": "مزامنة جدولك الجامعي مع تقويم جوجل",
-                "url": "https://masar-extension.online/blog/google-calendar-export.html",
-                "datePublished": "2026-06-25"
+                "@type": "Person",
+                "@id": "https://masar-extension.online/#founder",
+                "name": "عبدالرحمن الروضان",
+                "alternateName": [
+                    "أبو عبدالله",
+                    "Abdulrahman Alrowdhan"
+                ],
+                "url": "https://masar-extension.online/about.html",
+                "jobTitle": "مطوّر إضافة مسار ومؤسسها",
+                "sameAs": [
+                    "https://x.com/abwbdallh52936",
+                    "https://www.tiktok.com/@abo.abdullah.25"
+                ]
+            },
+            {
+                "@type": "BreadcrumbList",
+                "@id": "https://masar-extension.online/blog/#breadcrumb",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": "الرئيسية",
+                        "item": "https://masar-extension.online/"
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": "المدونة",
+                        "item": "https://masar-extension.online/blog/"
+                    }
+                ]
             }
         ]
     }
@@ -77,12 +150,12 @@
     </div>
 
     <header class="navbar" id="navbar" role="banner">
-        <a href="../index.html" class="logo" aria-label="مسار - الصفحة الرئيسية">
-            <img src="../logo.png" alt="شعار مسار" onerror="this.src='https://via.placeholder.com/100x40?text=Masar'">
+        <a href="/" class="logo" aria-label="مسار - الصفحة الرئيسية">
+            <img src="../logo.webp" alt="شعار مسار" width="130" height="130" fetchpriority="high">
         </a>
         <nav class="nav-links" role="navigation" aria-label="القائمة الرئيسية">
-            <a href="../index.html">الرئيسية</a>
-            <a href="../index.html#features">القدرات</a>
+            <a href="/">الرئيسية</a>
+            <a href="/#features">القدرات</a>
             <a href="../about.html">عن مسار</a>
             <a href="../contact.html">اتصل بنا</a>
         </nav>
@@ -146,20 +219,20 @@
 
     <footer class="footer" role="contentinfo">
         <div class="footer-brand">
-            <img src="../logo.png" alt="شعار مسار" loading="lazy">
+            <img src="../logo.webp" alt="شعار مسار" width="130" height="130" loading="lazy" decoding="async">
             <p>إضافة كروم مجانية لطلاب جامعة القصيم - تنسيق الجداول، مزامنة التقويم، تقييم الدكاترة.</p>
         </div>
         <nav class="footer-links" aria-label="روابط الفوتر">
-            <a href="../index.html">الرئيسية</a>
+            <a href="/">الرئيسية</a>
             <a href="../about.html">عن مسار</a>
-            <a href="../blog/">المدونة</a>
+            <a href="/blog/">المدونة</a>
             <a href="../contact.html">اتصل بنا</a>
             <a href="../privacy.html">سياسة الخصوصية</a>
             <a href="../terms-of-use.html">الشروط والأحكام</a>
         </nav>
         <div class="footer-social" aria-label="حساباتنا على التواصل الاجتماعي">
             <a href="https://x.com/abwbdallh52936" target="_blank" rel="noopener noreferrer" aria-label="تابعنا على تويتر">𝕏</a>
-            <a href="https://www.tiktok.com/@abo.abdullah.25" target="_blank" rel="noopener noreferrer" aria-label="تابعنا على تيك توك"><img src="images/tiktok.png" alt="TikTok"></a>
+            <a href="https://www.tiktok.com/@abo.abdullah.25" target="_blank" rel="noopener noreferrer" aria-label="تابعنا على تيك توك"><img src="../images/tiktok.webp" alt="TikTok" width="24" height="24" loading="lazy"></a>
         </div>
         <p class="footer-copy">&copy; 2026 مسار (Masar). جميع الحقوق محفوظة.</p>
     </footer>

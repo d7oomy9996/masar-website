@@ -110,8 +110,10 @@ function toggleComments(show) {
 
 // 7. محاكاة المزامنة
 const syncGrid = document.getElementById('sync-grid');
-for(let i=0; i<15; i++) {
-    let box = document.createElement('div'); box.className = 'cal-box'; syncGrid.appendChild(box);
+if (syncGrid) {
+    for(let i=0; i<15; i++) {
+        let box = document.createElement('div'); box.className = 'cal-box'; syncGrid.appendChild(box);
+    }
 }
 
 function simulateSync() {

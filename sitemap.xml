@@ -5,28 +5,86 @@
 
     <url>
         <loc>https://masar-extension.online/</loc>
-        <lastmod>2026-06-30</lastmod>
+        <lastmod>2026-12-11</lastmod>
         <changefreq>weekly</changefreq>
         <priority>1.0</priority>
         <xhtml:link rel="alternate" hreflang="ar" href="https://masar-extension.online/" />
+        <xhtml:link rel="alternate" hreflang="en" href="https://masar-extension.online/en/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://masar-extension.online/" />
+        <image:image>
+            <image:loc>https://masar-extension.online/og-image.jpg</image:loc>
+            <image:title>مسار: بوابتك لمسيرة جامعية أسهل</image:title>
+        </image:image>
         <image:image>
             <image:loc>https://masar-extension.online/logo.png</image:loc>
             <image:title>شعار مسار</image:title>
-            <image:caption>شعار إضافة مسار لمتصفح كروم</image:caption>
+        </image:image>
+        <image:image>
+            <image:loc>https://masar-extension.online/images/step-1.webp</image:loc>
+            <image:title>تسجيل الدخول في بوابة جامعة القصيم</image:title>
+        </image:image>
+        <image:image>
+            <image:loc>https://masar-extension.online/images/step-2.webp</image:loc>
+            <image:title>بوابة الطالب في جامعة القصيم</image:title>
+        </image:image>
+        <image:image>
+            <image:loc>https://masar-extension.online/images/step-3.webp</image:loc>
+            <image:title>زر إضافة مسار في بوابة الطالب</image:title>
+        </image:image>
+        <image:image>
+            <image:loc>https://masar-extension.online/images/step-4.webp</image:loc>
+            <image:title>لوحة تحكم إضافة مسار</image:title>
         </image:image>
     </url>
 
     <url>
+        <loc>https://masar-extension.online/en/</loc>
+        <lastmod>2026-12-11</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://masar-extension.online/" />
+        <xhtml:link rel="alternate" hreflang="en" href="https://masar-extension.online/en/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://masar-extension.online/" />
+    </url>
+
+    <url>
         <loc>https://masar-extension.online/about.html</loc>
-        <lastmod>2026-06-30</lastmod>
+        <lastmod>2026-12-11</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
-        <xhtml:link rel="alternate" hreflang="ar" href="https://masar-extension.online/about.html" />
+    </url>
+
+    <url>
+        <loc>https://masar-extension.online/blog/</loc>
+        <lastmod>2026-12-11</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+
+    <url>
+        <loc>https://masar-extension.online/blog/smart-schedule-guide.html</loc>
+        <lastmod>2026-12-11</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://masar-extension.online/blog/best-instructors-rating.html</loc>
+        <lastmod>2026-12-11</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://masar-extension.online/blog/google-calendar-export.html</loc>
+        <lastmod>2026-12-11</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
     </url>
 
     <url>
         <loc>https://masar-extension.online/contact.html</loc>
-        <lastmod>2026-06-30</lastmod>
+        <lastmod>2026-12-11</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.5</priority>
     </url>
@@ -43,38 +101,6 @@
         <lastmod>2026-06-30</lastmod>
         <changefreq>yearly</changefreq>
         <priority>0.3</priority>
-    </url>
-
-    <url>
-        <loc>https://masar-extension.online/blog/</loc>
-        <lastmod>2026-06-30</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.9</priority>
-    </url>
-
-    <url>
-        <loc>https://masar-extension.online/blog/smart-schedule-guide.html</loc>
-        <lastmod>2026-06-30</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-        <image:image>
-            <image:loc>https://masar-extension.online/blog/images/smart-schedule.svg</image:loc>
-            <image:title>دليل تنسيق الجدول الذكي</image:title>
-        </image:image>
-    </url>
-
-    <url>
-        <loc>https://masar-extension.online/blog/best-instructors-rating.html</loc>
-        <lastmod>2026-06-30</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-
-    <url>
-        <loc>https://masar-extension.online/blog/google-calendar-export.html</loc>
-        <lastmod>2026-06-30</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
 
 </urlset>
