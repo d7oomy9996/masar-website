@@ -4,29 +4,33 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>مزامنة جدولك الجامعي مع تقويم جوجل | مدونة مسار</title>
-    <meta name="description" content="شرح تفصيلي لكيفية تصدير جدولك الجامعي من إضافة مسار إلى Google Calendar وكيفية الحصول على إشعارات قبل كل محاضرة في جامعة القصيم.">
+    <meta name="description" content="شرح تفصيلي لكيفية تصدير جدولك الجامعي من إضافة مسار إلى Google Calendar والحصول على تنبيهات تلقائية قبل كل محاضرة في جامعة القصيم.">
+    <meta name="author" content="عبدالرحمن الروضان">
+    <meta name="robots" content="index, follow, max-image-preview:large">
 
     <link rel="canonical" href="https://masar-extension.online/blog/google-calendar-export.html">
     <link rel="alternate" hreflang="ar" href="https://masar-extension.online/blog/google-calendar-export.html">
+    <link rel="alternate" type="text/plain" href="https://masar-extension.online/llms.txt" title="LLMs.txt">
 
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="مسار - Masar">
     <meta property="og:locale" content="ar_SA">
     <meta property="og:url" content="https://masar-extension.online/blog/google-calendar-export.html">
     <meta property="og:title" content="مزامنة جدولك الجامعي مع تقويم جوجل">
-    <meta property="og:description" content="شرح كيفية تصدير جدولك إلى تقويم جوجل.">
+    <meta property="og:description" content="شرح كيفية تصدير جدولك الجامعي من مسار إلى تقويم جوجل بضغطة زر.">
     <meta property="og:image" content="https://masar-extension.online/og-image.jpg">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="article:published_time" content="2026-06-25">
+    <meta property="article:modified_time" content="2026-12-13">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="مزامنة جدولك الجامعي مع تقويم جوجل">
     <meta name="twitter:description" content="شرح كيفية تصدير جدولك إلى تقويم جوجل.">
     <meta name="twitter:site" content="@abwbdallh52936">
     <meta name="twitter:image" content="https://masar-extension.online/og-image.jpg">
 
-    <meta name="theme-color" content="#4f46e5">
+    <meta name="theme-color" content="#4338ca">
     <link rel="icon" href="../favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="48x48" href="../favicon-48.png">
     <link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png">
@@ -37,7 +41,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../home/style.css">
 
     <!-- Schema.org JSON-LD (unified @graph) -->
@@ -53,74 +57,34 @@
                 "image": "https://masar-extension.online/og-image.jpg",
                 "inLanguage": "ar-SA",
                 "datePublished": "2026-06-25",
-                "dateModified": "2026-12-11",
-                "author": {
-                    "@id": "https://masar-extension.online/#founder"
-                },
-                "publisher": {
-                    "@id": "https://masar-extension.online/#organization"
-                },
-                "isPartOf": {
-                    "@id": "https://masar-extension.online/blog/#blog"
-                },
-                "mainEntityOfPage": {
-                    "@type": "WebPage",
-                    "@id": "https://masar-extension.online/blog/google-calendar-export.html"
-                }
+                "dateModified": "2026-12-13",
+                "author": {"@id": "https://masar-extension.online/#founder"},
+                "publisher": {"@id": "https://masar-extension.online/#organization"},
+                "isPartOf": {"@id": "https://masar-extension.online/blog/#blog"},
+                "mainEntityOfPage": {"@type": "WebPage", "@id": "https://masar-extension.online/blog/google-calendar-export.html"}
             },
             {
                 "@type": "Organization",
                 "@id": "https://masar-extension.online/#organization",
                 "name": "مسار",
-                "alternateName": [
-                    "Masar",
-                    "Masar Extension"
-                ],
                 "url": "https://masar-extension.online/",
-                "logo": {
-                    "@type": "ImageObject",
-                    "url": "https://masar-extension.online/logo.png",
-                    "width": 2398,
-                    "height": 2398
-                }
+                "logo": {"@type": "ImageObject", "url": "https://masar-extension.online/logo.png", "width": 2398, "height": 2398}
             },
             {
                 "@type": "Person",
                 "@id": "https://masar-extension.online/#founder",
                 "name": "عبدالرحمن الروضان",
-                "alternateName": [
-                    "أبو عبدالله",
-                    "Abdulrahman Alrowdhan"
-                ],
+                "alternateName": ["أبو عبدالله", "Abdulrahman Alrowdhan"],
                 "url": "https://masar-extension.online/about.html",
-                "jobTitle": "مطوّر إضافة مسار ومؤسسها",
-                "sameAs": [
-                    "https://x.com/abwbdallh52936",
-                    "https://www.tiktok.com/@abo.abdullah.25"
-                ]
+                "jobTitle": "مطوّر إضافة مسار ومؤسسها"
             },
             {
                 "@type": "BreadcrumbList",
                 "@id": "https://masar-extension.online/blog/google-calendar-export.html#breadcrumb",
                 "itemListElement": [
-                    {
-                        "@type": "ListItem",
-                        "position": 1,
-                        "name": "الرئيسية",
-                        "item": "https://masar-extension.online/"
-                    },
-                    {
-                        "@type": "ListItem",
-                        "position": 2,
-                        "name": "المدونة",
-                        "item": "https://masar-extension.online/blog/"
-                    },
-                    {
-                        "@type": "ListItem",
-                        "position": 3,
-                        "name": "مزامنة تقويم جوجل",
-                        "item": "https://masar-extension.online/blog/google-calendar-export.html"
-                    }
+                    {"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://masar-extension.online/"},
+                    {"@type": "ListItem", "position": 2, "name": "المدونة", "item": "https://masar-extension.online/blog/"},
+                    {"@type": "ListItem", "position": 3, "name": "مزامنة تقويم جوجل", "item": "https://masar-extension.online/blog/google-calendar-export.html"}
                 ]
             }
         ]
@@ -128,169 +92,112 @@
     </script>
 </head>
 <body>
-    <div class="bg-orbs" aria-hidden="true">
-        <div class="orb orb-1"></div>
-        <div class="orb orb-2"></div>
-    </div>
+    <a href="#main-content" class="skip-link">تخطّ إلى المحتوى الرئيسي</a>
+    <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
 
-    <header class="navbar" id="navbar" role="banner">
-        <a href="/" class="logo" aria-label="مسار - الصفحة الرئيسية">
-            <img src="../logo.webp" alt="شعار مسار" width="130" height="130" fetchpriority="high">
-        </a>
-        <nav class="nav-links" role="navigation" aria-label="القائمة الرئيسية">
-            <a href="/">الرئيسية</a>
-            <a href="/#features">القدرات</a>
-            <a href="/blog/">المدونة</a>
-            <a href="../about.html">عن مسار</a>
-            <a href="../contact.html">اتصل بنا</a>
-        </nav>
+    <header class="site-header" id="site-header" role="banner">
+        <div class="container header-inner">
+            <a href="/" class="brand-logo" aria-label="مسار - الصفحة الرئيسية">
+                <img src="../logo-wordmark.webp" alt="شعار مسار" width="90" height="38" fetchpriority="high">
+            </a>
+            <nav class="desktop-nav" aria-label="القائمة الرئيسية">
+                <a href="/">الرئيسية</a>
+                <a href="/#features">المميزات</a>
+                <a href="/blog/" aria-current="page">المدونة</a>
+                <a href="../about.html">عن مسار</a>
+                <a href="../contact.html">تواصل معنا</a>
+            </nav>
+            <div class="header-actions">
+                <a href="https://chromewebstore.google.com/detail/edpomamlcmdpimlnokmanhikhnlgocng" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm header-cta-desktop">أضف لكروم</a>
+                <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="فتح القائمة">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+                </button>
+            </div>
+        </div>
     </header>
 
-    <main>
-    <article class="blog-post">
-        <div class="blog-post-container">
-            <div class="blog-meta" style="margin-bottom: 10px;">
-                <span class="blog-tag">شرح تقني</span>
-                <span>25 يونيو 2026</span>
-                <span>·</span>
-                <span>5 دقائق قراءة</span>
-            </div>
-            <p class="post-updated">بقلم <a href="../about.html">عبدالرحمن الروضان</a> · آخر تحديث: <time datetime="2026-12-11">11 ديسمبر 2026</time></p>
+    <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+        <nav class="mobile-drawer-panel" aria-label="قائمة الجوال">
+            <a href="/">الرئيسية</a>
+            <a href="/blog/">المدونة والأدلة</a>
+            <a href="../about.html">عن مسار</a>
+            <a href="../contact.html">تواصل معنا</a>
+        </nav>
+    </div>
 
-            <h1>مزامنة جدولك الجامعي مع تقويم جوجل: لن تنسى أي محاضرة بعد اليوم</h1>
-            <p class="lead">كم مرة نسيت محاضرة لأنك ما كنت متابع التقويم؟ أو دخلت في محاضرة خاطئة لأن الجدول على ورق ضاع؟ في هذا المقال نشرح لك كيف تزامن جدولك مع Google Calendar بضغطة واحدة وتضمن الحضور.</p>
+    <main id="main-content" class="article-wrap">
+        <div class="container">
+            <article class="article-card prose">
+                <nav class="breadcrumb" aria-label="مسار التصفح">
+                    <a href="/">الرئيسية</a>
+                    <span aria-hidden="true">/</span>
+                    <a href="/blog/">المدونة</a>
+                    <span aria-hidden="true">/</span>
+                    <span aria-current="page">مزامنة تقويم جوجل</span>
+                </nav>
 
-            <h2>لماذا تقويم جوجل؟</h2>
-            <p>تقويم جوجل (Google Calendar) هو أداة مجانية من Google تتيح لك:</p>
-            <ul>
-                <li>عرض جدولك على الكمبيوتر والجوال والتابلت</li>
-                <li>تلقي إشعارات قبل كل موعد</li>
-                <li>مشاركة جدولك مع زملائك أو أهلك</li>
-                <li>دمج جداولك الأكاديمية مع جدولك الشخصي</li>
-                <li>الوصول لجدولك حتى بدون إنترنت (بعد التحميل الأول)</li>
-            </ul>
-            <p><strong>إضافة مسار</strong> تتيح لك تصدير جدولك إليها تلقائياً بضغطة واحدة.</p>
-
-            <h2>خطوات المزامنة</h2>
-
-            <h3>الخطوة 1: تأكد من تسجيل دخولك في Google</h3>
-            <p>قبل المزامنة، تأكد إنك مسجل دخولك في حساب Google على متصفحك. لو ما عندك حساب، تقدر تنشئ حساب مجاني خلال دقيقة من <a href="https://accounts.google.com" target="_blank" rel="noopener noreferrer">هنا</a>.</p>
-
-            <h3>الخطوة 2: افتح إضافة مسار واضغط "مزامنة"</h3>
-            <p>بعد تنسيق جدولك في الإضافة، تجد زر "📅 مزامنة مع تقويم جوجل" واضح في الواجهة. اضغط عليه.</p>
-
-            <h3>الخطوة 3: اسمح للإضافة بالوصول</h3>
-            <p>أول مرة، Google سيطلب منك السماح للإضافة بإنشاء أحداث في تقويمك. اقرأ الصلاحيات وستلاحظ إنها <strong>CREATE فقط</strong> — الإضافة لا تقرأ أو تعدّل أو تحذف أي أحداث موجودة في تقويمك.</p>
-            <blockquote>🔒 نحن نلتزم بـ Google API Services User Data Policy. صلاحية CREATE فقط، لا أكثر.</blockquote>
-
-            <h3>الخطوة 4: انتظر حتى تكتمل المزامنة</h3>
-            <p>خلال ثوانٍ، كل محاضراتك واختباراتك تظهر في تقويمك. ستلاحظ ظهور تقويم جديد باسم "مسار" أو أحداث بلون مميز.</p>
-
-            <h2>ماذا يظهر في التقويم؟</h2>
-            <p>عند المزامنة، الإضافة تُنشئ الأحداث التالية:</p>
-            <ul>
-                <li><strong>المحاضرات الأسبوعية:</strong> تتكرر كل أسبوع طوال الفصل الدراسي</li>
-                <li><strong>الاختبارات النصفية والنهائية:</strong> أحداث لمرة واحدة بالتاريخ المحدد</li>
-                <li><strong>الأنشطة الأكاديمية:</strong> مثل السيمينارات والورش</li>
-            </ul>
-            <p>كل حدث يحتوي على:</p>
-            <ul>
-                <li>اسم المادة</li>
-                <li>اسم الدكتور</li>
-                <li>رقم القاعة</li>
-                <li>وقت البداية والنهاية</li>
-                <li>ملاحظات إضافية (إن وجدت)</li>
-            </ul>
-
-            <h2>إشعارات تلقائية</h2>
-            <p>من أجمل ميزات المزامنة: <strong>الإشعارات التلقائية</strong>. بشكل افتراضي، ستصلك إشعارات:</p>
-            <ul>
-                <li>قبل المحاضرة بـ 15 دقيقة</li>
-                <li>قبل الاختبار بـ 24 ساعة</li>
-                <li>تذكير صباحي لكل يوم فيه محاضرات</li>
-            </ul>
-            <p>تقدر تعدّل هذه الإشعارات من إعدادات التقويم حسب رغبتك.</p>
-
-            <h2>مشاركة الجدول</h2>
-            <p>لو تبي أحد من أهلك أو أصدقائك يعرف جدولك:</p>
-            <ol>
-                <li>افتح تقويم Google على الكمبيوتر</li>
-                <li>اضغط على الثلاث نقاط بجانب تقويم "مسار"</li>
-                <li>اختر "مشاركة هذا التقويم"</li>
-                <li>أضف إيميل الشخص</li>
-            </ol>
-            <p>الجدول سيظهر عنده بلون مختلف عن تقويمه الشخصي.</p>
-
-            <h2>إلغاء المزامنة</h2>
-            <p>لو حبيت تلغي المزامنة في أي وقت:</p>
-            <ul>
-                <li><strong>إيقاف المزامنة:</strong> من داخل الإضافة</li>
-                <li><strong>حذف الأحداث:</strong> يدوياً من تقويم Google</li>
-                <li><strong>إزالة الصلاحية:</strong> من <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">إعدادات حساب Google</a> > التطبيقات الخارجية > مسار</li>
-            </ul>
-
-            <h2>الخصوصية أولاً</h2>
-            <p>نؤمن في مسار بخصوصية بياناتك. لذلك:</p>
-            <ul>
-                <li>✅ الإضافة تطلب صلاحية <strong>CREATE فقط</strong></li>
-                <li>✅ لا نقرأ أو نعدّل أو نحذف أحداثك الموجودة</li>
-                <li>✅ نلتزم بـ Google API Services User Data Policy بالكامل</li>
-                <li>✅ تقدر تلغي الصلاحية في أي وقت</li>
-            </ul>
-
-            <h2>الخلاصة</h2>
-            <p>مزامنة جدولك مع تقويم جوجل مع إضافة مسار تجعل حياتك الأكاديمية أبسط:</p>
-            <ul>
-                <li>لا تنسى أي محاضرة</li>
-                <li>إشعارات تلقائية على جوالك</li>
-                <li>جدولك متاح في كل أجهزتك</li>
-                <li>إمكانية المشاركة مع العائلة</li>
-            </ul>
-            <p><strong>جرّب المزامنة الآن</strong> من <a href="https://chromewebstore.google.com/detail/edpomamlcmdpimlnokmanhikhnlgocng">إضافة مسار</a> وانسى موضوع نسيان المحاضرات.</p>
-
-            <section class="author-box" aria-label="عن الكاتب">
-                <div class="author-avatar" aria-hidden="true">ع</div>
-                <div>
-                    <h3>كتب هذا الشرح: <a href="../about.html">عبدالرحمن الروضان</a></h3>
-                    <p>مطوّر ويب سعودي مستقل من القصيم ومؤسس <a href="/">إضافة مسار</a> لطلاب جامعة القصيم.</p>
+                <div class="article-meta">
+                    <span class="guide-tag">شرح تقني</span>
+                    <span>نُشر: 25 يونيو 2026</span>
+                    <span>آخر تحديث: <time datetime="2026-12-13">13 ديسمبر 2026</time></span>
+                    <span>5 دقائق قراءة</span>
                 </div>
-            </section>
 
-            <section class="related-articles" aria-labelledby="related-title">
-                <h2 id="related-title">مقالات ذات صلة</h2>
+                <h1>مزامنة جدولك الجامعي مع تقويم جوجل: لن تنسى أي محاضرة بعد اليوم</h1>
+                <p class="lead">بدل حفظ لقطات شاشة متكررة أو نسيان رقم القاعة والمبنى، تتيح لك إضافة مسار تصدير جدولك الجامعي بالكامل إلى Google Calendar بضغطة زر واحدة مع تنبيهات تلقائية على جوالك.</p>
+
+                <h2>لماذا مزامنة الجدول مع تقويم جوجل؟</h2>
                 <ul>
-                    <li><a href="smart-schedule-guide.html">دليل تنسيق الجدول الجامعي الذكي: كيف تحصل على جدول أحلامك في 5 دقائق &larr;</a></li>
-                    <li><a href="best-instructors-rating.html">كيف تختار أفضل المحاضرين في جامعة القصيم قبل التسجيل &larr;</a></li>
+                    <li>عرض جدولك على الجوال والكمبيوتر والتابلت في وقت واحد.</li>
+                    <li>إشعار تلقائي قبل كل محاضرة يذكّرك بالوقت والقاعة.</li>
+                    <li>الدمج السلس بين مواعيد الجامعة ومواعيدك الشخصية.</li>
+                    <li>الوصول للجدول من تطبيق التقويم حتى عند ضعف الاتصال.</li>
                 </ul>
-            </section>
 
-            <hr style="margin: 40px 0; border: none; border-top: 1px solid #e2e8f0;">
+                <h2>خطوات المزامنة عبر مسار</h2>
+                <ol>
+                    <li>تأكد من تسجيل دخولك بحساب Google في متصفح Chrome.</li>
+                    <li>افتح جدولك داخل <strong>إضافة مسار</strong> واضغط على زر <strong>مزامنة مع تقويم جوجل</strong>.</li>
+                    <li>وافق على صلاحية إنشاء الأحداث (تطلب مسار صلاحية <strong>CREATE فقط</strong>).</li>
+                    <li>خلال ثوانٍ ستظهر محاضراتك المتكررة ومواعيد اختباراتك في تقويمك تلقائياً.</li>
+                </ol>
 
-            <p style="text-align: center; color: var(--text-sec); font-size: 0.95rem;">
-                تبي تبدأ من الصفر؟ اقرأ <a href="smart-schedule-guide.html">دليل تنسيق الجدول الذكي</a>.
-            </p>
+                <h2>الخصوصية وأمان الصلاحيات</h2>
+                <p>نلتزم في مسار بسياسة <strong>Google API Services User Data Policy</strong> بالكامل:</p>
+                <ul>
+                    <li>الإضافة تطلب صلاحية إنشاء الأحداث فقط ولا تقرأ أو تعدّل أو تحذف مواعيدك الشخصية الأخرى.</li>
+                    <li>يمكنك إلغاء الصلاحية في أي وقت من إعدادات حسابك في Google.</li>
+                </ul>
+
+                <h2>خلاصة</h2>
+                <p>مزامنة جدولك مع Google Calendar تمنحك راحة بال طوال الفصل الدراسي. <a href="https://chromewebstore.google.com/detail/edpomamlcmdpimlnokmanhikhnlgocng" target="_blank" rel="noopener noreferrer">أضف مسار إلى Chrome مجاناً</a> وصدّر جدولك الآن.</p>
+
+                <section class="author-box" aria-label="عن الكاتب">
+                    <div class="author-avatar" aria-hidden="true">ع</div>
+                    <div>
+                        <h3>كتب هذا الشرح: <a href="../about.html">عبدالرحمن الروضان</a></h3>
+                        <p>مطوّر ويب سعودي مستقل من القصيم ومؤسس <a href="/">إضافة مسار</a> لطلاب جامعة القصيم.</p>
+                    </div>
+                </section>
+
+                <section class="related-box" aria-labelledby="related-title">
+                    <h2 id="related-title">مقالات ذات صلة</h2>
+                    <ul class="related-links">
+                        <li><a href="smart-schedule-guide.html"><span>دليل تنسيق الجدول الجامعي الذكي: كيف تحصل على جدول أحلامك في 5 دقائق</span><span aria-hidden="true">&larr;</span></a></li>
+                        <li><a href="best-instructors-rating.html"><span>كيف تختار أفضل المحاضرين في جامعة القصيم قبل التسجيل</span><span aria-hidden="true">&larr;</span></a></li>
+                    </ul>
+                </section>
+            </article>
         </div>
-    </article>
     </main>
 
-    <footer class="footer" role="contentinfo">
-        <div class="footer-brand">
-            <img src="../logo.webp" alt="شعار مسار" width="130" height="130" loading="lazy" decoding="async">
-            <p>إضافة كروم مجانية لطلاب جامعة القصيم - تنسيق الجداول، مزامنة التقويم، تقييم الدكاترة.</p>
+    <footer class="site-footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-bottom" style="padding-top: 0;">
+                <p>&copy; 2026 مسار (Masar). جميع الحقوق محفوظة.</p>
+                <p><a href="/">الرئيسية</a> · <a href="/blog/">المدونة</a> · <a href="../privacy.html">الخصوصية</a> · <a href="../contact.html">تواصل معنا</a></p>
+            </div>
         </div>
-        <nav class="footer-links" aria-label="روابط الفوتر">
-            <a href="/">الرئيسية</a>
-            <a href="../about.html">عن مسار</a>
-            <a href="/blog/">المدونة</a>
-            <a href="../contact.html">اتصل بنا</a>
-            <a href="../privacy.html">سياسة الخصوصية</a>
-            <a href="../terms-of-use.html">الشروط والأحكام</a>
-        </nav>
-        <div class="footer-social" aria-label="حساباتنا على التواصل الاجتماعي">
-            <a href="https://x.com/abwbdallh52936" target="_blank" rel="noopener noreferrer" aria-label="تابعنا على تويتر">𝕏</a>
-            <a href="https://www.tiktok.com/@abo.abdullah.25" target="_blank" rel="noopener noreferrer" aria-label="تابعنا على تيك توك"><img src="../images/tiktok.webp" alt="TikTok" width="24" height="24" loading="lazy"></a>
-        </div>
-        <p class="footer-copy">&copy; 2026 مسار (Masar). جميع الحقوق محفوظة.</p>
     </footer>
 
     <script src="../home/script.js" defer></script>
