@@ -1,16 +1,117 @@
 /**
- * Masar (مسار) — Interactive UI, Animations & Micro-Interactions
- * Zero external dependencies · GPU-accelerated · Reduced-motion safe · Accessible
+ * Masar (مسار) — Cosmic Motion Engine, Interactive Starlight Canvas & UI Controllers
+ * Zero external dependencies · GPU-accelerated · Emil Kowalski curves · Reduced-motion safe
  */
 (function () {
   'use strict';
 
+  const root = document.documentElement;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!reducedMotion) {
-    document.documentElement.classList.add('js-ready');
+    root.classList.add('js-ready');
   }
 
-  /* 1. Sticky Header Scroll Shadow + Top Progress Bar */
+  /* 0. Theme Toggle (Cosmic Dark Default + Pearl Light Option) */
+  try {
+    const savedTheme = localStorage.getItem('masar-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      root.setAttribute('data-theme', savedTheme);
+    }
+  } catch {}
+
+  document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+      const next = current === 'light' ? 'dark' : 'light';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('masar-theme', next); } catch {}
+    });
+  });
+
+  /* 1. Interactive Cosmic Starlight & Constellation Canvas (60fps, Pauses When Tab Hidden) */
+  if (!reducedMotion) {
+    const canvas = document.createElement('canvas');
+    canvas.className = 'cosmos-canvas';
+    canvas.setAttribute('aria-hidden', 'true');
+    document.body.prepend(canvas);
+    const ctx = canvas.getContext('2d');
+    let w = 0, h = 0, stars = [], pointer = { x: -9999, y: -9999 };
+
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth;
+      h = window.innerHeight;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const count = Math.min(52, Math.max(24, Math.floor((w * h) / 28000)));
+      stars = Array.from({ length: count }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.22,
+        vy: (Math.random() - 0.5) * 0.22,
+        r: Math.random() * 1.6 + 0.6,
+        alpha: Math.random() * 0.55 + 0.25,
+        hue: Math.random() > 0.78 ? '251, 191, 36' : (Math.random() > 0.5 ? '168, 85, 247' : '129, 140, 248'),
+      }));
+    };
+
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+    window.addEventListener('pointermove', (e) => {
+      pointer.x = e.clientX;
+      pointer.y = e.clientY;
+    }, { passive: true });
+
+    const draw = () => {
+      if (!document.hidden) {
+        ctx.clearRect(0, 0, w, h);
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          s.x += s.vx;
+          s.y += s.vy;
+          if (s.x < 0) s.x = w;
+          if (s.x > w) s.x = 0;
+          if (s.y < 0) s.y = h;
+          if (s.y > h) s.y = 0;
+
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${s.hue}, ${s.alpha})`;
+          ctx.fill();
+
+          const dxP = s.x - pointer.x;
+          const dyP = s.y - pointer.y;
+          const distP = Math.hypot(dxP, dyP);
+          if (distP < 150) {
+            ctx.beginPath();
+            ctx.moveTo(s.x, s.y);
+            ctx.lineTo(pointer.x, pointer.y);
+            ctx.strokeStyle = `rgba(168, 85, 247, ${(1 - distP / 150) * 0.25})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+
+          for (let j = i + 1; j < stars.length; j++) {
+            const s2 = stars[j];
+            const dist = Math.hypot(s.x - s2.x, s.y - s2.y);
+            if (dist < 115) {
+              ctx.beginPath();
+              ctx.moveTo(s.x, s.y);
+              ctx.lineTo(s2.x, s2.y);
+              ctx.strokeStyle = `rgba(129, 140, 248, ${(1 - dist / 115) * 0.12})`;
+              ctx.lineWidth = 0.8;
+              ctx.stroke();
+            }
+          }
+        }
+      }
+      requestAnimationFrame(draw);
+    };
+    requestAnimationFrame(draw);
+  }
+
+  /* 2. Sticky Header Scroll Shadow + Top Progress Beam */
   const header = document.getElementById('site-header');
   const progressBar = document.getElementById('reading-progress');
   if (header || progressBar) {
@@ -26,7 +127,7 @@
     onScroll();
   }
 
-  /* 2. Accessible Mobile Navigation Drawer */
+  /* 3. Accessible Mobile Navigation Drawer */
   const menuToggle = document.getElementById('menu-toggle');
   const mobileDrawer = document.getElementById('mobile-drawer');
   if (menuToggle && mobileDrawer) {
@@ -36,17 +137,10 @@
       mobileDrawer.setAttribute('aria-hidden', String(!open));
       document.body.style.overflow = open ? 'hidden' : '';
     };
-
-    menuToggle.addEventListener('click', () => {
-      setDrawer(!mobileDrawer.classList.contains('is-open'));
-    });
-
+    menuToggle.addEventListener('click', () => setDrawer(!mobileDrawer.classList.contains('is-open')));
     mobileDrawer.addEventListener('click', (e) => {
-      if (e.target === mobileDrawer || e.target.closest('a')) {
-        setDrawer(false);
-      }
+      if (e.target === mobileDrawer || e.target.closest('a')) setDrawer(false);
     });
-
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && mobileDrawer.classList.contains('is-open')) {
         setDrawer(false);
@@ -55,19 +149,20 @@
     });
   }
 
-  /* 3. Staggered Scroll Reveal */
+  /* 4. Non-Uniform Wave Scroll Reveal (Choreograph skill) */
   const reveals = document.querySelectorAll('.reveal');
   if (reveals.length && !reducedMotion && 'IntersectionObserver' in window) {
+    const waveDelays = [0, 65, 115, 155, 185];
     const observer = new IntersectionObserver(
       (entries) => {
-        let batchIndex = 0;
+        let idx = 0;
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            const delay = Math.min(batchIndex * 70, 280);
+            const delay = waveDelays[Math.min(idx, waveDelays.length - 1)];
             entry.target.style.transitionDelay = delay + 'ms';
             entry.target.classList.add('is-visible');
             observer.unobserve(entry.target);
-            batchIndex++;
+            idx++;
           }
         });
       },
@@ -78,7 +173,7 @@
     reveals.forEach((el) => el.classList.add('is-visible'));
   }
 
-  /* 4. Animated Metric Counters */
+  /* 5. Animated Metric Counters */
   const counters = document.querySelectorAll('[data-count-to]');
   if (counters.length && !reducedMotion && 'IntersectionObserver' in window) {
     const countObserver = new IntersectionObserver(
@@ -94,8 +189,7 @@
           const tick = (now) => {
             const progress = Math.min((now - start) / duration, 1);
             const eased = 1 - Math.pow(1 - progress, 3);
-            const value = Math.round(eased * target);
-            el.textContent = prefix + value.toLocaleString('en-US') + suffix;
+            el.textContent = prefix + Math.round(eased * target).toLocaleString('en-US') + suffix;
             if (progress < 1) requestAnimationFrame(tick);
           };
           requestAnimationFrame(tick);
@@ -107,10 +201,10 @@
     counters.forEach((c) => countObserver.observe(c));
   }
 
-  /* 5. Mouse-Tracking Spotlight Glow on Interactive Cards */
+  /* 6. Mouse-Tracking Spotlight Halo */
   if (!reducedMotion && window.matchMedia('(pointer: fine)').matches) {
     document.querySelectorAll('.spotlight-card').forEach((card) => {
-      card.addEventListener('mousemove', (e) => {
+      card.addEventListener('pointermove', (e) => {
         const rect = card.getBoundingClientRect();
         card.style.setProperty('--spot-x', (e.clientX - rect.left) + 'px');
         card.style.setProperty('--spot-y', (e.clientY - rect.top) + 'px');
@@ -118,24 +212,17 @@
     });
   }
 
-  /* 6. Interactive Hero Simulator */
+  /* 7. Interactive Hero Simulator */
   const simTabs = document.querySelectorAll('[data-sim-tab]');
   const simPanels = document.querySelectorAll('[data-sim-panel]');
   if (simTabs.length && simPanels.length) {
     const activateTab = (tabName) => {
-      simTabs.forEach((btn) => {
-        btn.setAttribute('aria-selected', String(btn.getAttribute('data-sim-tab') === tabName));
-      });
-      simPanels.forEach((panel) => {
-        panel.classList.toggle('is-active', panel.getAttribute('data-sim-panel') === tabName);
-      });
+      simTabs.forEach((btn) => btn.setAttribute('aria-selected', String(btn.getAttribute('data-sim-tab') === tabName)));
+      simPanels.forEach((panel) => panel.classList.toggle('is-active', panel.getAttribute('data-sim-panel') === tabName));
     };
-    simTabs.forEach((btn) => {
-      btn.addEventListener('click', () => activateTab(btn.getAttribute('data-sim-tab')));
-    });
+    simTabs.forEach((btn) => btn.addEventListener('click', () => activateTab(btn.getAttribute('data-sim-tab'))));
   }
 
-  /* Tab 1: Schedule Proposals + Live Shuffling */
   const proposalsData = {
     1: {
       summary: 'أوف يوم الخميس · 15 ساعة · 0 تعارضات',
@@ -175,9 +262,7 @@
           { name: 'قواعد بيانات', time: '08:00 - 09:50', cls: 'c-indigo' },
           { name: 'مختبر شبكات', time: '10:00 - 11:50', cls: 'c-amber' },
         ],
-        thu: [
-          { name: 'ذكاء اصطناعي', time: '09:00 - 10:50', cls: 'c-violet' },
-        ],
+        thu: [{ name: 'ذكاء اصطناعي', time: '09:00 - 10:50', cls: 'c-violet' }],
       },
     },
     3: {
@@ -232,7 +317,7 @@
         items.forEach((course) => {
           const card = document.createElement('div');
           card.className = 'sim-course ' + course.cls;
-          card.style.animationDelay = (cardIndex * 45) + 'ms';
+          card.style.animationDelay = Math.min(cardIndex * 38, 180) + 'ms';
           const title = document.createElement('strong');
           title.textContent = course.name;
           const time = document.createElement('span');
@@ -247,9 +332,7 @@
   };
 
   if (propButtons.length) {
-    propButtons.forEach((btn) => {
-      btn.addEventListener('click', () => renderProposal(btn.getAttribute('data-proposal')));
-    });
+    propButtons.forEach((btn) => btn.addEventListener('click', () => renderProposal(btn.getAttribute('data-proposal'))));
     renderProposal(1);
   }
 
@@ -263,11 +346,11 @@
         timetableEl.classList.remove('is-scanning');
         shuffleBtn.classList.remove('is-spinning');
         renderProposal(next);
-      }, reducedMotion ? 0 : 420);
+      }, reducedMotion ? 0 : 400);
     });
   }
 
-  /* Tab 2: Interactive Instructor Rating Switcher */
+  /* Tab 2: Instructor Switcher */
   const instructorsData = {
     ahmed: {
       initial: 'أ',
@@ -351,15 +434,14 @@
     profPills.forEach((btn) => btn.addEventListener('click', () => updateProf(btn.getAttribute('data-prof'))));
   }
 
-  /* Tab 3: Calendar Reminder Selector + Live Sync Animation */
+  /* Tab 3: Calendar Reminder Selector + Live Sync */
   const remButtons = document.querySelectorAll('[data-reminder]');
   remButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
       const label = btn.getAttribute('data-reminder');
       remButtons.forEach((b) => b.classList.toggle('is-active', b === btn));
       document.querySelectorAll('[data-rem-text]').forEach((span) => {
-        const base = span.getAttribute('data-rem-text');
-        span.textContent = base + ' · تذكير ' + label;
+        span.textContent = span.getAttribute('data-rem-text') + ' · تذكير ' + label;
       });
     });
   });
@@ -387,7 +469,7 @@
           const st = ev.querySelector('.sim-cal-status');
           if (st) st.textContent = 'تمت المزامنة';
           if (syncFill) syncFill.style.width = Math.round(((idx + 1) / events.length) * 100) + '%';
-        }, reducedMotion ? 0 : (idx + 1) * 280);
+        }, reducedMotion ? 0 : (idx + 1) * 260);
       });
 
       setTimeout(() => {
@@ -397,11 +479,11 @@
           syncBtn.disabled = false;
           syncing = false;
         }, 2000);
-      }, reducedMotion ? 80 : events.length * 280 + 300);
+      }, reducedMotion ? 80 : events.length * 260 + 280);
     });
   }
 
-  /* 7. Interactive Time-Saver Course Calculator */
+  /* 8. Interactive Time-Saver Course Calculator */
   const courseSlider = document.getElementById('course-slider');
   if (courseSlider) {
     const calcLookup = {
@@ -430,7 +512,7 @@
     updateCalc();
   }
 
-  /* 8. Interactive Before / After Mode Switcher */
+  /* 9. Interactive Before / After Mode Switcher */
   const modeButtons = document.querySelectorAll('[data-compare-mode]');
   const modeList = document.getElementById('compare-mode-list');
   if (modeButtons.length && modeList) {
@@ -468,7 +550,7 @@
       data.items.forEach((text, i) => {
         const li = document.createElement('li');
         li.className = 'mode-item ' + data.cls;
-        li.style.animationDelay = (i * 55) + 'ms';
+        li.style.animationDelay = (i * 45) + 'ms';
         li.innerHTML = data.icon + '<span></span>';
         li.querySelector('span').textContent = text;
         modeList.appendChild(li);
@@ -478,7 +560,7 @@
     renderMode('with');
   }
 
-  /* 9. Screenshot Lightbox Modal for 4-Step Guide */
+  /* 10. Screenshot Lightbox Modal */
   const lightbox = document.getElementById('step-lightbox');
   const shotTriggers = Array.from(document.querySelectorAll('[data-lightbox-index]'));
   if (lightbox && shotTriggers.length) {
@@ -530,7 +612,7 @@
     });
   }
 
-  /* 10. Copy Email Button (Contact Page) */
+  /* 11. Copy Email Button (Contact Page) */
   const copyBtn = document.getElementById('copy-email-btn');
   const copyMsg = document.getElementById('copy-email-feedback');
   if (copyBtn && copyMsg) {

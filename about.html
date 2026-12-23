@@ -28,7 +28,7 @@
     <meta name="twitter:site" content="@abwbdallh52936">
     <meta name="twitter:image" content="https://masar-extension.online/og-image.jpg">
 
-    <meta name="theme-color" content="#4338ca">
+    <meta name="theme-color" content="#050816">
     <link rel="icon" href="favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
     <link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png">
@@ -54,7 +54,7 @@
                 "name": "عن مسار | قصة إضافة كروم لطلاب جامعة القصيم",
                 "description": "صفحة تعريفية بقصة إضافة مسار ومطوّرها عبدالرحمن الروضان.",
                 "inLanguage": "ar-SA",
-                "dateModified": "2026-12-13",
+                "dateModified": "2026-12-23",
                 "isPartOf": {"@id": "https://masar-extension.online/#website"},
                 "about": {"@id": "https://masar-extension.online/#organization"},
                 "mainEntity": {"@id": "https://masar-extension.online/#founder"},
@@ -110,6 +110,7 @@
 <body>
     <a href="#main-content" class="skip-link">تخطّ إلى المحتوى الرئيسي</a>
 
+    <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
     <header class="site-header" id="site-header" role="banner">
         <div class="container header-inner">
             <a href="/" class="brand-logo" aria-label="مسار - الصفحة الرئيسية">
@@ -124,8 +125,9 @@
                 <a href="contact.html">تواصل معنا</a>
             </nav>
             <div class="header-actions">
+                <button type="button" class="icon-btn" data-theme-toggle aria-label="تبديل المظهر الفاتح والداكن" title="تبديل المظهر"><svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg><svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
                 <a href="/en/" class="lang-switch" hreflang="en" lang="en">EN</a>
-                <a href="https://chromewebstore.google.com/detail/edpomamlcmdpimlnokmanhikhnlgocng?utm_source=item-share-cb" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm header-cta-desktop">أضف لكروم</a>
+                <a href="https://chromewebstore.google.com/detail/edpomamlcmdpimlnokmanhikhnlgocng?utm_source=item-share-cb" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm header-cta-desktop">أضف لكروم</a>
                 <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="فتح القائمة">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
                 </button>
@@ -183,7 +185,7 @@
 
         <section class="article-wrap">
             <div class="container">
-                <article class="article-card prose">
+                <article class="article-card prose border-beam">
                     <h2>القصة خلف مسار</h2>
                     <p>بدأت فكرة <strong>مسار</strong> من تجربة شخصية متكررة مع بداية كل فصل دراسي: ساعات طويلة في محاولة تنسيق جدول المواد على الورق، التخبط بين شعب المحاضرين، والبحث عن تقييمات متفرقة في مجموعات واتساب مغلقة. كان لا بد من حل عملي يجمع كل هذا في مكان واحد.</p>
                     <p>لذلك بُنيت <strong>إضافة مسار</strong> لمتصفح Google Chrome لتعمل مباشرة مع بوابة طالب <strong>جامعة القصيم</strong>، وتقدّم منسقاً ذكياً للجداول، وتقييمات حقيقية من الطلاب، ومزامنة فورية مع تقويم جوجل.</p>
@@ -249,7 +251,7 @@
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-brand">
-                    <a href="/" aria-label="مسار - الصفحة الرئيسية"><img src="logo-wordmark.webp" alt="شعار مسار" width="103" height="44" loading="lazy" decoding="async"></a>
+                    <a href="/" class="footer-logo-pill" aria-label="مسار - الصفحة الرئيسية"><img src="logo-wordmark.webp" alt="شعار مسار" width="103" height="44" loading="lazy" decoding="async"></a>
                     <p>إضافة Google Chrome مجانية لطلاب جامعة القصيم — تنسيق الجداول، تقييم المحاضرين، ومزامنة تقويم جوجل.</p>
                     <div class="footer-social">
                         <a href="https://x.com/abwbdallh52936" target="_blank" rel="noopener noreferrer" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>

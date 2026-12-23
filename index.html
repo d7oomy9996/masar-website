@@ -40,7 +40,7 @@
     <meta name="twitter:site" content="@abwbdallh52936">
 
     <!-- Theme & Icons -->
-    <meta name="theme-color" content="#4338ca">
+    <meta name="theme-color" content="#050816">
     <meta name="apple-mobile-web-app-title" content="مسار">
     <meta name="format-detection" content="telephone=no">
     <link rel="icon" href="favicon.ico" sizes="any">
@@ -146,7 +146,7 @@
                     "height": 630
                 },
                 "datePublished": "2026-06-15",
-                "dateModified": "2026-12-13",
+                "dateModified": "2026-12-23",
                 "breadcrumb": {"@id": "https://masar-extension.online/#breadcrumb"}
             },
             {
@@ -315,8 +315,12 @@
             </nav>
 
             <div class="header-actions">
+                <button type="button" class="icon-btn" data-theme-toggle aria-label="تبديل المظهر الفاتح والداكن" title="تبديل المظهر">
+                    <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                    <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                </button>
                 <a href="/en/" class="lang-switch" hreflang="en" lang="en" aria-label="English Overview">EN</a>
-                <a href="https://chromewebstore.google.com/detail/edpomamlcmdpimlnokmanhikhnlgocng?utm_source=item-share-cb" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm header-cta-desktop">
+                <a href="https://chromewebstore.google.com/detail/edpomamlcmdpimlnokmanhikhnlgocng?utm_source=item-share-cb" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm header-cta-desktop">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="21.17" y1="8" x2="12" y2="8"/><line x1="3.95" y1="6.06" x2="8.54" y2="14"/><line x1="10.88" y1="21.94" x2="15.46" y2="14"/></svg>
                     أضف لكروم
                 </a>
@@ -350,9 +354,26 @@
 
         <!-- Hero Section -->
         <section class="hero" aria-labelledby="hero-title">
-            <div class="hero-orb hero-orb-1" aria-hidden="true"></div>
-            <div class="hero-orb hero-orb-2" aria-hidden="true"></div>
-            <div class="hero-orb hero-orb-3" aria-hidden="true"></div>
+            <div class="hero-grid-floor" aria-hidden="true"></div>
+            <div class="geo-shape geo-ring-1" aria-hidden="true"></div>
+            <div class="geo-shape geo-prism-2" aria-hidden="true"></div>
+            <svg class="hero-trajectory-svg" viewBox="0 0 1440 620" fill="none" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                    <linearGradient id="masarPathBase" x1="0%" y1="100%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.06"/>
+                        <stop offset="50%" stop-color="#6366f1" stop-opacity="0.24"/>
+                        <stop offset="100%" stop-color="#a855f7" stop-opacity="0.1"/>
+                    </linearGradient>
+                    <linearGradient id="masarComet" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/>
+                        <stop offset="50%" stop-color="#c084fc" stop-opacity="0.95"/>
+                        <stop offset="100%" stop-color="#fbbf24" stop-opacity="1"/>
+                    </linearGradient>
+                </defs>
+                <path d="M-60 520 C 260 510, 340 160, 690 250 C 1020 335, 1120 75, 1500 110" stroke="url(#masarPathBase)" stroke-width="26" stroke-linecap="round"/>
+                <path d="M-60 520 C 260 510, 340 160, 690 250 C 1020 335, 1120 75, 1500 110" stroke="url(#masarPathBase)" stroke-width="2" stroke-dasharray="6 10"/>
+                <path class="trajectory-pulse" d="M-60 520 C 260 510, 340 160, 690 250 C 1020 335, 1120 75, 1500 110" stroke="url(#masarComet)" stroke-width="3.5" stroke-linecap="round"/>
+            </svg>
             <div class="container hero-grid">
                 <div class="hero-copy">
                     <div class="hero-badge hero-stagger" data-delay="0">
@@ -366,7 +387,7 @@
                         <strong>إضافة مسار</strong> تختصر عليك ساعات التخطيط بداية كل فصل دراسي: جرّب آلاف الاحتمالات لجدولك تلقائياً، اقرأ تقييمات الدكاترة الحقيقية، وزامن محاضراتك مع تقويم جوجل بضغطة واحدة.
                     </p>
                     <div class="hero-actions hero-stagger" data-delay="3">
-                        <a href="https://chromewebstore.google.com/detail/edpomamlcmdpimlnokmanhikhnlgocng?utm_source=item-share-cb" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
+                        <a href="https://chromewebstore.google.com/detail/edpomamlcmdpimlnokmanhikhnlgocng?utm_source=item-share-cb" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-lg">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="21.17" y1="8" x2="12" y2="8"/><line x1="3.95" y1="6.06" x2="8.54" y2="14"/><line x1="10.88" y1="21.94" x2="15.46" y2="14"/></svg>
                             أضف مسار إلى Chrome — مجاناً
                         </a>
@@ -391,8 +412,17 @@
                     </ul>
                 </div>
 
-                <!-- Interactive Product Simulator -->
-                <div class="sim-frame hero-stagger" data-delay="2" aria-label="معاينة تفاعلية لميزات إضافة مسار">
+                <!-- Interactive Product Simulator Stage -->
+                <div class="sim-stage hero-stagger" data-delay="2">
+                    <div class="floating-chip floating-chip-top" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                        <span>+10,420 احتمال/ثانية</span>
+                    </div>
+                    <div class="floating-chip floating-chip-bottom" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                        <span>0 تعارض في الاختبارات</span>
+                    </div>
+                <div class="sim-frame border-beam" aria-label="معاينة تفاعلية لميزات إضافة مسار">
                     <div class="sim-topbar">
                         <div class="sim-window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
                         <div class="sim-url-pill">
@@ -563,8 +593,36 @@
                         </div>
                     </div>
                 </div>
+                </div>
             </div>
         </section>
+
+        <!-- Infinite Capabilities & Colleges Marquee -->
+        <div class="marquee-band" aria-hidden="true">
+            <div class="marquee-track">
+                <span class="marquee-pill"><span class="marquee-dot"></span>المنسق الذكي للجداول</span>
+                <span class="marquee-pill"><span class="marquee-dot"></span>تقييمات المحاضرين</span>
+                <span class="marquee-pill"><span class="marquee-dot"></span>مزامنة Google Calendar</span>
+                <span class="marquee-pill"><span class="marquee-dot"></span>تتبع الخطة الدراسية</span>
+                <span class="marquee-pill"><span class="marquee-dot"></span>خلفيات الجوال والآيباد</span>
+                <span class="marquee-pill"><span class="marquee-dot"></span>كلية الحاسب</span>
+                <span class="marquee-pill"><span class="marquee-dot"></span>كلية الهندسة</span>
+                <span class="marquee-pill"><span class="marquee-dot"></span>كلية العلوم</span>
+                <span class="marquee-pill"><span class="marquee-dot"></span>كلية الاقتصاد والإدارة</span>
+                <span class="marquee-pill"><span class="marquee-dot"></span>جميع كليات جامعة القصيم</span>
+                <!-- Duplicate for seamless infinite loop -->
+                <span class="marquee-pill"><span class="marquee-dot"></span>المنسق الذكي للجداول</span>
+                <span class="marquee-pill"><span class="marquee-dot"></span>تقييمات المحاضرين</span>
+                <span class="marquee-pill"><span class="marquee-dot"></span>مزامنة Google Calendar</span>
+                <span class="marquee-pill"><span class="marquee-dot"></span>تتبع الخطة الدراسية</span>
+                <span class="marquee-pill"><span class="marquee-dot"></span>خلفيات الجوال والآيباد</span>
+                <span class="marquee-pill"><span class="marquee-dot"></span>كلية الحاسب</span>
+                <span class="marquee-pill"><span class="marquee-dot"></span>كلية الهندسة</span>
+                <span class="marquee-pill"><span class="marquee-dot"></span>كلية العلوم</span>
+                <span class="marquee-pill"><span class="marquee-dot"></span>كلية الاقتصاد والإدارة</span>
+                <span class="marquee-pill"><span class="marquee-dot"></span>جميع كليات جامعة القصيم</span>
+            </div>
+        </div>
 
         <!-- Metrics Strip -->
         <section class="metrics-strip" aria-label="أرقام ومؤشرات مسار">
@@ -618,7 +676,7 @@
                 </div>
 
                 <div class="bento-grid">
-                    <article class="bento-card span-7 is-featured spotlight-card reveal">
+                    <article class="bento-card span-7 is-featured border-beam spotlight-card reveal">
                         <div class="bento-icon is-dark" aria-hidden="true">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
                         </div>
@@ -1015,7 +1073,7 @@
         <!-- Final CTA Banner -->
         <section class="cta-banner" aria-labelledby="cta-title">
             <div class="container">
-                <div class="cta-box reveal">
+                <div class="cta-box border-beam reveal">
                     <div class="cta-box-inner">
                         <h2 id="cta-title">جاهز ترتّب فصلك الدراسي بدون صداع؟</h2>
                         <p>أضف مسار إلى Google Chrome الآن وجرّب المنسق الذكي وتقييم الدكاترة ومزامنة تقويم جوجل مجاناً.</p>
@@ -1035,7 +1093,7 @@
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-brand">
-                    <a href="/" aria-label="مسار - الصفحة الرئيسية">
+                    <a href="/" class="footer-logo-pill" aria-label="مسار - الصفحة الرئيسية">
                         <img src="logo-wordmark.webp" alt="شعار مسار" width="103" height="44" loading="lazy" decoding="async">
                     </a>
                     <p>إضافة Google Chrome مجانية لطلاب جامعة القصيم — تنسيق الجداول، تقييم المحاضرين، مزامنة تقويم جوجل، وتتبع الخطة الدراسية.</p>
